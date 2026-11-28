@@ -1,6 +1,6 @@
 # CommerceFlow Java
 
-分布式电商交易与订单履约学习项目。已完成工程与身份底座、第一周复盘，以及Day8商品/SKU、上下架、精确分值报价和管理员编辑页面。库存、订单和支付账本尚未实现。
+分布式电商交易与订单履约学习项目。已完成工程与身份底座、第一周复盘、Day8商品目录，以及Day9库存预占、释放与带原因的管理调整。订单和支付账本尚未实现，库存预占目前仅供可信内部事务调用。
 
 [身份运行手册](docs/runbooks/identity.md) · [Day 3 验收](docs/progress/day-03.md) · [Day 4 验收](docs/progress/day-04.md)
 
@@ -11,6 +11,8 @@
 [第一周安全链路](docs/architecture/week1-security.md) · [版本与身份ADR](docs/architecture/adr-001-week1-baseline.md) · [Day7复盘与短演示](docs/progress/day-07.md)
 
 [商品目录运行/API手册](docs/runbooks/day8-catalog.md) · [Day8实际进度与验收](docs/progress/day-08.md)
+
+[库存运行/API手册](docs/runbooks/day9-inventory.md) · [Day9实际进度与验收](docs/progress/day-09.md)
 
 [项目计划](docs/planning/CommerceFlow-Java-项目总计划.md) · [Day 1 约束](docs/architecture/day1-constraints.md) · [版本与支持状态](docs/architecture/versions.md) · [Day 1 进度](docs/progress/day-01.md)
 
@@ -109,4 +111,4 @@ macOS/Linux 可设置 JDK 21 的 JAVA_HOME 后在根目录运行 `./mvnw verify`
 ./mvnw.cmd -B -ntp -Pcompatibility org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree '-DoutputFile=target/dependency-tree.txt'
 ```
 
-前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day8工程已实现，必要验收见当日报告；Day9及之后尚未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
+前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day9工程已实现，必要验收见当日报告；Day10及之后尚未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
