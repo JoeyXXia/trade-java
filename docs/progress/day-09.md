@@ -43,4 +43,10 @@ Docker Linux引擎已就绪，未跳过容器验收，未使用H2或mock代替�
 
 流水与余额同事务，管理员调整必须有原因且使用期望版本防覆盖。预占使用条件SQL及影响行数裁决，数据库CHECK兜底；版本耗尽拒绝继续加一。库存数量以字符串往返避免前端数字精度丢失。
 
-Day10未开始。第一周本人独立讲解/复现及v0.1标记仍待完成，本轮没有替用户勾选或创建标签。远程提交与Actions结果在实际核对后补录。
+Day10未开始。第一周本人独立讲解/复现及v0.1标记仍待完成，本轮没有替用户勾选或创建标签。
+
+## GitHub交付
+
+实现[8765f50](https://github.com/JoeyXXia/trade-java/commit/8765f50)、测试[8a25ff7](https://github.com/JoeyXXia/trade-java/commit/8a25ff7)、报告[5ed61a8](https://github.com/JoeyXXia/trade-java/commit/5ed61a8)已正常推送main，无强推。
+
+[Actions 46146620874](https://github.com/JoeyXXia/trade-java/actions/runs/46146620874)绑定5ed61a809913fab8a48df0b3906cbf6444e69b0f，2026-11-28 20:54:26（上海）integration完成success；checks及两轮真实容器测试步骤均success。实际查询证据见[github-actions.json](../reports/day9/github-actions.json)。随后仅补录本节与CI证据，业务实现和测试与已验证SHA一致，不把补录提交本身宣称为已完成CI。
