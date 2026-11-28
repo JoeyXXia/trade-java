@@ -12,6 +12,12 @@ public class ApiErrors {
     public record ErrorBody(String code, String message, String traceId) {
         public ErrorBody(String code, String message) { this(code, message, TraceIds.current()); }
     }
+    @ExceptionHandler(dev.commerceflow.trade.inventory.InventoryTypes.Invalid.class)
+    ResponseEntity<ErrorBody> inventoryInput(Exception ignored) { return error(400, "INVALID_REQUEST", "Invalid request"); }
+    @ExceptionHandler(dev.commerceflow.trade.inventory.InventoryTypes.Missing.class)
+    ResponseEntity<ErrorBody> inventoryMissing(Exception ignored) { return error(404, "NOT_FOUND", "Resource not found"); }
+    @ExceptionHandler(dev.commerceflow.trade.inventory.InventoryTypes.Conflict.class)
+    ResponseEntity<ErrorBody> inventoryConflict(dev.commerceflow.trade.inventory.InventoryTypes.Conflict ex) { return error(409, ex.code, "Inventory state conflict; reload and retry"); }
     @ExceptionHandler(dev.commerceflow.trade.catalog.CatalogTypes.Invalid.class)
     ResponseEntity<ErrorBody> catalogInput(Exception ignored) { return error(400, "INVALID_REQUEST", "Invalid request"); }
     @ExceptionHandler(dev.commerceflow.trade.catalog.CatalogTypes.Missing.class)
