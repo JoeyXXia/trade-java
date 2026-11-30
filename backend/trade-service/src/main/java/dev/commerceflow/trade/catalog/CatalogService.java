@@ -14,7 +14,9 @@ public class CatalogService {
     private final CatalogRepository repo;
     private final CatalogAvailability availability;
     private final org.springframework.jdbc.core.JdbcTemplate jdbc;
-    public CatalogService(CatalogRepository repo,CatalogAvailability availability,org.springframework.jdbc.core.JdbcTemplate jdbc) {this.repo=repo;this.availability=availability;this.jdbc=jdbc;}
+    private final org.springframework.beans.factory.ObjectProvider<CatalogCache> cache;
+    public CatalogService(CatalogRepository repo,CatalogAvailability availability,org.springframework.jdbc.core.JdbcTemplate jdbc,org.springframework.beans.factory.ObjectProvider<CatalogCache> cache) {this.repo=repo;this.availability=availability;this.jdbc=jdbc;this.cache=cache;}
+    private void changed(long id){var enabled=cache.getIfAvailable();if(enabled!=null)enabled.changed(id);}
     private long actor(){return Long.parseLong(((JwtAuthenticationToken)SecurityContextHolder.getContext().getAuthentication()).getToken().getSubject());}
     @Transactional(readOnly=true) public Page list(int page,int size,String sort){return repo.page(page,size,sort,false);}
     @Transactional(readOnly=true) public Product detail(long id){var row=repo.product(id,false);if(!row.published())throw new Missing();return repo.detail(row,false);}
@@ -23,14 +25,14 @@ public class CatalogService {
     @Transactional(readOnly=true) @PreAuthorize("hasRole('ADMIN')")
     public Product adminDetail(long id){return repo.detail(repo.product(id,false),true);}
     @Transactional @PreAuthorize("hasRole('ADMIN')")
-    public Product create(Create input){long id=repo.create(input,actor());return repo.detail(repo.product(id,false),true);}
+    public Product create(Create input){long id=repo.create(input,actor());changed(id);return repo.detail(repo.product(id,false),true);}
     @Transactional @PreAuthorize("hasRole('ADMIN')")
     public Product edit(long id,Edit input){
         var row=repo.product(id,true);repo.expected(row,input.version());
         if(input.published() && jdbc.queryForObject("SELECT COUNT(*) FROM catalog_sku WHERE product_id=? AND enabled=TRUE",Long.class,id)==0)
             throw new Conflict("CATALOG_NO_ACTIVE_SKU");
         jdbc.update("UPDATE catalog_product SET title=?,description=?,published=? WHERE id=?",input.title().trim(),input.description(),input.published(),id);
-        repo.version(id,actor());return repo.detail(repo.product(id,true),true);
+        repo.version(id,actor());changed(id);return repo.detail(repo.product(id,true),true);
     }
     @Transactional @PreAuthorize("hasRole('ADMIN')")
     public Product addSku(long id,SkuWrite input){
@@ -38,7 +40,7 @@ public class CatalogService {
         try {jdbc.update("INSERT INTO catalog_sku(product_id,sku_code,name,price_cents,enabled,created_by,updated_by) VALUES (?,?,?,?,?,?,?)",
             id,input.skuCode(),input.name().trim(),price,input.enabled(),actor(),actor());}
         catch(DuplicateKeyException e){throw new Conflict("SKU_CODE_UNAVAILABLE");}
-        repo.version(id,actor());return repo.detail(repo.product(id,true),true);
+        repo.version(id,actor());changed(id);return repo.detail(repo.product(id,true),true);
     }
     @Transactional @PreAuthorize("hasRole('ADMIN')")
     public Product editSku(long id,long skuId,SkuWrite input){
@@ -50,7 +52,7 @@ public class CatalogService {
             throw new Conflict("CATALOG_NO_ACTIVE_SKU");
         jdbc.update("UPDATE catalog_sku SET name=?,price_cents=?,enabled=?,updated_by=? WHERE id=? AND product_id=?",
             input.name().trim(),price,input.enabled(),actor(),skuId,id);
-        repo.version(id,actor());return repo.detail(repo.product(id,true),true);
+        repo.version(id,actor());changed(id);return repo.detail(repo.product(id,true),true);
     }
     @Transactional public Quote quote(long skuId,int quantity){return availability.requireSellable(skuId,quantity);}
 }

@@ -9,9 +9,10 @@ import static dev.commerceflow.trade.catalog.CatalogTypes.*;
 @RestController @Profile("database")
 public class CatalogController {
     private final CatalogService service;
-    public CatalogController(CatalogService service){this.service=service;}
+    private final CatalogReads reads;
+    public CatalogController(CatalogService service,CatalogReads reads){this.service=service;this.reads=reads;}
     @GetMapping("/api/catalog/products") public Page list(@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="12") int size,@RequestParam(defaultValue="newest") String sort){return service.list(page,size,sort);}
-    @GetMapping("/api/catalog/products/{id}") public Product detail(@PathVariable long id){return service.detail(id);}
+    @GetMapping("/api/catalog/products/{id}") public Product detail(@PathVariable long id){return reads.detail(id);}
     @PostMapping("/api/catalog/skus/{id}/quote") public Quote quote(@PathVariable long id,@Valid @RequestBody Quantity input){return service.quote(id,input.quantity());}
     @GetMapping("/api/admin/catalog/products") public Page adminList(@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="12") int size,@RequestParam(defaultValue="newest") String sort){return service.adminList(page,size,sort);}
     @GetMapping("/api/admin/catalog/products/{id}") public Product adminDetail(@PathVariable long id){return service.adminDetail(id);}
