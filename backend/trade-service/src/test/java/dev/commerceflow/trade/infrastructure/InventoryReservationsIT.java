@@ -10,6 +10,8 @@ import dev.commerceflow.trade.inventory.InventoryTypes.*;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
@@ -39,6 +41,70 @@ class InventoryReservationsIT {
     @Autowired PlatformTransactionManager transactions;
     @Autowired InventoryReservations reservations;
     private static final AtomicLong ORDER=new AtomicLong(100000);
+    record Attempt(long orderId,String outcome,long nanos) {}
+    String failure(RuntimeException error){
+        Throwable cause=error;while(cause.getCause()!=null)cause=cause.getCause();
+        if(cause instanceof java.sql.SQLTransientConnectionException)return "POOL_TIMEOUT";
+        return "UNEXPECTED:"+error.getClass().getSimpleName()+":"+(cause instanceof java.sql.SQLException sql?sql.getSQLState():cause.getClass().getSimpleName());
+    }
+    List<Attempt> wave(int count,java.util.function.IntFunction<Attempt> action)throws Exception{
+        var ready=new CountDownLatch(count);var start=new CountDownLatch(1);
+        try(var executor=Executors.newVirtualThreadPerTaskExecutor()){
+            var futures=new ArrayList<Future<Attempt>>();
+            for(int i=0;i<count;i++){final int index=i;futures.add(executor.submit(()->{
+                ready.countDown();if(!start.await(60,TimeUnit.SECONDS))throw new TimeoutException("start barrier");
+                return action.apply(index);
+            }));}
+            try{assertThat(ready.await(60,TimeUnit.SECONDS)).as("all virtual tasks ready").isTrue();}
+            finally{start.countDown();}
+            var result=new ArrayList<Attempt>();
+            try{for(var future:futures)result.add(future.get(90,TimeUnit.SECONDS));}
+            finally{futures.forEach(f->f.cancel(true));}
+            return result;
+        }
+    }
+    @ParameterizedTest @ValueSource(ints={100,200,500})
+    void contentionGradientsReconcileCommittedFacts(int concurrency)throws Exception{
+        int capacity=concurrency/4;var f=fixture(capacity,capacity,0);
+        long a=f.skus().get(0),b=f.skus().get(1),empty=f.skus().get(2);
+        long begin=System.nanoTime();
+        var attempts=wave(concurrency,i->{
+            long id=order(),started=System.nanoTime();String outcome;
+            var lines=i%5==0?List.of(new Line(a,1),new Line(empty,1)):
+                i%2==0?List.of(new Line(a,1),new Line(b,1)):List.of(new Line(b,1),new Line(a,1));
+            try{outcome=tx(()->reservations.reserve(id,f.buyer().id(),lines)).state();}
+            catch(Conflict e){outcome=e.code;}
+            catch(RuntimeException e){outcome=failure(e);}
+            return new Attempt(id,outcome,System.nanoTime()-started);
+        });
+        long elapsed=System.nanoTime()-begin;
+        var classified=new TreeMap<String,Long>();attempts.forEach(a1->classified.merge(a1.outcome(),1L,Long::sum));
+        var times=attempts.stream().mapToLong(Attempt::nanos).sorted().toArray();
+        System.out.printf(Locale.ROOT,"DAY10 concurrency=%d capacity=%d elapsedMs=%.3f p50Ms=%.3f p95Ms=%.3f outcomes=%s%n",
+            concurrency,capacity,elapsed/1e6,times[(int)Math.ceil(concurrency*.50)-1]/1e6,times[(int)Math.ceil(concurrency*.95)-1]/1e6,classified);
+        assertThat(classified.keySet()).allMatch(x->Set.of("RESERVED","INSUFFICIENT_STOCK","POOL_TIMEOUT").contains(x));
+        long committed=classified.getOrDefault("RESERVED",0L);
+        assertThat(committed).isBetween(1L,(long)capacity);
+        if(classified.getOrDefault("POOL_TIMEOUT",0L)==0)assertThat(committed).isEqualTo((long)capacity);
+        assertThat(classified.getOrDefault("INSUFFICIENT_STOCK",0L)+classified.getOrDefault("POOL_TIMEOUT",0L)).isEqualTo((long)concurrency-committed);
+        balance(a,capacity,committed);balance(b,capacity,committed);balance(empty,0,0);
+        for(var attempt:attempts)if(!attempt.outcome().equals("RESERVED"))noOrder(attempt.orderId());
+        reconcileStoredFacts();
+        var winners=attempts.stream().filter(x->x.outcome().equals("RESERVED")).toList();
+        var releases=wave(concurrency,i->{
+            long id=winners.get(i%winners.size()).orderId();long started=System.nanoTime();
+            String outcome;try{outcome=tx(()->reservations.release(id,"Day10 duplicate release")).state();}
+            catch(RuntimeException e){outcome=failure(e);}
+            return new Attempt(id,outcome,System.nanoTime()-started);
+        });
+        var releaseCounts=new TreeMap<String,Long>();releases.forEach(x->releaseCounts.merge(x.outcome(),1L,Long::sum));
+        System.out.printf("DAY10 concurrency=%d releaseOutcomes=%s%n",concurrency,releaseCounts);
+        assertThat(releases).allMatch(x->Set.of("RELEASED","POOL_TIMEOUT").contains(x.outcome()));
+        for(var winner:winners)assertThat(scalar("SELECT COUNT(*) FROM inventory_reservation WHERE order_id=? AND state='RELEASED'",winner.orderId())).isOne();
+        balance(a,capacity,0);balance(b,capacity,0);balance(empty,0,0);reconcileStoredFacts();
+        assertThat(scalar("SELECT COUNT(*) FROM inventory_event WHERE sku_id IN (?,?) AND kind='RELEASE'",a,b)).isEqualTo(committed*2L);
+        System.out.printf("DAY10 concurrency=%d releaseRequests=%d uniqueOrders=%d allOrdersReleased=true balancesReconciled=true%n",concurrency,releases.size(),winners.size());
+    }
     record User(long id,String token){@Override public String toString(){return "User[id="+id+",token=REDACTED]";}}
     record Fixture(User admin,User buyer,List<Long> skus) {}
     String unique(){return "u"+UUID.randomUUID().toString().replace("-","");}
