@@ -25,3 +25,9 @@
 运行方式、失效时序、key协议、已实现与未实现保证见[运行手册](../runbooks/day11-catalog-cache.md)。正值陈旧至多原始加载前起40秒、空值3秒；旧在途响应允许返回，代次只防止它再污染缓存。补偿扫描5秒不是固定恢复承诺，积压会延长。报价访问权威DB，未实现订单结算。
 
 Day10本机500请求出现连接池超时的限制仍保留，未因加入缓存宣称已修复。缓存长期故障回源可能增加数据库压力；没有新吞吐量、命中率、P95或高并发改进数据。没有填学习者个人复现或v0.1标签完成。
+
+## GitHub交付
+
+实现[c6517ce](https://github.com/JoeyXXia/trade-java/commit/c6517ce)、测试[9464453](https://github.com/JoeyXXia/trade-java/commit/9464453)、报告[264dc34](https://github.com/JoeyXXia/trade-java/commit/264dc34)正常推送main，无强推。[Actions 46379663247](https://github.com/JoeyXXia/trade-java/actions/runs/46379663247)绑定264dc34a6c4097ba40aeee707f30e07b41dcca76，checks与integration均success，两轮真实容器步骤于2026-11-30 16:17:47（上海）完成。前端测试、构建、审计门槛在checks实际通过。见[远程证据](../reports/day11/github-actions.json)。随后仅补录CI文档，不把补录提交本身宣称为已验收SHA。
+
+Day11工程与必要验收完成，定时任务基线随证据更新，下次重新核对后选择最早未完成Day；本轮未实现Day12。任务时间不变，PDF独立任务与原有未提交工作保持原样。
