@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
 public class ApiErrors {
+    @ExceptionHandler(dev.commerceflow.trade.orders.OrderTypes.Conflict.class)
+    ResponseEntity<ErrorBody> orderConflict(Exception ignored) { return error(409, "IDEMPOTENCY_CONFLICT", "Request key already used with different content"); }
+    @ExceptionHandler(org.springframework.web.bind.MissingRequestHeaderException.class)
+    ResponseEntity<ErrorBody> missingHeader(Exception ignored) { return error(400, "INVALID_REQUEST", "Required request header missing"); }
     @ExceptionHandler(dev.commerceflow.trade.pricing.PricingTypes.Conflict.class)
     ResponseEntity<ErrorBody> pricingConflict(dev.commerceflow.trade.pricing.PricingTypes.Conflict ex) { return error(409, ex.code, "Coupon or pricing state conflict"); }
     public record ErrorBody(String code, String message, String traceId) {
