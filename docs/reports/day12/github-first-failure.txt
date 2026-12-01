@@ -1,0 +1,35 @@
+Run 46600334225, head 955143380dbc96e29881f01c7666e5b884e36b17
+Checks: backend ordinary tests, frontend 18 tests and build succeeded. npm audit gate failed. Integration skipped.
+2026-12-01T07:41:47.8891489Z # npm audit report
+2026-12-01T07:41:47.8891717Z
+2026-12-01T07:41:47.8891869Z cross-spawn  7.0.0 - 7.0.6
+2026-12-01T07:41:47.8892180Z Severity: critical
+2026-12-01T07:41:47.8892958Z cross-spawn: Command injection on Windows when spawning batch files - https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+2026-12-01T07:41:47.8893611Z fix available via `npm audit fix`
+2026-12-01T07:41:47.8893904Z node_modules/cross-spawn
+2026-12-01T07:41:47.8894067Z
+2026-12-01T07:41:47.8894182Z glob  9.0.0 - 13.0.7
+2026-12-01T07:41:47.8894451Z Severity: moderate
+2026-12-01T07:41:47.8895446Z Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+2026-12-01T07:41:47.8896146Z Depends on vulnerable versions of minimatch
+2026-12-01T07:41:47.8896506Z fix available via `npm audit fix`
+2026-12-01T07:41:47.8896811Z node_modules/glob
+2026-12-01T07:41:47.8897052Z   js-beautify  >=1.14.9
+2026-12-01T07:41:47.8897376Z   Depends on vulnerable versions of editorconfig
+2026-12-01T07:41:47.8897739Z   Depends on vulnerable versions of glob
+2026-12-01T07:41:47.8898011Z   node_modules/js-beautify
+2026-12-01T07:41:47.8898163Z
+2026-12-01T07:41:47.8898272Z minimatch  7.0.0 - 11.0.0
+2026-12-01T07:41:47.8898519Z Severity: moderate
+2026-12-01T07:41:47.8899244Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+2026-12-01T07:41:47.8900078Z fix available via `npm audit fix`
+2026-12-01T07:41:47.8900381Z node_modules/minimatch
+2026-12-01T07:41:47.8900887Z   editorconfig  1.0.3 - 3.0.2
+2026-12-01T07:41:47.8901271Z   Depends on vulnerable versions of minimatch
+2026-12-01T07:41:47.8901612Z   node_modules/editorconfig
+2026-12-01T07:41:47.8901751Z
+2026-12-01T07:41:47.8901890Z 5 vulnerabilities (4 moderate, 1 critical)
+2026-12-01T07:41:47.8902056Z
+2026-12-01T07:41:47.8902148Z To address all issues, run:
+2026-12-01T07:41:47.8902355Z   npm audit fix
+2026-12-01T07:41:47.8948433Z ##[error]Process completed with exit code 1.
