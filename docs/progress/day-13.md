@@ -42,4 +42,12 @@ CHECK故障只针对本例之后的新Outbox订单ID，制造503后验证券、�
 
 订单明细复用不可变价格快照行，不再复制金额。Outbox仅PENDING落库，无MQ发送/消费保证；订单仅PENDING_PAYMENT，无支付/关单/释放、列表、后台PII页或跨标签页购物车。失败请求全回滚不永久绑定键；只有成功键承诺冲突/重放，未知结果必须保持原请求。当前买家行排他锁会串行化同买家创建，不声称高吞吐。Day10池超时和Day11陈旧窗口继续保留，没有测量新的QPS/P95。
 
-Day14未开始，个人学习验收和v0.1/v0.2标签不代签。GitHub交付与远程结果待实际完成后补录。
+Day14未开始，个人学习验收和v0.1/v0.2标签不代签。
+
+## GitHub交付
+
+后端及事务测试[b97e939](https://github.com/JoeyXXia/trade-java/commit/b97e939)、下单页与前端测试[a1a59f4](https://github.com/JoeyXXia/trade-java/commit/a1a59f4)、报告[d1497cf](https://github.com/JoeyXXia/trade-java/commit/d1497cf)正常推送main，没有强推或空提交。
+
+[Actions 46620976674](https://github.com/JoeyXXia/trade-java/actions/runs/46620976674)绑定d1497cfd72533e9f6d1e82e7495ad58c143691c4，checks和integration均success，两个真实容器回归循环于2026-12-01 17:58:37（上海）完成。前端22项、构建和审计门槛在checks实际通过。见[远程步骤证据](../reports/day13/github-actions.json)。查询期间连接器曾有临时传输错误，用只读公开API核对后，连接器恢复并再次确认成功；没有把查询错误记为测试失败，也未凭本地结果推断远程成功。
+
+随后仅补录本节和CI证据，业务实现与已验证SHA一致，不把补录提交本身宣称为已验收过的SHA。Day13工程和必要验收完成，下次仍按真实进度重新核对，任务时间不变；没有改PDF或其他项目。
