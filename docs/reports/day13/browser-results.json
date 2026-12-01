@@ -1,0 +1,18 @@
+{
+  "environment": "Windows, isolated Testcontainers MySQL, current Spring application, Vite same-origin proxy, isolated Playwright CLI session",
+  "ordinaryIntent": {"orderId": "1", "payableCents": "3000"},
+  "lostResponseIntent": {
+    "backendCommittedOrderId": "2",
+    "responseDeliberatelyAbortedAfterBackend201": true,
+    "pendingRequestSaved": true,
+    "keyEqualToOriginal": true,
+    "formLocked": true,
+    "sameKeyAfterFullReload": true,
+    "retriedOrderId": "2",
+    "retriedPayableCents": "3000",
+    "pendingRemovedAfterSuccess": true
+  },
+  "mobile": {"width": 390, "height": 844, "noHorizontalOverflow": true},
+  "scope": "Two distinct intended orders; retry of the second must not create a third. Database aggregate results are stored separately.",
+  "cleanup": "Dedicated browser closed, temporary application and Vite stopped; isolated database lifetime ended. No development database migration or writes."
+}

@@ -1,0 +1,12 @@
+
+> commerceflow-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 H:/codex/项目/java-trade/web
+
+
+ Test Files  7 passed (7)
+      Tests  22 passed (22)
+   Start at  16:19:45
+   Duration  7.16s (transform 891ms, setup 0ms, import 9.60s, tests 3.00s, environment 26.95s)
