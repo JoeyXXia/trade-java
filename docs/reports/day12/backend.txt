@@ -1,0 +1,821 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] commerceflow                                                       [pom]
+[INFO] contracts                                                          [jar]
+[INFO] trade-service                                                      [jar]
+[INFO] payment-simulator                                                  [jar]
+[INFO]
+[INFO] -------------------< dev.commerceflow:commerceflow >--------------------
+[INFO] Building commerceflow 0.1.0-SNAPSHOT                               [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ commerceflow ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO]
+[INFO] ---------------------< dev.commerceflow:contracts >---------------------
+[INFO] Building contracts 0.1.0-SNAPSHOT                                  [2/4]
+[INFO]   from backend\contracts\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ contracts ---
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO]
+[INFO] --- compiler:3.14.1:compile (default-compile) @ contracts ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\test\resources
+[INFO]
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ contracts ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.6:test (default-test) @ contracts ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.2:jar (default-jar) @ contracts ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO]
+[INFO] -------------------< dev.commerceflow:trade-service >-------------------
+[INFO] Building trade-service 0.1.0-SNAPSHOT                              [3/4]
+[INFO]   from backend\trade-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ trade-service ---
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ trade-service ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 8 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.1:compile (default-compile) @ trade-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 34 source files with javac [debug parameters release 21] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ trade-service ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\trade-service\src\test\resources
+[INFO]
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ trade-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target\test-classes
+[INFO]
+[INFO] --- surefire:3.5.6:test (default-test) @ trade-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.trade.HealthEndpointTest
+15:28:37.203 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.commerceflow.trade.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:28:37.332 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.HealthEndpointTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:28:37.907+08:00  INFO [trace=] 35740 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : Starting HealthEndpointTest using Java 21.0.13 with PID 35740 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:28:37.909+08:00  INFO [trace=] 35740 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T15:28:40.225+08:00  INFO [trace=] 35740 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:28:40.249+08:00  INFO [trace=] 35740 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:28:40.249+08:00  INFO [trace=] 35740 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:28:40.376+08:00  INFO [trace=] 35740 --- [trade-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:28:40.377+08:00  INFO [trace=] 35740 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2449 ms
+2026-12-01T15:28:40.992+08:00  INFO [trace=] 35740 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:28:41.774+08:00  INFO [trace=] 35740 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:28:42.696+08:00  INFO [trace=] 35740 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 10326 (http) with context path '/'
+2026-12-01T15:28:42.715+08:00  INFO [trace=] 35740 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : Started HealthEndpointTest in 5.202 seconds (process running for 6.266)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (H:\codex\???\java-trade\.tools\m2\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-01T15:28:43.770+08:00  INFO [trace=] 35740 --- [trade-service] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:28:43.770+08:00  INFO [trace=] 35740 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:28:43.772+08:00  INFO [trace=] 35740 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.990 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Running dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.2:jar (default-jar) @ trade-service ---
+[INFO] Building jar: H:\codex\��Ŀ\java-trade\backend\trade-service\target\trade-service-0.1.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ trade-service ---
+[INFO] Replacing main artifact H:\codex\��Ŀ\java-trade\backend\trade-service\target\trade-service-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to H:\codex\��Ŀ\java-trade\backend\trade-service\target\trade-service-0.1.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] --- failsafe:3.5.6:integration-test (default) @ trade-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.trade.infrastructure.AuthorizationIT
+15:28:47.037 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.AuthorizationIT]: AuthorizationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:28:47.199 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.AuthorizationIT
+15:28:47.374 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+15:28:47.378 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+15:28:47.434 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+15:28:47.657 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+15:28:47.980 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+15:28:47.982 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+15:28:48.006 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker:
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 7866 MB
+  Labels:
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+15:28:48.146 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+15:28:48.466 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: a04503f427decd13a06eed8ff088382026f86a30dfa2dd2eba9f1d240523c47e
+15:28:48.874 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.7265605S
+15:28:48.880 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+15:28:48.880 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+15:28:48.880 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+15:28:48.920 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+15:28:49.058 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: b4ab5c14f533430fe89db1048fee7a66233e1ea61e6258788f6ca812dad823f9
+15:28:49.380 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Waiting for database connection to become available at jdbc:mysql://localhost:1737/cf_authorization using query 'SELECT 1'
+15:29:01.068 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT12.1484173S
+15:29:01.068 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container is started (JDBC URL: jdbc:mysql://localhost:1737/cf_authorization)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:29:02.180+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:1737/cf_authorization (MySQL 8.4)
+2026-12-01T15:29:02.280+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:29:02.326+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_authorization`.`flyway_schema_history` does not exist yet
+2026-12-01T15:29:02.332+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.034s)
+2026-12-01T15:29:02.375+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_authorization`.`flyway_schema_history` ...
+2026-12-01T15:29:02.504+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_authorization`: << Empty Schema >>
+2026-12-01T15:29:02.519+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "1 - create app user"
+2026-12-01T15:29:02.621+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "2 - add user role"
+2026-12-01T15:29:02.763+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "3 - refresh sessions and throttle"
+2026-12-01T15:29:03.009+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "4 - identity audit"
+2026-12-01T15:29:03.200+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "5 - catalog"
+2026-12-01T15:29:03.455+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "6 - inventory reservations"
+2026-12-01T15:29:03.715+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "7 - catalog cache repair"
+2026-12-01T15:29:03.807+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_authorization` to version "8 - pricing coupons"
+2026-12-01T15:29:04.082+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_authorization`, now at version v8 (execution time 00:01.277s)
+2026-12-01T15:29:04.104+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.infrastructure.AuthorizationIT     : Starting AuthorizationIT using Java 21.0.13 with PID 37516 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:29:04.105+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.infrastructure.AuthorizationIT     : The following 2 profiles are active: "database", "authorization-fixture"
+2026-12-01T15:29:06.374+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:29:06.416+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:29:06.418+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:29:06.534+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:29:06.535+08:00  INFO [trace=] 37516 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2414 ms
+2026-12-01T15:29:06.963+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T15:29:07.021+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7699e60a
+2026-12-01T15:29:07.023+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T15:29:07.553+08:00  INFO [trace=] 37516 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:29:08.108+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:29:08.809+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 1845 (http) with context path '/'
+2026-12-01T15:29:08.825+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.infrastructure.AuthorizationIT     : Started AuthorizationIT in 7.711 seconds (process running for 22.721)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (H:\codex\???\java-trade\.tools\m2\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-01T15:29:09.811+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:29:09.811+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:29:09.812+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.44 s -- in dev.commerceflow.trade.infrastructure.AuthorizationIT
+[INFO] Running dev.commerceflow.trade.infrastructure.CatalogCacheIT
+2026-12-01T15:29:13.296+08:00  INFO [trace=] 37516 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.CatalogCacheIT]: CatalogCacheIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T15:29:13.298+08:00  INFO [trace=] 37516 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.CatalogCacheIT
+2026-12-01T15:29:13.303+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+2026-12-01T15:29:13.448+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: a31fcde44c5cb6fe815b3e3f0247692c04661b19c4db67ad0c1bc271986054f5
+2026-12-01T15:29:13.743+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Waiting for database connection to become available at jdbc:mysql://localhost:4599/cf_cache using query 'SELECT 1'
+2026-12-01T15:29:25.372+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT12.0690751S
+2026-12-01T15:29:25.373+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container is started (JDBC URL: jdbc:mysql://localhost:4599/cf_cache)
+2026-12-01T15:29:25.412+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.redis:7.4.12@sha256:2e3eb1...         : Creating container for image: redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90
+2026-12-01T15:29:25.512+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.redis:7.4.12@sha256:2e3eb1...         : Container redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90 is starting: a86110c43b7cf91b1384881a31383d04adf56b7f5441e55d6b5c5c255dfc6fc5
+2026-12-01T15:29:25.812+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.redis:7.4.12@sha256:2e3eb1...         : Container redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90 started in PT0.3994978S
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:29:25.915+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:4599/cf_cache (MySQL 8.4)
+2026-12-01T15:29:25.929+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:29:25.950+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_cache`.`flyway_schema_history` does not exist yet
+2026-12-01T15:29:25.953+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.020s)
+2026-12-01T15:29:25.989+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_cache`.`flyway_schema_history` ...
+2026-12-01T15:29:26.090+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_cache`: << Empty Schema >>
+2026-12-01T15:29:26.097+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "1 - create app user"
+2026-12-01T15:29:26.194+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "2 - add user role"
+2026-12-01T15:29:26.333+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "3 - refresh sessions and throttle"
+2026-12-01T15:29:26.543+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "4 - identity audit"
+2026-12-01T15:29:26.741+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "5 - catalog"
+2026-12-01T15:29:26.938+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "6 - inventory reservations"
+2026-12-01T15:29:27.194+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "7 - catalog cache repair"
+2026-12-01T15:29:27.284+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_cache` to version "8 - pricing coupons"
+2026-12-01T15:29:27.536+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_cache`, now at version v8 (execution time 00:01.198s)
+2026-12-01T15:29:27.543+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.CatalogCacheIT  : Starting CatalogCacheIT using Java 21.0.13 with PID 37516 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:29:27.544+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.CatalogCacheIT  : The following 2 profiles are active: "database", "catalog-cache"
+2026-12-01T15:29:27.978+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:29:27.980+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:29:27.980+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:29:28.051+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:29:28.051+08:00  INFO [trace=] 37516 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 506 ms
+2026-12-01T15:29:28.104+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-01T15:29:28.126+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2a32be8d
+2026-12-01T15:29:28.127+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-01T15:29:28.499+08:00  INFO [trace=] 37516 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:29:28.632+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:29:28.838+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 4457 (http) with context path '/'
+2026-12-01T15:29:28.853+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.CatalogCacheIT  : Started CatalogCacheIT in 3.038 seconds (process running for 42.749)
+2026-12-01T15:29:29.929+08:00  WARN [trace=] 37516 --- [trade-service] [           main] d.c.trade.catalog.CatalogCache           : Catalog cache unavailable; using database or pending repair
+2026-12-01T15:29:30.190+08:00  WARN [trace=] 37516 --- [trade-service] [           main] d.c.trade.catalog.CatalogCache           : Catalog cache unavailable; using database or pending repair
+2026-12-01T15:29:30.454+08:00  WARN [trace=] 37516 --- [trade-service] [           main] d.c.trade.catalog.CatalogCache           : Catalog cache unavailable; using database or pending repair
+2026-12-01T15:29:30.720+08:00  WARN [trace=] 37516 --- [trade-service] [           main] d.c.trade.catalog.CatalogCache           : Catalog cache unavailable; using database or pending repair
+2026-12-01T15:29:37.481+08:00  INFO [trace=] 37516 --- [trade-service] [xecutorLoop-1-2] i.l.core.protocol.ConnectionWatchdog     : Reconnecting, last destination was localhost/127.0.0.1:4447
+2026-12-01T15:29:37.487+08:00  WARN [trace=] 37516 --- [trade-service] [ioEventLoop-4-2] i.l.core.protocol.ConnectionWatchdog     : Cannot reconnect to [localhost/<unresolved>:4447]: Connection closed prematurely
+
+io.lettuce.core.RedisConnectionException: Connection closed prematurely
+	at io.lettuce.core.protocol.RedisHandshakeHandler.channelInactive(RedisHandshakeHandler.java:76) ~[lettuce-core-6.6.0.RELEASE.jar:6.6.0.RELEASE/643bd47]
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:303) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.lettuce.core.ChannelGroupListener.channelInactive(ChannelGroupListener.java:54) ~[lettuce-core-6.6.0.RELEASE.jar:6.6.0.RELEASE/643bd47]
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:303) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelInactive(DefaultChannelPipeline.java:1352) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:301) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.DefaultChannelPipeline.fireChannelInactive(DefaultChannelPipeline.java:850) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.AbstractChannel$AbstractUnsafe$7.run(AbstractChannel.java:811) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173) ~[netty-common-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166) ~[netty-common-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472) ~[netty-common-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566) ~[netty-transport-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998) ~[netty-common-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[netty-common-4.1.135.Final.jar:4.1.135.Final]
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[netty-common-4.1.135.Final.jar:4.1.135.Final]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.89 s -- in dev.commerceflow.trade.infrastructure.CatalogCacheIT
+[INFO] Running dev.commerceflow.trade.infrastructure.CatalogIT
+2026-12-01T15:29:38.185+08:00  INFO [trace=] 37516 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.CatalogIT]: CatalogIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T15:29:38.187+08:00  INFO [trace=] 37516 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.CatalogIT
+2026-12-01T15:29:38.191+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+2026-12-01T15:29:38.316+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: 656669ee003da9c3ea68d5cdbc9aee31241d3df2ba9d53da38e03da1ae379a35
+2026-12-01T15:29:38.612+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Waiting for database connection to become available at jdbc:mysql://localhost:9820/cf_catalog using query 'SELECT 1'
+2026-12-01T15:29:46.571+08:00  INFO [trace=] 37516 --- [trade-service] [ecutorLoop-1-10] i.l.core.protocol.ConnectionWatchdog     : Reconnecting, last destination was localhost/<unresolved>:4447
+2026-12-01T15:29:46.574+08:00  WARN [trace=] 37516 --- [trade-service] [oEventLoop-4-14] i.l.core.protocol.ConnectionWatchdog     : Cannot reconnect to [localhost/<unresolved>:4447]: Connection refused: getsockopt: localhost/127.0.0.1:4447
+2026-12-01T15:29:50.198+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT12.0075874S
+2026-12-01T15:29:50.198+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container is started (JDBC URL: jdbc:mysql://localhost:9820/cf_catalog)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:29:50.295+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:9820/cf_catalog (MySQL 8.4)
+2026-12-01T15:29:50.306+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:29:50.323+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_catalog`.`flyway_schema_history` does not exist yet
+2026-12-01T15:29:50.325+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.015s)
+2026-12-01T15:29:50.346+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_catalog`.`flyway_schema_history` ...
+2026-12-01T15:29:50.461+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_catalog`: << Empty Schema >>
+2026-12-01T15:29:50.467+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "1 - create app user"
+2026-12-01T15:29:50.553+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "2 - add user role"
+2026-12-01T15:29:50.690+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "3 - refresh sessions and throttle"
+2026-12-01T15:29:50.923+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "4 - identity audit"
+2026-12-01T15:29:51.098+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "5 - catalog"
+2026-12-01T15:29:51.287+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "6 - inventory reservations"
+2026-12-01T15:29:51.604+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "7 - catalog cache repair"
+2026-12-01T15:29:51.694+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_catalog` to version "8 - pricing coupons"
+2026-12-01T15:29:51.943+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_catalog`, now at version v8 (execution time 00:01.260s)
+2026-12-01T15:29:51.951+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.CatalogIT       : Starting CatalogIT using Java 21.0.13 with PID 37516 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:29:51.952+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.CatalogIT       : The following 1 profile is active: "database"
+2026-12-01T15:29:52.302+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:29:52.303+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:29:52.303+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:29:52.375+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:29:52.375+08:00  INFO [trace=] 37516 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 421 ms
+2026-12-01T15:29:52.407+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-01T15:29:52.424+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@305a362a
+2026-12-01T15:29:52.424+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-01T15:29:52.485+08:00  INFO [trace=] 37516 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:29:52.566+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:29:52.695+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 12163 (http) with context path '/'
+2026-12-01T15:29:52.698+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.CatalogIT       : Started CatalogIT in 2.497 seconds (process running for 66.594)
+2026-12-01T15:29:52.709+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-3-exec-1] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:29:52.709+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:29:52.711+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-01T15:29:54.865+08:00  INFO [trace=] 37516 --- [trade-service] [ecutorLoop-1-12] i.l.core.protocol.ConnectionWatchdog     : Reconnecting, last destination was localhost/<unresolved>:4447
+2026-12-01T15:29:54.867+08:00  WARN [trace=] 37516 --- [trade-service] [oEventLoop-4-15] i.l.core.protocol.ConnectionWatchdog     : Cannot reconnect to [localhost/<unresolved>:4447]: Connection refused: getsockopt: localhost/127.0.0.1:4447
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.20 s -- in dev.commerceflow.trade.infrastructure.CatalogIT
+[INFO] Running dev.commerceflow.trade.infrastructure.InventoryReservationsIT
+2026-12-01T15:29:56.392+08:00  INFO [trace=] 37516 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.InventoryReservationsIT]: InventoryReservationsIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T15:29:56.395+08:00  INFO [trace=] 37516 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.InventoryReservationsIT
+2026-12-01T15:29:56.398+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+2026-12-01T15:29:56.529+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: ca2f295d88a8524b86ad6aabee758cd7f776fa416a8e3c3dc0474d819b3c0ef5
+2026-12-01T15:29:56.810+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Waiting for database connection to become available at jdbc:mysql://localhost:2142/cf_inventory using query 'SELECT 1'
+2026-12-01T15:30:08.511+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT12.1130095S
+2026-12-01T15:30:08.511+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container is started (JDBC URL: jdbc:mysql://localhost:2142/cf_inventory)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:30:08.583+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:2142/cf_inventory (MySQL 8.4)
+2026-12-01T15:30:08.595+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:08.608+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_inventory`.`flyway_schema_history` does not exist yet
+2026-12-01T15:30:08.609+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.012s)
+2026-12-01T15:30:08.633+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_inventory`.`flyway_schema_history` ...
+2026-12-01T15:30:08.708+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_inventory`: << Empty Schema >>
+2026-12-01T15:30:08.713+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "1 - create app user"
+2026-12-01T15:30:08.812+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "2 - add user role"
+2026-12-01T15:30:08.953+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "3 - refresh sessions and throttle"
+2026-12-01T15:30:09.164+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "4 - identity audit"
+2026-12-01T15:30:09.340+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "5 - catalog"
+2026-12-01T15:30:09.534+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "6 - inventory reservations"
+2026-12-01T15:30:09.833+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "7 - catalog cache repair"
+2026-12-01T15:30:09.922+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_inventory` to version "8 - pricing coupons"
+2026-12-01T15:30:10.178+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_inventory`, now at version v8 (execution time 00:01.242s)
+2026-12-01T15:30:10.185+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.i.InventoryReservationsIT          : Starting InventoryReservationsIT using Java 21.0.13 with PID 37516 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:30:10.185+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.i.InventoryReservationsIT          : The following 1 profile is active: "database"
+2026-12-01T15:30:10.485+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:30:10.486+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:30:10.486+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:30:10.544+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.a.c.c.C.[Tomcat-3].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:30:10.545+08:00  INFO [trace=] 37516 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 358 ms
+2026-12-01T15:30:10.578+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-01T15:30:10.595+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@58830b31
+2026-12-01T15:30:10.595+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-01T15:30:10.648+08:00  INFO [trace=] 37516 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:30:10.725+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:30:10.817+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 12569 (http) with context path '/'
+2026-12-01T15:30:10.822+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.i.InventoryReservationsIT          : Started InventoryReservationsIT in 2.309 seconds (process running for 84.718)
+2026-12-01T15:30:10.835+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-4-exec-1] o.a.c.c.C.[Tomcat-3].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:30:10.835+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:30:10.836+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-01T15:30:11.263+08:00  INFO [trace=] 37516 --- [trade-service] [ecutorLoop-1-14] i.l.core.protocol.ConnectionWatchdog     : Reconnecting, last destination was localhost/<unresolved>:4447
+2026-12-01T15:30:11.266+08:00  WARN [trace=] 37516 --- [trade-service] [oEventLoop-4-16] i.l.core.protocol.ConnectionWatchdog     : Cannot reconnect to [localhost/<unresolved>:4447]: Connection refused: getsockopt: localhost/127.0.0.1:4447
+DAY10 concurrency=100 capacity=25 elapsedMs=1568.968 p50Ms=1068.834 p95Ms=1509.604 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}
+DAY10 concurrency=100 releaseOutcomes={RELEASED=100}
+DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true
+DAY10 concurrency=200 capacity=50 elapsedMs=2793.353 p50Ms=1880.090 p95Ms=2696.619 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}
+DAY10 concurrency=200 releaseOutcomes={RELEASED=200}
+DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true
+DAY10 concurrency=500 capacity=125 elapsedMs=3224.698 p50Ms=3019.435 p95Ms=3023.939 outcomes={INSUFFICIENT_STOCK=28, POOL_TIMEOUT=364, RESERVED=108}
+DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+DAY10 concurrency=500 releaseRequests=500 uniqueOrders=108 allOrdersReleased=true balancesReconciled=true
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.33 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationsIT
+[INFO] Running dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+2026-12-01T15:30:32.727+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+2026-12-01T15:30:32.876+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: 1fffdfe9b995777c343da163d1cd2c87605ad02292b248070b9b73f2e7dda244
+2026-12-01T15:30:33.193+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Waiting for database connection to become available at jdbc:mysql://localhost:6241/cf_bootstrap using query 'SELECT 1'
+2026-12-01T15:30:41.363+08:00  INFO [trace=] 37516 --- [trade-service] [xecutorLoop-1-1] i.l.core.protocol.ConnectionWatchdog     : Reconnecting, last destination was localhost/<unresolved>:4447
+2026-12-01T15:30:41.364+08:00  WARN [trace=] 37516 --- [trade-service] [ioEventLoop-4-1] i.l.core.protocol.ConnectionWatchdog     : Cannot reconnect to [localhost/<unresolved>:4447]: Connection refused: getsockopt: localhost/127.0.0.1:4447
+2026-12-01T15:30:43.749+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT11.0223228S
+2026-12-01T15:30:43.750+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container is started (JDBC URL: jdbc:mysql://localhost:6241/cf_bootstrap)
+2026-12-01T15:30:43.800+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:6241/cf_test_772e490d75204452a19590a425cc6aeb?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+2026-12-01T15:30:43.810+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:43.826+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_test_772e490d75204452a19590a425cc6aeb`.`flyway_schema_history` does not exist yet
+2026-12-01T15:30:43.828+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.015s)
+2026-12-01T15:30:43.853+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_test_772e490d75204452a19590a425cc6aeb`.`flyway_schema_history` ...
+2026-12-01T15:30:43.945+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_test_772e490d75204452a19590a425cc6aeb`: << Empty Schema >>
+2026-12-01T15:30:43.951+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "1 - create app user"
+2026-12-01T15:30:43.982+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@14623a4f (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:30:44.037+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "2 - add user role"
+2026-12-01T15:30:44.183+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "3 - refresh sessions and throttle"
+2026-12-01T15:30:44.408+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "4 - identity audit"
+2026-12-01T15:30:44.584+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "5 - catalog"
+2026-12-01T15:30:44.788+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "6 - inventory reservations"
+2026-12-01T15:30:45.036+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "7 - catalog cache repair"
+2026-12-01T15:30:45.159+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_772e490d75204452a19590a425cc6aeb` to version "8 - pricing coupons"
+2026-12-01T15:30:45.422+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_test_772e490d75204452a19590a425cc6aeb`, now at version v8 (execution time 00:01.250s)
+2026-12-01T15:30:45.469+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:6241/cf_test_772e490d75204452a19590a425cc6aeb?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+2026-12-01T15:30:45.476+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:45.914+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:6241/cf_test_b0da3f0197734f338397bfccee2fb123?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+2026-12-01T15:30:45.921+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:45.933+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_test_b0da3f0197734f338397bfccee2fb123`.`flyway_schema_history` does not exist yet
+2026-12-01T15:30:45.935+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.012s)
+2026-12-01T15:30:45.952+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_test_b0da3f0197734f338397bfccee2fb123`.`flyway_schema_history` ...
+2026-12-01T15:30:46.047+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_test_b0da3f0197734f338397bfccee2fb123`: << Empty Schema >>
+2026-12-01T15:30:46.053+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "1 - create app user"
+2026-12-01T15:30:46.143+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "2 - add user role"
+2026-12-01T15:30:46.290+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "3 - refresh sessions and throttle"
+2026-12-01T15:30:46.516+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "4 - identity audit"
+2026-12-01T15:30:46.707+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "5 - catalog"
+2026-12-01T15:30:46.905+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "6 - inventory reservations"
+2026-12-01T15:30:47.201+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "7 - catalog cache repair"
+2026-12-01T15:30:47.290+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_b0da3f0197734f338397bfccee2fb123` to version "8 - pricing coupons"
+2026-12-01T15:30:47.552+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_test_b0da3f0197734f338397bfccee2fb123`, now at version v8 (execution time 00:01.267s)
+2026-12-01T15:30:47.769+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@71782922 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:30:48.012+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:6241/cf_bootstrap?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+2026-12-01T15:30:48.018+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:48.031+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_bootstrap`.`flyway_schema_history` does not exist yet
+2026-12-01T15:30:48.032+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.012s)
+2026-12-01T15:30:48.062+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_bootstrap`.`flyway_schema_history` ...
+2026-12-01T15:30:48.160+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_bootstrap`: << Empty Schema >>
+2026-12-01T15:30:48.165+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "1 - create app user"
+2026-12-01T15:30:48.241+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "2 - add user role"
+2026-12-01T15:30:48.371+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "3 - refresh sessions and throttle"
+2026-12-01T15:30:48.588+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "4 - identity audit"
+2026-12-01T15:30:48.761+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "5 - catalog"
+2026-12-01T15:30:48.936+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "6 - inventory reservations"
+2026-12-01T15:30:49.234+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "7 - catalog cache repair"
+2026-12-01T15:30:49.318+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_bootstrap` to version "8 - pricing coupons"
+2026-12-01T15:30:49.557+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_bootstrap`, now at version v8 (execution time 00:01.196s)
+2026-12-01T15:30:49.659+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:6241/cf_test_76f98dcbb6544634a1c0ee760068b28c?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+2026-12-01T15:30:49.667+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:49.676+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_test_76f98dcbb6544634a1c0ee760068b28c`.`flyway_schema_history` does not exist yet
+2026-12-01T15:30:49.705+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:49.716+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_test_76f98dcbb6544634a1c0ee760068b28c`.`flyway_schema_history` does not exist yet
+2026-12-01T15:30:49.718+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.011s)
+2026-12-01T15:30:49.731+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_test_76f98dcbb6544634a1c0ee760068b28c`.`flyway_schema_history` ...
+2026-12-01T15:30:49.836+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_test_76f98dcbb6544634a1c0ee760068b28c`: << Empty Schema >>
+2026-12-01T15:30:49.842+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "1 - create app user"
+2026-12-01T15:30:49.920+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "2 - add user role"
+2026-12-01T15:30:50.079+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "3 - refresh sessions and throttle"
+2026-12-01T15:30:50.314+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "4 - identity audit"
+2026-12-01T15:30:50.508+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "5 - catalog"
+2026-12-01T15:30:50.702+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "6 - inventory reservations"
+2026-12-01T15:30:50.961+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "7 - catalog cache repair"
+2026-12-01T15:30:51.081+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` to version "8 - pricing coupons"
+2026-12-01T15:30:51.346+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_test_76f98dcbb6544634a1c0ee760068b28c`, now at version v8 (execution time 00:01.237s)
+2026-12-01T15:30:51.388+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:51.402+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.012s)
+2026-12-01T15:30:51.415+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_test_76f98dcbb6544634a1c0ee760068b28c`: 8
+2026-12-01T15:30:51.417+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Schema `cf_test_76f98dcbb6544634a1c0ee760068b28c` is up to date. No migration necessary.
+2026-12-01T15:30:51.440+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:51.850+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:6241/cf_test_de45edaa2efa4213a64a52c66c6780a3?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+2026-12-01T15:30:51.857+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:30:51.870+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_test_de45edaa2efa4213a64a52c66c6780a3`.`flyway_schema_history` does not exist yet
+2026-12-01T15:30:51.872+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.012s)
+2026-12-01T15:30:51.887+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_test_de45edaa2efa4213a64a52c66c6780a3`.`flyway_schema_history` ...
+2026-12-01T15:30:51.965+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_test_de45edaa2efa4213a64a52c66c6780a3`: << Empty Schema >>
+2026-12-01T15:30:51.971+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "1 - create app user"
+2026-12-01T15:30:52.060+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "2 - add user role"
+2026-12-01T15:30:52.211+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "3 - refresh sessions and throttle"
+2026-12-01T15:30:52.430+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "4 - identity audit"
+2026-12-01T15:30:52.615+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "5 - catalog"
+2026-12-01T15:30:52.802+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "6 - inventory reservations"
+2026-12-01T15:30:53.094+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "7 - catalog cache repair"
+2026-12-01T15:30:53.200+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_test_de45edaa2efa4213a64a52c66c6780a3` to version "8 - pricing coupons"
+2026-12-01T15:30:53.455+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_test_de45edaa2efa4213a64a52c66c6780a3`, now at version v8 (execution time 00:01.243s)
+2026-12-01T15:30:53.491+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.68 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Running dev.commerceflow.trade.infrastructure.PricingIT
+2026-12-01T15:30:54.404+08:00  INFO [trace=] 37516 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.PricingIT]: PricingIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T15:30:54.406+08:00  INFO [trace=] 37516 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.PricingIT
+2026-12-01T15:30:54.408+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+2026-12-01T15:30:54.538+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: 4ef4ab9728de90660401113e6f07c61cb30dc59b3ae0163ab3189f0c6f9efe40
+2026-12-01T15:30:54.829+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Waiting for database connection to become available at jdbc:mysql://localhost:6545/cf_pricing using query 'SELECT 1'
+2026-12-01T15:30:56.266+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@744dc500 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:30:56.622+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@5a7d732a (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:30:59.565+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6a7c607e (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:00.047+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@7003ddf4 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:01.400+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@7699e60a (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:04.722+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@2a32be8d (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:04.753+08:00  WARN [trace=] 37516 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@22770a75 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:06.356+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT11.9482196S
+2026-12-01T15:31:06.356+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container is started (JDBC URL: jdbc:mysql://localhost:6545/cf_pricing)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:31:06.424+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:6545/cf_pricing (MySQL 8.4)
+2026-12-01T15:31:06.434+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:31:06.446+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_pricing`.`flyway_schema_history` does not exist yet
+2026-12-01T15:31:06.448+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.012s)
+2026-12-01T15:31:06.468+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_pricing`.`flyway_schema_history` ...
+2026-12-01T15:31:06.552+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_pricing`: << Empty Schema >>
+2026-12-01T15:31:06.556+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "1 - create app user"
+2026-12-01T15:31:06.635+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "2 - add user role"
+2026-12-01T15:31:06.778+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "3 - refresh sessions and throttle"
+2026-12-01T15:31:06.823+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@46d5b90d (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:06.993+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "4 - identity audit"
+2026-12-01T15:31:07.175+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "5 - catalog"
+2026-12-01T15:31:07.373+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "6 - inventory reservations"
+2026-12-01T15:31:07.640+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "7 - catalog cache repair"
+2026-12-01T15:31:07.740+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_pricing` to version "8 - pricing coupons"
+2026-12-01T15:31:08.009+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_pricing`, now at version v8 (execution time 00:01.232s)
+2026-12-01T15:31:08.016+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.PricingIT       : Starting PricingIT using Java 21.0.13 with PID 37516 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:31:08.016+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.PricingIT       : The following 1 profile is active: "database"
+2026-12-01T15:31:08.302+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:31:08.303+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:31:08.303+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:31:08.362+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.a.c.c.C.[Tomcat-4].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:31:08.362+08:00  INFO [trace=] 37516 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 345 ms
+2026-12-01T15:31:08.393+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-01T15:31:08.410+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection com.mysql.cj.jdbc.ConnectionImpl@438e6a90
+2026-12-01T15:31:08.410+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-01T15:31:08.469+08:00  INFO [trace=] 37516 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:31:08.528+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:31:08.594+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 4909 (http) with context path '/'
+2026-12-01T15:31:08.597+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.trade.infrastructure.PricingIT       : Started PricingIT in 2.239 seconds (process running for 142.493)
+2026-12-01T15:31:08.606+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-5-exec-1] o.a.c.c.C.[Tomcat-4].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:31:08.606+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:31:08.607+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-01T15:31:11.463+08:00  INFO [trace=] 37516 --- [trade-service] [xecutorLoop-1-2] i.l.core.protocol.ConnectionWatchdog     : Reconnecting, last destination was localhost/<unresolved>:4447
+2026-12-01T15:31:11.464+08:00  WARN [trace=] 37516 --- [trade-service] [ioEventLoop-4-2] i.l.core.protocol.ConnectionWatchdog     : Cannot reconnect to [localhost/<unresolved>:4447]: Connection refused: getsockopt: localhost/127.0.0.1:4447
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.55 s -- in dev.commerceflow.trade.infrastructure.PricingIT
+[INFO] Running dev.commerceflow.trade.infrastructure.RedisInfrastructureIT
+2026-12-01T15:31:14.959+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.redis:7.4.12@sha256:2e3eb1...         : Creating container for image: redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90
+2026-12-01T15:31:15.050+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.redis:7.4.12@sha256:2e3eb1...         : Container redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90 is starting: 0370d18c6cc8788887833da7ad0d65d3721a996d251eedbeadb8a58af54f5612
+2026-12-01T15:31:15.350+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.redis:7.4.12@sha256:2e3eb1...         : Container redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90 started in PT0.3908843S
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.912 s -- in dev.commerceflow.trade.infrastructure.RedisInfrastructureIT
+[INFO] Running dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+2026-12-01T15:31:15.872+08:00  INFO [trace=] 37516 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.TokenLifecycleIT]: TokenLifecycleIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T15:31:15.874+08:00  INFO [trace=] 37516 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+2026-12-01T15:31:15.877+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+2026-12-01T15:31:15.997+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: 3f78bb42f9ffd7979c4fbabb6e3ce7c00d95d883f3092d179dc03e3e2097445d
+2026-12-01T15:31:16.296+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Waiting for database connection to become available at jdbc:mysql://localhost:2088/cf_tokens using query 'SELECT 1'
+2026-12-01T15:31:18.125+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@3d72fb3 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:18.172+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@321e0c4a (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:19.865+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@5968c6d5 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:20.348+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@63f8d0fc (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:20.894+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@1f9380c6 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:21.659+08:00  WARN [trace=] 37516 --- [trade-service] [l-2:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-2 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@5d2db322 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:27.808+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT11.9313041S
+2026-12-01T15:31:27.808+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container is started (JDBC URL: jdbc:mysql://localhost:2088/cf_tokens)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:31:27.873+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:2088/cf_tokens (MySQL 8.4)
+2026-12-01T15:31:27.883+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:31:27.896+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_tokens`.`flyway_schema_history` does not exist yet
+2026-12-01T15:31:27.898+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.013s)
+2026-12-01T15:31:27.918+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_tokens`.`flyway_schema_history` ...
+2026-12-01T15:31:27.991+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_tokens`: << Empty Schema >>
+2026-12-01T15:31:27.996+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "1 - create app user"
+2026-12-01T15:31:28.086+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "2 - add user role"
+2026-12-01T15:31:28.233+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "3 - refresh sessions and throttle"
+2026-12-01T15:31:28.460+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "4 - identity audit"
+2026-12-01T15:31:28.636+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "5 - catalog"
+2026-12-01T15:31:28.819+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "6 - inventory reservations"
+2026-12-01T15:31:29.056+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "7 - catalog cache repair"
+2026-12-01T15:31:29.167+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_tokens` to version "8 - pricing coupons"
+2026-12-01T15:31:29.443+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_tokens`, now at version v8 (execution time 00:01.247s)
+2026-12-01T15:31:29.450+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.infrastructure.TokenLifecycleIT    : Starting TokenLifecycleIT using Java 21.0.13 with PID 37516 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:31:29.450+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.infrastructure.TokenLifecycleIT    : The following 1 profile is active: "database"
+2026-12-01T15:31:29.751+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:31:29.752+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:31:29.752+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:31:29.816+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.a.c.c.C.[Tomcat-5].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:31:29.816+08:00  INFO [trace=] 37516 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 365 ms
+2026-12-01T15:31:29.851+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-12-01T15:31:29.869+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection com.mysql.cj.jdbc.ConnectionImpl@31cf5483
+2026-12-01T15:31:29.869+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-12-01T15:31:29.929+08:00  INFO [trace=] 37516 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:31:29.985+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:31:30.057+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9049 (http) with context path '/'
+2026-12-01T15:31:30.059+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.infrastructure.TokenLifecycleIT    : Started TokenLifecycleIT in 2.249 seconds (process running for 163.956)
+2026-12-01T15:31:30.068+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-6-exec-1] o.a.c.c.C.[Tomcat-5].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:31:30.068+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:31:30.068+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-01T15:31:30.263+08:00  WARN [trace=] 37516 --- [trade-service] [l-3:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-3 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@e99eae8 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:31.329+08:00  WARN [trace=] 37516 --- [trade-service] [l-3:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-3 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@4fa4e0d3 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:33.010+08:00  WARN [trace=] 37516 --- [trade-service] [l-3:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-3 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@3fae0f28 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.20 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+[INFO] Running dev.commerceflow.trade.infrastructure.UserAuthenticationIT
+2026-12-01T15:31:33.069+08:00  INFO [trace=] 37516 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.UserAuthenticationIT]: UserAuthenticationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T15:31:33.071+08:00  INFO [trace=] 37516 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.UserAuthenticationIT
+2026-12-01T15:31:33.074+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+2026-12-01T15:31:33.195+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: 21a4d61cca6e23dcc0ec5283a27f9adb35206a9d8d7814e1415c7cc9da70bcee
+2026-12-01T15:31:33.517+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Waiting for database connection to become available at jdbc:mysql://localhost:14536/cf_identity using query 'SELECT 1'
+2026-12-01T15:31:38.779+08:00  WARN [trace=] 37516 --- [trade-service] [l-3:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-3 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@7ea16c9f (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:40.132+08:00  WARN [trace=] 37516 --- [trade-service] [l-3:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-3 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@2f8b1f9c (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:40.301+08:00  WARN [trace=] 37516 --- [trade-service] [l-3:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-3 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@305a362a (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:40.987+08:00  WARN [trace=] 37516 --- [trade-service] [l-3:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-3 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6013920a (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:41.564+08:00  INFO [trace=] 37516 --- [trade-service] [xecutorLoop-1-4] i.l.core.protocol.ConnectionWatchdog     : Reconnecting, last destination was localhost/<unresolved>:4447
+2026-12-01T15:31:41.565+08:00  WARN [trace=] 37516 --- [trade-service] [ioEventLoop-4-3] i.l.core.protocol.ConnectionWatchdog     : Cannot reconnect to [localhost/<unresolved>:4447]: Connection refused: getsockopt: localhost/127.0.0.1:4447
+2026-12-01T15:31:44.539+08:00  WARN [trace=] 37516 --- [trade-service] [onnection-adder] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Pool is empty, failed to create/setup connection (0c4dc16c-f699-4fd6-a055-b9c03fee8f47)
+
+com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createCommunicationsException(SQLError.java:165) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:55) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:840) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:416) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:237) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:180) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144) ~[HikariCP-6.3.3.jar:na]
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:370) ~[HikariCP-6.3.3.jar:na]
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:207) ~[HikariCP-6.3.3.jar:na]
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488) ~[HikariCP-6.3.3.jar:na]
+	at com.zaxxer.hikari.pool.HikariPool$PoolEntryCreator.call(HikariPool.java:752) ~[HikariCP-6.3.3.jar:na]
+	at com.zaxxer.hikari.pool.HikariPool$PoolEntryCreator.call(HikariPool.java:731) ~[HikariCP-6.3.3.jar:na]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: com.mysql.cj.exceptions.CJCommunicationsException: Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) ~[na:na]
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) ~[na:na]
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) ~[na:na]
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:52) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:95) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:140) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.exceptions.ExceptionFactory.createCommunicationsException(ExceptionFactory.java:156) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:79) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.NativeSession.connect(NativeSession.java:142) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.jdbc.ConnectionImpl.connectOneTryOnly(ConnectionImpl.java:964) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:828) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	... 13 common frames omitted
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
+	at com.mysql.cj.protocol.StandardSocketFactory.connect(StandardSocketFactory.java:144) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	at com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:53) ~[mysql-connector-j-9.7.0.jar:9.7.0]
+	... 16 common frames omitted
+
+2026-12-01T15:31:45.735+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT12.6614286S
+2026-12-01T15:31:45.735+08:00  INFO [trace=] 37516 --- [trade-service] [           main] tc.mysql:8.4.13@sha256:a81d04...         : Container is started (JDBC URL: jdbc:mysql://localhost:14536/cf_identity)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:31:45.802+08:00  INFO [trace=] 37516 --- [trade-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:14536/cf_identity (MySQL 8.4)
+2026-12-01T15:31:45.814+08:00  WARN [trace=] 37516 --- [trade-service] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-12-01T15:31:45.828+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `cf_identity`.`flyway_schema_history` does not exist yet
+2026-12-01T15:31:45.830+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 8 migrations (execution time 00:00.013s)
+2026-12-01T15:31:45.852+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `cf_identity`.`flyway_schema_history` ...
+2026-12-01T15:31:46.003+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `cf_identity`: << Empty Schema >>
+2026-12-01T15:31:46.009+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "1 - create app user"
+2026-12-01T15:31:46.147+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "2 - add user role"
+2026-12-01T15:31:46.383+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "3 - refresh sessions and throttle"
+2026-12-01T15:31:46.770+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "4 - identity audit"
+2026-12-01T15:31:47.076+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "5 - catalog"
+2026-12-01T15:31:47.379+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "6 - inventory reservations"
+2026-12-01T15:31:47.718+08:00  WARN [trace=] 37516 --- [trade-service] [l-4:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-4 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@27662b8c (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-01T15:31:47.858+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "7 - catalog cache repair"
+2026-12-01T15:31:47.983+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `cf_identity` to version "8 - pricing coupons"
+2026-12-01T15:31:48.256+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `cf_identity`, now at version v8 (execution time 00:02.012s)
+2026-12-01T15:31:48.262+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.i.UserAuthenticationIT             : Starting UserAuthenticationIT using Java 21.0.13 with PID 37516 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-01T15:31:48.262+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.i.UserAuthenticationIT             : The following 1 profile is active: "database"
+2026-12-01T15:31:48.534+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:31:48.535+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:31:48.535+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:31:48.584+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.a.c.c.C.[Tomcat-6].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:31:48.584+08:00  INFO [trace=] 37516 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 320 ms
+2026-12-01T15:31:48.606+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-12-01T15:31:48.621+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection com.mysql.cj.jdbc.ConnectionImpl@603a1212
+2026-12-01T15:31:48.621+08:00  INFO [trace=] 37516 --- [trade-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-12-01T15:31:48.668+08:00  INFO [trace=] 37516 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-01T15:31:48.729+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:31:48.812+08:00  INFO [trace=] 37516 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 13922 (http) with context path '/'
+2026-12-01T15:31:48.816+08:00  INFO [trace=] 37516 --- [trade-service] [           main] d.c.t.i.UserAuthenticationIT             : Started UserAuthenticationIT in 3.077 seconds (process running for 182.713)
+2026-12-01T15:31:48.835+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-7-exec-1] o.a.c.c.C.[Tomcat-6].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:31:48.836+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-7-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:31:48.837+08:00  INFO [trace=] 37516 --- [trade-service] [1-auto-7-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.15 s -- in dev.commerceflow.trade.infrastructure.UserAuthenticationIT
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- failsafe:3.5.6:verify (default) @ trade-service ---
+[INFO]
+[INFO] -----------------< dev.commerceflow:payment-simulator >-----------------
+[INFO] Building payment-simulator 0.1.0-SNAPSHOT                          [4/4]
+[INFO]   from backend\payment-simulator\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ payment-simulator ---
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ payment-simulator ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.14.1:compile (default-compile) @ payment-simulator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ payment-simulator ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\payment-simulator\src\test\resources
+[INFO]
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ payment-simulator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.6:test (default-test) @ payment-simulator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.payment.HealthEndpointTest
+15:31:59.753 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.commerceflow.payment.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:31:59.870 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.commerceflow.payment.PaymentSimulatorApplication for test class dev.commerceflow.payment.HealthEndpointTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T15:32:00.434+08:00  INFO 16828 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : Starting HealthEndpointTest using Java 21.0.13 with PID 16828 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\payment-simulator)
+2026-12-01T15:32:00.435+08:00  INFO 16828 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T15:32:01.936+08:00  INFO 16828 --- [payment-simulator] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-01T15:32:01.952+08:00  INFO 16828 --- [payment-simulator] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T15:32:01.952+08:00  INFO 16828 --- [payment-simulator] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T15:32:02.026+08:00  INFO 16828 --- [payment-simulator] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-01T15:32:02.026+08:00  INFO 16828 --- [payment-simulator] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1561 ms
+2026-12-01T15:32:02.972+08:00  INFO 16828 --- [payment-simulator] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T15:32:03.262+08:00  INFO 16828 --- [payment-simulator] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 1551 (http) with context path '/'
+2026-12-01T15:32:03.276+08:00  INFO 16828 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : Started HealthEndpointTest in 3.218 seconds (process running for 4.209)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (H:\codex\???\java-trade\.tools\m2\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-01T15:32:04.333+08:00  INFO 16828 --- [payment-simulator] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T15:32:04.333+08:00  INFO 16828 --- [payment-simulator] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T15:32:04.335+08:00  INFO 16828 --- [payment-simulator] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.006 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.2:jar (default-jar) @ payment-simulator ---
+[INFO] Building jar: H:\codex\��Ŀ\java-trade\backend\payment-simulator\target\payment-simulator-0.1.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ payment-simulator ---
+[INFO] Replacing main artifact H:\codex\��Ŀ\java-trade\backend\payment-simulator\target\payment-simulator-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to H:\codex\��Ŀ\java-trade\backend\payment-simulator\target\payment-simulator-0.1.0-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for commerceflow 0.1.0-SNAPSHOT:
+[INFO]
+[INFO] commerceflow ....................................... SUCCESS [  0.474 s]
+[INFO] contracts .......................................... SUCCESS [  0.981 s]
+[INFO] trade-service ...................................... SUCCESS [03:29 min]
+[INFO] payment-simulator .................................. SUCCESS [  6.692 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:38 min
+[INFO] Finished at: 2026-12-01T15:32:05+08:00
+[INFO] ------------------------------------------------------------------------
