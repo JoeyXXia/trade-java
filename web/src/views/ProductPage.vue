@@ -38,6 +38,7 @@ onMounted(load)
     <fieldset :disabled="busy"><legend>选择规格</legend><label v-for="sku in product.skus" :key="sku.id" class="sku-option"><input v-model="selected" type="radio" :value="sku.id" name="sku">{{ sku.name }} · {{ money(sku.priceCents) }}</label></fieldset>
     <label class="quantity-label">数量 <input v-model="count" aria-label="数量" inputmode="numeric" maxlength="3" :disabled="busy"></label>
     <ElButton type="primary" :disabled="busy || !selected" @click="quote">计算当前总价</ElButton><p v-if="total" role="status">当前总价：{{ total }}</p>
+    <RouterLink v-if="session.user?.role === 'BUYER' && selected" :to="{ path: '/checkout', query: { sku: selected, quantity: count } }">前往下单</RouterLink>
     <p class="muted">报价按当前商品状态重新计算，不会创建订单或预留库存。</p>
   </template><ElButton :disabled="busy" @click="load">刷新商品</ElButton>
 </section></template>
