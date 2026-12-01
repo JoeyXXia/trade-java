@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
 public class ApiErrors {
+    @ExceptionHandler(dev.commerceflow.trade.pricing.PricingTypes.Conflict.class)
+    ResponseEntity<ErrorBody> pricingConflict(dev.commerceflow.trade.pricing.PricingTypes.Conflict ex) { return error(409, ex.code, "Coupon or pricing state conflict"); }
     public record ErrorBody(String code, String message, String traceId) {
         public ErrorBody(String code, String message) { this(code, message, TraceIds.current()); }
     }
