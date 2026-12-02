@@ -1,6 +1,6 @@
 # CommerceFlow Java
 
-分布式电商交易与订单履约学习项目。已完成身份底座、商品目录、库存预占、可选详情缓存、权威计价/优惠券及Day13幂等创建订单与下单页。订单、库存、券、价格快照和Outbox同事务落库；支付和MQ投递尚未实现。
+分布式电商交易与订单履约学习项目。已完成身份底座、商品目录、库存预占、可选详情缓存、权威计价/优惠券、幂等下单及Day15独立模拟支付提供方。Trade回调、支付闭环和MQ投递尚未实现。
 
 [身份运行手册](docs/runbooks/identity.md) · [Day 3 验收](docs/progress/day-03.md) · [Day 4 验收](docs/progress/day-04.md)
 
@@ -24,6 +24,8 @@
 
 [第二周ER与金额/库存规则](docs/architecture/week2-order-model.md) · [Day14复盘与失败状态演示](docs/progress/day-14.md)
 
+[Day15提供方运行与签名协议](docs/runbooks/day15-provider.md) · [独立存储/进程与墓碑验收](docs/progress/day-15.md)
+
 [项目计划](docs/planning/CommerceFlow-Java-项目总计划.md) · [Day 1 约束](docs/architecture/day1-constraints.md) · [版本与支持状态](docs/architecture/versions.md) · [Day 1 进度](docs/progress/day-01.md)
 
 [Day 2 启动与测试手册](docs/runbooks/day2-local.md) · [Day 2 实际进度与验收](docs/progress/day-02.md)
@@ -34,7 +36,7 @@
 backend/
   contracts/             仅预留 DTO/事件契约
   trade-service/         前四周的模块化单体，端口 8080
-  payment-simulator/     独立模拟提供方骨架，端口 8081
+  payment-simulator/     独立模拟提供方，健康/provider profile，端口 8081
   inventory-service/     第五周拆分预留，当前不是 Maven 模块
   compatibility-probe/  可选 profile；不参与业务部署
 web/                     Vue 3 + TS + Vite，端口 5173
@@ -58,7 +60,7 @@ $env:MAVEN_USER_HOME = Join-Path (Get-Location) '.tools/maven-user'
 java -jar backend/trade-service/target/trade-service-0.1.0-SNAPSHOT.jar
 ```
 
-另开根目录终端启动支付模拟器；没有模拟支付功能，当前仅验证独立进程：
+另开根目录终端可启动支付模拟器的默认健康profile；业务API需按Day15手册配置独立数据源和签名密钥后启用provider profile：
 
 ```powershell
 . ./scripts/env.ps1
@@ -121,4 +123,4 @@ macOS/Linux 可设置 JDK 21 的 JAVA_HOME 后在根目录运行 `./mvnw verify`
 ./mvnw.cmd -B -ntp -Pcompatibility org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree '-DoutputFile=target/dependency-tree.txt'
 ```
 
-前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day14第二周工程复盘已实现，验收、基线标签与未完成项见当日报告；Day15及之后尚未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
+前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day15独立模拟提供方已实现，数据边界、验收与未完成项见当日报告；Day16及之后尚未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
