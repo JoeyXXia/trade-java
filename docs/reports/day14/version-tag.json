@@ -1,0 +1,11 @@
+{
+  "tag": "v0.2",
+  "kind": "annotated engineering baseline",
+  "tagObject": "f3ba960d6bf33d429173a84f54df9044034213bb",
+  "targetCommit": "8fab2bde86b0ce7e1b151e4cf60711ed2e4fbe84",
+  "sourceVerificationRun": 46829645931,
+  "remoteRefVerified": true,
+  "existingTagOverwritten": false,
+  "personalLearningAccepted": false,
+  "paymentOrMqDeliveryImplemented": false
+}
