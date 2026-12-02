@@ -1,0 +1,23 @@
+name: commerceflow-provider
+services:
+  provider-mysql:
+    image: ${MYSQL_IMAGE:?Load deploy/versions.env}
+    environment:
+      MYSQL_DATABASE: commerceflow_provider
+      MYSQL_ROOT_PASSWORD: ${PROVIDER_MYSQL_ROOT_PASSWORD:?Initialize provider environment}
+      PROVIDER_MIGRATION_PASSWORD: ${PROVIDER_MIGRATION_PASSWORD:?Missing migration password}
+      PROVIDER_APP_PASSWORD: ${PROVIDER_APP_PASSWORD:?Missing app password}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_as_cs"]
+    ports:
+      - "127.0.0.1:${PROVIDER_MYSQL_PORT:-13307}:3306"
+    volumes:
+      - provider-data:/var/lib/mysql
+      - ./10-provider-users.sh:/docker-entrypoint-initdb.d/10-provider-users.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql --protocol=TCP -h127.0.0.1 -uroot -Nse 'SELECT 1' | grep -qx 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  provider-data:

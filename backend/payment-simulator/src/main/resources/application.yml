@@ -1,4 +1,9 @@
 spring:
+  flyway:
+    enabled: false
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
   application:
     name: payment-simulator
 server:

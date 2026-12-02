@@ -29,7 +29,12 @@ jobs:
           TRADE_MIGRATION_PASSWORD: ci-config-validation-only
           TRADE_APP_PASSWORD: ci-config-validation-only
           REDIS_PASSWORD: ci-config-validation-only
-        run: docker compose --env-file deploy/versions.env -f deploy/compose.yml config --quiet
+          PROVIDER_MYSQL_ROOT_PASSWORD: ci-config-validation-only
+          PROVIDER_MIGRATION_PASSWORD: ci-config-validation-only
+          PROVIDER_APP_PASSWORD: ci-config-validation-only
+        run: |
+          docker compose --env-file deploy/versions.env -f deploy/compose.yml config --quiet
+          docker compose --env-file deploy/versions.env -f deploy/provider/compose.yml config --quiet
       - name: Unit and HTTP tests
         run: bash ./mvnw -B -ntp verify
       - name: Reproducible frontend build and audit

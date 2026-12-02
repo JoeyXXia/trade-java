@@ -1,0 +1,6 @@
+provider:
+  database:
+    url: ${PROVIDER_DB_URL}
+    username: ${PROVIDER_DB_USER:provider_app}
+    password: ${PROVIDER_DB_PASSWORD}
+  signing-key-base64: ${PROVIDER_SIGNING_KEY_BASE64}
