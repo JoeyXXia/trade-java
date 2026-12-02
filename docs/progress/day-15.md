@@ -32,4 +32,10 @@ ProviderIntentsIT在隔离MySQL启动时复制并执行deploy/provider/10-provid
 
 提供方只保存自己的意图与收款，orderId是外部逻辑键，不验证Trade金额；可信Trade接入仍须取权威订单快照。没有Trade回调、UI支付、库存/券动作、退款、延迟/乱序投递或提供方Outbox relay。HMAC只是本地模拟可信调用协议，不是生产支付认证方案；时钟±60秒、单密钥无轮换，详情见手册。
 
-没有填写QPS/P95等未测数据，保持既有本机连接池与缓存限制。v0.2标签不移动，个人学习清单仍待本人完成。Day16未开始，远程CI与交付待实际核对后补录。
+没有填写QPS/P95等未测数据，保持既有本机连接池与缓存限制。v0.2标签不移动，个人学习清单仍待本人完成。Day16未开始。
+
+## GitHub交付
+
+实现[847886e](https://github.com/JoeyXXia/trade-java/commit/847886e)、测试[51a0357](https://github.com/JoeyXXia/trade-java/commit/51a0357)、报告[b79a402](https://github.com/JoeyXXia/trade-java/commit/b79a402)正常推送main，无强推或空提交。[Actions 46842960657](https://github.com/JoeyXXia/trade-java/actions/runs/46842960657)绑定b79a402148be01e320db62e87431e8799adf7b66，checks及integration均success；包含提供方Compose配置、默认健康启动、既有前端测试/构建/审计门槛及两轮真实容器回归，run记录更新时间2026-12-02 16:44:10（上海）。见[实际步骤证据](../reports/day15/github-actions.json)。查询遇临时连接器传输错误后经作业查询及run元数据交叉核验，不凭本地成功推断远程通过。
+
+之后仅补录CI文档，业务实现与已验证SHA一致，不把补录提交本身宣称为已验收SHA。Day15工程与必要验收已完成；下次重新核对最早未完成Day，时间设置不变，其他项目与PDF任务不改。
