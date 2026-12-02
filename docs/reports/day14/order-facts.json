@@ -1,0 +1,137 @@
+{
+  "source": "order-verified.txt",
+  "stages": {
+    "outbox-before": {
+      "amounts": [],
+      "claimsAvailable": 1,
+      "claimsReserved": 0,
+      "inventoryEvents": 0,
+      "inventoryHeaders": 0,
+      "inventoryLines": 0,
+      "keys": 0,
+      "orders": 0,
+      "outbox": 0,
+      "priceHeaders": 0,
+      "priceLines": 0,
+      "stockA": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      },
+      "stockB": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      }
+    },
+    "outbox-after-rejected": {
+      "amounts": [],
+      "claimsAvailable": 1,
+      "claimsReserved": 0,
+      "inventoryEvents": 0,
+      "inventoryHeaders": 0,
+      "inventoryLines": 0,
+      "keys": 0,
+      "orders": 0,
+      "outbox": 0,
+      "priceHeaders": 0,
+      "priceLines": 0,
+      "stockA": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      },
+      "stockB": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      }
+    },
+    "stock-before": {
+      "amounts": [],
+      "claimsAvailable": 1,
+      "claimsReserved": 0,
+      "inventoryEvents": 0,
+      "inventoryHeaders": 0,
+      "inventoryLines": 0,
+      "keys": 0,
+      "orders": 0,
+      "outbox": 0,
+      "priceHeaders": 0,
+      "priceLines": 0,
+      "stockA": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      },
+      "stockB": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      }
+    },
+    "stock-after-rejected": {
+      "amounts": [],
+      "claimsAvailable": 1,
+      "claimsReserved": 0,
+      "inventoryEvents": 0,
+      "inventoryHeaders": 0,
+      "inventoryLines": 0,
+      "keys": 0,
+      "orders": 0,
+      "outbox": 0,
+      "priceHeaders": 0,
+      "priceLines": 0,
+      "stockA": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      },
+      "stockB": {
+        "physical": 10,
+        "reserved": 0,
+        "available": 10,
+        "version": 0
+      }
+    },
+    "stock-after-successful-retry": {
+      "amounts": [
+        {
+          "subtotal_cents": 4000,
+          "discount_cents": 500,
+          "shipping_cents": 1000,
+          "payable_cents": 4500
+        }
+      ],
+      "claimsAvailable": 0,
+      "claimsReserved": 1,
+      "inventoryEvents": 2,
+      "inventoryHeaders": 1,
+      "inventoryLines": 2,
+      "keys": 1,
+      "orders": 1,
+      "outbox": 1,
+      "priceHeaders": 1,
+      "priceLines": 2,
+      "stockA": {
+        "physical": 10,
+        "reserved": 2,
+        "available": 8,
+        "version": 1
+      },
+      "stockB": {
+        "physical": 10,
+        "reserved": 1,
+        "available": 9,
+        "version": 1
+      }
+    }
+  }
+}

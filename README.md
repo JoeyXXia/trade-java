@@ -22,6 +22,8 @@
 
 [Day13幂等下单运行手册](docs/runbooks/day13-orders.md) · [订单、回滚与响应丢失验收](docs/progress/day-13.md)
 
+[第二周ER与金额/库存规则](docs/architecture/week2-order-model.md) · [Day14复盘与失败状态演示](docs/progress/day-14.md)
+
 [项目计划](docs/planning/CommerceFlow-Java-项目总计划.md) · [Day 1 约束](docs/architecture/day1-constraints.md) · [版本与支持状态](docs/architecture/versions.md) · [Day 1 进度](docs/progress/day-01.md)
 
 [Day 2 启动与测试手册](docs/runbooks/day2-local.md) · [Day 2 实际进度与验收](docs/progress/day-02.md)
@@ -119,4 +121,4 @@ macOS/Linux 可设置 JDK 21 的 JAVA_HOME 后在根目录运行 `./mvnw verify`
 ./mvnw.cmd -B -ntp -Pcompatibility org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree '-DoutputFile=target/dependency-tree.txt'
 ```
 
-前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day13幂等创建订单与下单页已实现，实测与范围限制见当日报告；Day14及之后尚未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
+前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day14第二周工程复盘已实现，验收、基线标签与未完成项见当日报告；Day15及之后尚未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
