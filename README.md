@@ -1,6 +1,6 @@
 # CommerceFlow Java
 
-分布式电商交易与订单履约学习项目。已完成身份底座、商品目录、库存预占、可选详情缓存、权威计价/优惠券、幂等下单及Day15独立模拟支付提供方。Trade回调、支付闭环和MQ投递尚未实现。
+分布式电商交易与订单履约学习项目。已完成身份底座、商品目录、库存预占、可选详情缓存、权威计价/优惠券、幂等下单及Day15独立模拟支付提供方。Day16验签回调、原子支付确认及模拟支付页已实现；MQ投递尚未实现。
 
 [身份运行手册](docs/runbooks/identity.md) · [Day 3 验收](docs/progress/day-03.md) · [Day 4 验收](docs/progress/day-04.md)
 
@@ -123,4 +123,5 @@ macOS/Linux 可设置 JDK 21 的 JAVA_HOME 后在根目录运行 `./mvnw verify`
 ./mvnw.cmd -B -ntp -Pcompatibility org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree '-DoutputFile=target/dependency-tree.txt'
 ```
 
-前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day15独立模拟提供方已实现，数据边界、验收与未完成项见当日报告；Day16及之后尚未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
+前端提交 package-lock，后端固定 parent/BOM/插件并保存实际依赖树。集成测试显式使用 `-Pintegration verify`，普通 verify 不执行容器测试。Day15独立模拟提供方已实现，数据边界、验收与未完成项见当日报告；Day16本地验收通过，见[支付接入](docs/runbooks/day16-payments.md)和[验收报告](docs/progress/day-16.md)；Day17及之后未开始。第一周人工学习验收与v0.1标记仍待完成。旧版本手册保留其生成时的代码快照，不随新功能改写历史。
+
