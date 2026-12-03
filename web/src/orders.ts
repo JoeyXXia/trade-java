@@ -3,7 +3,7 @@ import { cents } from './catalog'
 export interface Checkout { pricing: { items: { skuId: string; quantity: number }[]; couponClaimId: string | null }; receiver: string; address: string }
 export interface Receipt { id: string; payableCents: string; state: string }
 export function parseReceipt(value: unknown): Receipt {
-  if (!record(value) || !record(value.price) || value.price.currency !== 'CNY' || value.state !== 'PENDING_PAYMENT') throw new Error('Invalid order')
+  if (!record(value) || !record(value.price) || value.price.currency !== 'CNY' || (value.state !== 'PENDING_PAYMENT' && value.state !== 'PAID')) throw new Error('Invalid order')
   return { id: cents(value.id), payableCents: cents(value.price.payableCents), state: value.state }
 }
 export function pending(value: unknown): { key: string; body: Checkout } {

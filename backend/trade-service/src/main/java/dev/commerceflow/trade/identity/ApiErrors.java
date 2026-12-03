@@ -9,6 +9,14 @@ import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
 public class ApiErrors {
+    @ExceptionHandler(dev.commerceflow.trade.payments.PaymentTypes.Invalid.class)
+    ResponseEntity<ErrorBody> paymentInvalid(Exception ignored){return error(400,"INVALID_PAYMENT_EVENT","Invalid payment event");}
+    @ExceptionHandler(dev.commerceflow.trade.payments.PaymentTypes.Unauthorized.class)
+    ResponseEntity<ErrorBody> paymentSignature(Exception ignored){return error(401,"INVALID_PAYMENT_SIGNATURE","Invalid payment signature");}
+    @ExceptionHandler(dev.commerceflow.trade.payments.PaymentTypes.Unavailable.class)
+    ResponseEntity<ErrorBody> providerUnavailable(Exception ignored){return error(503,"PROVIDER_UNAVAILABLE","Payment outcome unknown; query or retry same order");}
+    @ExceptionHandler(dev.commerceflow.trade.payments.PaymentTypes.Conflict.class)
+    ResponseEntity<ErrorBody> paymentConflict(dev.commerceflow.trade.payments.PaymentTypes.Conflict ex){return error(409,ex.code,"Payment state conflict");}
     @ExceptionHandler(dev.commerceflow.trade.orders.OrderTypes.Conflict.class)
     ResponseEntity<ErrorBody> orderConflict(Exception ignored) { return error(409, "IDEMPOTENCY_CONFLICT", "Request key already used with different content"); }
     @ExceptionHandler(org.springframework.web.bind.MissingRequestHeaderException.class)

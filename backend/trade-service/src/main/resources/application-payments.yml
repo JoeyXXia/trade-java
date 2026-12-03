@@ -1,0 +1,4 @@
+commerceflow:
+  payment:
+    provider-url: ${PAYMENT_PROVIDER_URL:http://127.0.0.1:8081}
+    signing-key-base64: ${PAYMENT_PROVIDER_SIGNING_KEY_BASE64}
