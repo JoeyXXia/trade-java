@@ -3,8 +3,8 @@ import { cents } from './catalog'
 export interface Checkout { pricing: { items: { skuId: string; quantity: number }[]; couponClaimId: string | null }; receiver: string; address: string }
 export interface Receipt { id: string; payableCents: string; state: string }
 export function parseReceipt(value: unknown): Receipt {
-  if (!record(value) || !record(value.price) || value.price.currency !== 'CNY' || (value.state !== 'PENDING_PAYMENT' && value.state !== 'PAID')) throw new Error('Invalid order')
-  return { id: cents(value.id), payableCents: cents(value.price.payableCents), state: value.state }
+  if (!record(value) || !record(value.price) || value.price.currency !== 'CNY' || !['PENDING_PAYMENT', 'CLOSING', 'CLOSED', 'PAID'].includes(String(value.state))) throw new Error('Invalid order')
+  return { id: cents(value.id), payableCents: cents(value.price.payableCents), state: String(value.state) }
 }
 export function pending(value: unknown): { key: string; body: Checkout } {
   if (!record(value) || typeof value.key !== 'string' || !/^[A-Za-z0-9_-]{8,128}$/.test(value.key) || !record(value.body)) throw new Error('Invalid pending order')
