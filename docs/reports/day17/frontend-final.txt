@@ -1,0 +1,51 @@
+
+> commerceflow-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 H:/codex/项目/java-trade/web
+
+ ❯ src/views/PaymentPage.test.ts (3 tests | 2 failed) 145ms
+   × disables payment for CLOSING and shows authoritative state 20ms
+   × disables payment for CLOSED and shows authoritative state 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/views/PaymentPage.test.ts > disables payment for CLOSING and shows authoritative state
+AssertionError: expected '订单支付订单 41应付 ¥45.00关闭确认中，预占仍保留刷新状态此页面使…' not to contain '模拟支付'
+
+Expected: "模拟支付"
+Received: "订单支付订单 41应付 ¥45.00关闭确认中，预占仍保留刷新状态此页面使用本地模拟支付提供方。"
+
+ ❯ src/views/PaymentPage.test.ts:28:108
+     26|  vi.spyOn(session, 'api').mockResolvedValue({ orderId: '41', state, pa…
+     27|  const wrapper = mount(PaymentPage, { global: { plugins: [pinia, route…
+     28|  expect(wrapper.text()).toContain(state === 'CLOSING' ? '关闭确认中，预占仍保留' …
+       |                                                                                                            ^
+     29| })
+     30|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/views/PaymentPage.test.ts > disables payment for CLOSED and shows authoritative state
+AssertionError: expected '订单支付订单 41应付 ¥45.00已关闭刷新状态此页面使用本地模拟支付提…' not to contain '模拟支付'
+
+Expected: "模拟支付"
+Received: "订单支付订单 41应付 ¥45.00已关闭刷新状态此页面使用本地模拟支付提供方。"
+
+ ❯ src/views/PaymentPage.test.ts:28:108
+     26|  vi.spyOn(session, 'api').mockResolvedValue({ orderId: '41', state, pa…
+     27|  const wrapper = mount(PaymentPage, { global: { plugins: [pinia, route…
+     28|  expect(wrapper.text()).toContain(state === 'CLOSING' ? '关闭确认中，预占仍保留' …
+       |                                                                                                            ^
+     29| })
+     30|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  2 failed | 23 passed (25)
+   Start at  16:00:41
+   Duration  8.42s (transform 833ms, setup 0ms, import 11.52s, tests 3.87s, environment 36.81s)
+

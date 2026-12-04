@@ -1,0 +1,18 @@
+
+> commerceflow-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 H:/codex/项目/java-trade/web
+
+
+ Test Files  8 passed (8)
+      Tests  23 passed (23)
+   Start at  15:57:52
+   Duration  11.08s (transform 1.86s, setup 0ms, import 17.16s, tests 4.73s, environment 46.24s)
+
+
+> commerceflow-web@0.1.0 build
+> vue-tsc -b && vite build
+
+src/orders.ts(7,80): error TS2322: Type 'unknown' is not assignable to type 'string'.

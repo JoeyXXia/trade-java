@@ -1,0 +1,40 @@
+
+> commerceflow-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 H:/codex/项目/java-trade/web
+
+
+ Test Files  8 passed (8)
+      Tests  23 passed (23)
+   Start at  15:59:12
+   Duration  8.27s (transform 765ms, setup 0ms, import 9.51s, tests 3.18s, environment 40.29s)
+
+
+> commerceflow-web@0.1.0 build
+> vue-tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1651 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      0.39 kB │ gzip:  0.28 kB
+dist/assets/CheckoutPage-8ZvVJigQ.css                0.53 kB │ gzip:  0.28 kB
+dist/assets/index-GzK1yy7v.css                     365.78 kB │ gzip: 49.32 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js    0.09 kB │ gzip:  0.10 kB
+dist/assets/ForbiddenPage-pCdcjZv2.js                0.60 kB │ gzip:  0.49 kB
+dist/assets/WorkspacePage-Ca9WaemV.js                0.96 kB │ gzip:  0.65 kB
+dist/assets/HomePage-CLfRBW_Q.js                     1.30 kB │ gzip:  0.94 kB
+dist/assets/catalog-BaqJvqOA.js                      1.65 kB │ gzip:  0.72 kB
+dist/assets/PaymentPage-DyxHDLfl.js                  1.79 kB │ gzip:  1.10 kB
+dist/assets/CatalogPage-DiZ6vhTl.js                  2.16 kB │ gzip:  1.24 kB
+dist/assets/index-kIVV3M6N.js                        2.23 kB │ gzip:  1.06 kB
+dist/assets/ProductPage-CSmT50LZ.js                  2.86 kB │ gzip:  1.54 kB
+dist/assets/AccountPage-CxyUCuIU.js                  2.86 kB │ gzip:  1.43 kB
+dist/assets/CheckoutPage-C_2_xJew.js                 5.82 kB │ gzip:  2.75 kB
+dist/assets/CatalogAdminPage-CoS_IhEf.js             6.93 kB │ gzip:  2.52 kB
+dist/assets/LoginPage-CUaMJ_WX.js                   52.98 kB │ gzip: 18.99 kB
+dist/assets/index-BOxnWyx7.js                      181.54 kB │ gzip: 70.42 kB
+✓ built in 6.83s
