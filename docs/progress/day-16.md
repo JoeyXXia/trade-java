@@ -17,3 +17,9 @@
 完整回归 backend-retry.txt：Trade69项IT、提供方8项IT、7项普通测试通过，0失败/错误/跳过。新增独立JAR闭环后定向复验 payment-final.txt：6项PaymentFlowIT通过；含真实提供方503约束故障、Trade保留PENDING_PAYMENT/RESERVED与固定意图，解除故障后同订单PAID。此503测试不是实测网络超时。支付签名负例凭据由测试端构造；真实付款另由独立JAR提供真实签名。两个MySQL容器分别承载Trade与提供方，应用不共享Repository或跨库访问；测试账户用于隔离容器初始化，不冒充部署最小权限复验。提供方部署账号权限沿用Day15证据。
 
 前端23项通过，vue-tsc/Vite构建通过。未做本日真实浏览器人工验收、网络超时故障注入、性能测量、远程CI核验；不宣称这些通过。Day17关闭仲裁、自动回调投递器、退款均未实现。GitHub 已分三组正常提交推送：实现28a016c、测试e3de241、报告e1be9d0；已核对远端main与e1be9d0完整SHA一致。远程CI尚未核验；本日功能本地验收通过，未核验项如上保留。
+
+## 远程验收补录（2026-12-04）
+
+已核对 [Actions 47062131483](https://github.com/JoeyXXia/trade-java/actions/runs/47062131483)，绑定 `be6cc71ab86b45c931467b8c02869897142496f8`，最终 completed/success，更新时间2026-12-03 16:03:41（上海）。checks 与 integration 作业均 success；工作流包含前端测试/构建/high 审计门槛、Compose配置验证及两轮真实Docker集成回归。见 [GitHub作业与步骤证据](../reports/day16/github-actions.json)。审计门槛成功不等于零漏洞。
+
+连接器查询遇传输失败，改用公开 GitHub API 成功读取并交叉核对run与jobs。补录前fetch确认本地与origin/main无分叉。此轮只完成Day16的远程交付收尾；Day17尚未开始。此前“远程CI尚未核验”是当时记录，以本节为最新结论。补录文档提交不冒充被此run验证的代码SHA。个人学习、真实浏览器人工复现和网络超时故障注入状态保持原报告。
