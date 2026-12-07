@@ -1,0 +1,157 @@
+{
+  "id": 47767383596,
+  "sha": "30a7ffd41b0dd16349ac4f4d7725d1ed86a02faa",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/47767383596",
+  "updated_at": "2026-12-07T07:02:40Z",
+  "jobs": [
+    {
+      "id": 146455597016,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47767383596,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Validate Compose without starting services",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Unit and HTTP tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Reproducible frontend build and audit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 146456084972,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47767383596,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Require Docker Linux engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run real integration tests twice",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    }
+  ],
+  "integrationLogExcerpt": "2026-12-07T06:58:06.7361062Z [INFO] Running dev.commerceflow.trade.infrastructure.OrderClosureIT\n2026-12-07T06:58:06.8029367Z 2026-12-07T06:58:06.732Z  INFO [trace=] 3561 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.OrderClosureIT]: OrderClosureIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.\n2026-12-07T06:58:06.8032051Z 2026-12-07T06:58:06.734Z  INFO [trace=] 3561 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.OrderClosureIT\n2026-12-07T06:58:25.7318151Z 2026-12-07T06:58:25.649Z  INFO [trace=] 3561 --- [trade-service] [           main] d.c.trade.infrastructure.OrderClosureIT  : Starting OrderClosureIT using Java 21.0.13.1 with PID 3561 (started by runner in /home/runner/work/trade-java/trade-java/backend/trade-service)\n2026-12-07T06:58:25.7345076Z 2026-12-07T06:58:25.650Z  INFO [trace=] 3561 --- [trade-service] [           main] d.c.trade.infrastructure.OrderClosureIT  : The following 2 profiles are active: \"database\", \"payments\"\n2026-12-07T06:58:26.3005440Z 2026-12-07T06:58:26.293Z  INFO [trace=] 3561 --- [trade-service] [           main] d.c.trade.infrastructure.OrderClosureIT  : Started OrderClosureIT in 5.138 seconds (process running for 159.569)\n2026-12-07T06:58:31.4542251Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.72 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT\n2026-12-07T06:59:00.3252205Z [INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0\n2026-12-07T06:59:00.3320842Z [INFO] BUILD SUCCESS\n2026-12-07T06:59:00.3321594Z [INFO] Total time:  04:10 min\n2026-12-07T07:01:49.9806099Z [INFO] Running dev.commerceflow.trade.infrastructure.OrderClosureIT\n2026-12-07T07:01:49.9809317Z 2026-12-07T07:01:49.975Z  INFO [trace=] 11356 --- [trade-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [dev.commerceflow.trade.infrastructure.OrderClosureIT]: OrderClosureIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.\n2026-12-07T07:01:50.0769197Z 2026-12-07T07:01:49.977Z  INFO [trace=] 11356 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.OrderClosureIT\n2026-12-07T07:02:09.1045875Z 2026-12-07T07:02:09.010Z  INFO [trace=] 11356 --- [trade-service] [           main] d.c.trade.infrastructure.OrderClosureIT  : Starting OrderClosureIT using Java 21.0.13.1 with PID 11356 (started by runner in /home/runner/work/trade-java/trade-java/backend/trade-service)\n2026-12-07T07:02:09.1074884Z 2026-12-07T07:02:09.010Z  INFO [trace=] 11356 --- [trade-service] [           main] d.c.trade.infrastructure.OrderClosureIT  : The following 2 profiles are active: \"database\", \"payments\"\n2026-12-07T07:02:09.5954554Z 2026-12-07T07:02:09.591Z  INFO [trace=] 11356 --- [trade-service] [           main] d.c.trade.infrastructure.OrderClosureIT  : Started OrderClosureIT in 5.185 seconds (process running for 157.25)\n2026-12-07T07:02:14.8375605Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.86 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT\n2026-12-07T07:02:36.7185016Z [INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0\n2026-12-07T07:02:36.7266629Z [INFO] BUILD SUCCESS\n2026-12-07T07:02:36.7267455Z [INFO] Total time:  03:35 min"
+}

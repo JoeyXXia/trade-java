@@ -27,3 +27,9 @@
 [Actions 47294703823](https://github.com/JoeyXXia/trade-java/actions/runs/47294703823)绑定bc52fac，checks失败、integration跳过。已读取真实作业日志：Unit and HTTP tests在Maven启动前因wget无法下载锁定的Maven 3.9.11发行包失败，未执行Java测试、前端门槛或容器回归。此结果不支持判断Day17业务断言失败，更不能宣称CI通过。摘录和作业证据见github-actions-initial.json。
 
 最小方案分三组可审查动作：归档失败阶段与原提交；同代码重新运行既有工作流、不改依赖或业务；通过后补录准确SHA与作业结果。验收为Maven实际启动、checks成功、integration两轮真实回归成功、报告SHA一致。最可能失败边界仍是外部发行包下载与CI环境变化。GitHub连接器请求重跑返回403 Resource not accessible by integration；本机无gh CLI。没有安装CLI或提取凭据。此次真实诊断报告正常提交后会触发已有push工作流，以新报告提交为验收SHA，不冒充原失败run已成功；尚待核对最终结果。只收尾Day17，不推进Day18，也不改手册归档。
+
+## 远程验收完成（2026-12-07）
+
+[Actions 47767383596](https://github.com/JoeyXXia/trade-java/actions/runs/47767383596)绑定诊断报告提交 `30a7ffd41b0dd16349ac4f4d7725d1ed86a02faa`，最终completed/success，更新时间2026-12-07 15:02:40（上海）。checks及integration均成功。已读取integration实际日志：两轮分别Trade78项IT，0失败/错误/跳过，均BUILD SUCCESS，耗时4分10秒与3分35秒；包含修正后的7项OrderClosureIT。完整作业与日志摘录见github-actions.json。前端/审计门槛与Compose也在checks中通过；门槛成功不等于零漏洞。
+
+原bc52fac的失败run仍保持failure，不篡改历史；本次相同业务代码重跑成功说明此前发行包下载失败未复现。没有升级依赖、修改wrapper或放宽测试。Day17工程与必要本地/远程验收现已完成，个人学习、网络超时和长期调度限制仍如前文保留。本轮只收尾Day17，Day18尚未开始；PDF v002归档是当时快照，不修改历史手册。后续补录提交本身不冒充本run验证SHA。
