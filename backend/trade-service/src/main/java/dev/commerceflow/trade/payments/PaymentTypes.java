@@ -6,6 +6,7 @@ public final class PaymentTypes {
  public static class Invalid extends RuntimeException{}
  public static class Unauthorized extends RuntimeException{}
  public static class Unavailable extends RuntimeException{}
+ public static class RemoteMissing extends RuntimeException{}
  public static class Conflict extends RuntimeException{public final String code;public Conflict(String code){this.code=code;}}
  public record Event(@JsonDeserialize(using=StringOnly.class) String eventId,
   @JsonDeserialize(using=IntegerOnly.class) Integer schemaVersion,@JsonDeserialize(using=StringOnly.class) String eventType,

@@ -24,7 +24,7 @@ public class ProviderClient {
    .header("X-Provider-Timestamp",Long.toString(time)).header("X-Provider-Nonce",nonce).header("X-Provider-Signature",protocol.request(method,path,time,nonce,body))
    .method(method,HttpRequest.BodyPublishers.ofByteArray(body)).build();
   try{var response=http.send(request,HttpResponse.BodyHandlers.ofInputStream());try(var stream=response.body()){
-   byte[] bytes=stream.readNBytes(32769);if(response.statusCode()==409)throw new Conflict("PROVIDER_CONFLICT");
+   byte[] bytes=stream.readNBytes(32769);if(response.statusCode()==404)throw new RemoteMissing();if(response.statusCode()==409)throw new Conflict("PROVIDER_CONFLICT");
    if(response.statusCode()<200||response.statusCode()>299||bytes.length>32768)throw new Unavailable();
    var value=json.readTree(bytes);if(value==null||!value.isObject())throw new Unavailable();return value;
   }}catch(InterruptedException e){Thread.currentThread().interrupt();throw new Unavailable();}catch(java.io.IOException e){throw new Unavailable();}
