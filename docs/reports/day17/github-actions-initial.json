@@ -1,0 +1,119 @@
+{
+  "runId": 47294703823,
+  "sha": "bc52facfdf36104a34749af20264a648d6b8a688",
+  "conclusion": "failure",
+  "failureStage": "Maven Wrapper distribution download before Maven started",
+  "logExcerpt": "2026-12-04T08:07:06.5993751Z ##[group]Run bash ./mvnw -B -ntp verify\n2026-12-04T08:07:06.7741714Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip\n2026-12-04T08:07:06.7753425Z ##[error]Process completed with exit code 1.\n2026-12-04T08:07:06.9240049Z ##[warning]No files were found with the provided path: backend/**/target/surefire-reports/. No artifacts will be uploaded.",
+  "jobs": [
+    {
+      "name": "checks",
+      "id": 144911283710,
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T08:06:50Z",
+          "completed_at": "2026-12-04T08:06:52Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T08:06:52Z",
+          "completed_at": "2026-12-04T08:06:55Z"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T08:06:55Z",
+          "completed_at": "2026-12-04T08:06:56Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T08:06:56Z",
+          "completed_at": "2026-12-04T08:07:00Z"
+        },
+        {
+          "name": "Validate Compose without starting services",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T08:07:00Z",
+          "completed_at": "2026-12-04T08:07:06Z"
+        },
+        {
+          "name": "Unit and HTTP tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-04T08:07:06Z",
+          "completed_at": "2026-12-04T08:07:06Z"
+        },
+        {
+          "name": "Reproducible frontend build and audit",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-04T08:07:06Z",
+          "completed_at": "2026-12-04T08:07:06Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T08:07:06Z",
+          "completed_at": "2026-12-04T08:07:06Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-04T08:07:06Z",
+          "completed_at": "2026-12-04T08:07:06Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-04T08:07:06Z",
+          "completed_at": "2026-12-04T08:07:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-04T08:07:07Z",
+          "completed_at": "2026-12-04T08:07:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T08:07:07Z",
+          "completed_at": "2026-12-04T08:07:07Z"
+        }
+      ]
+    },
+    {
+      "name": "integration",
+      "id": 144911449470,
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "retryError": "GitHub connector rerun failed: 403 Resource not accessible by integration; local gh CLI unavailable"
+}

@@ -21,3 +21,9 @@
 前端frontend-verified.txt中25项通过；frontend-retry.txt的vue-tsc/Vite构建通过。无真实浏览器人工检查、网络断连/延迟超时注入、长时间调度公平性或性能测量；503仅真实提供方数据库故障响应，不等价于网络超时。每60秒定时调度配置通过启动，扫描逻辑用例直接调用sweep，不声称等待实际60秒计时触发。关闭比赛本轮只观察一次实际竞争终态，两个确定性用例分别覆盖付款与关闭获胜。
 
 开发库未注入故障，测试容器销毁后既有缓存的Spring上下文/Hikari会报告旧连接关闭警告，未将日志误判为跳过或成功指标。用户学习复现仍待本人完成；Day18未开始。远程CI待提交后核验，不以本地测试推断远程成功。
+
+## 远程失败诊断（2026-12-07）
+
+[Actions 47294703823](https://github.com/JoeyXXia/trade-java/actions/runs/47294703823)绑定bc52fac，checks失败、integration跳过。已读取真实作业日志：Unit and HTTP tests在Maven启动前因wget无法下载锁定的Maven 3.9.11发行包失败，未执行Java测试、前端门槛或容器回归。此结果不支持判断Day17业务断言失败，更不能宣称CI通过。摘录和作业证据见github-actions-initial.json。
+
+最小方案分三组可审查动作：归档失败阶段与原提交；同代码重新运行既有工作流、不改依赖或业务；通过后补录准确SHA与作业结果。验收为Maven实际启动、checks成功、integration两轮真实回归成功、报告SHA一致。最可能失败边界仍是外部发行包下载与CI环境变化。GitHub连接器请求重跑返回403 Resource not accessible by integration；本机无gh CLI。没有安装CLI或提取凭据。此次真实诊断报告正常提交后会触发已有push工作流，以新报告提交为验收SHA，不冒充原失败run已成功；尚待核对最终结果。只收尾Day17，不推进Day18，也不改手册归档。
