@@ -64,4 +64,5 @@ public class InventoryReservations {
         if(jdbc.update("UPDATE inventory_reservation SET state='RELEASED' WHERE order_id=? AND state='RESERVED'",orderId)!=1)throw new Conflict("INVENTORY_STATE_CONFLICT");
         return store.reservation(orderId);
     }
-}
+ @Transactional(propagation=Propagation.MANDATORY)
+ public void ship(long order,long actor){var r=store.reservation(order);if(r.state().equals("SHIPPED"))return;if(!r.state().equals("RESERVED"))throw new Conflict("INVENTORY_STATE_CONFLICT");for(var l:r.lines()){long sku=Long.parseLong(l.skuId());var before=store.stock(sku,true);if(jdbc.update("UPDATE inventory_stock SET physical=physical-?,reserved=reserved-?,version=version+1 WHERE sku_id=? AND physical>=? AND reserved>=? AND version<?",l.quantity(),l.quantity(),sku,l.quantity(),l.quantity(),Long.MAX_VALUE)!=1)throw new Conflict("INVENTORY_STATE_CONFLICT");if(jdbc.update("UPDATE inventory_reservation_line SET state='SHIPPED' WHERE order_id=? AND sku_id=? AND state='RESERVED'",order,sku)!=1)throw new Conflict("INVENTORY_STATE_CONFLICT");store.event(before,store.stock(sku,true),order,"SHIP","Simulated shipment",actor);}if(jdbc.update("UPDATE inventory_reservation SET state='SHIPPED' WHERE order_id=? AND state='RESERVED'",order)!=1)throw new Conflict("INVENTORY_STATE_CONFLICT");}}
