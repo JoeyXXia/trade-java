@@ -1,0 +1,246 @@
+{
+  "id": 47779054265,
+  "sha": "12e2fc06c2ebfc01685a1f56bb7de79981618d6f",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/47779054265",
+  "updated_at": "2026-12-07T08:28:37Z",
+  "jobs": [
+    {
+      "id": 146493277093,
+      "run_id": 47779054265,
+      "workflow_name": "Application checks",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/JoeyXXia/trade-java/actions/runs/47779054265",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvRsN88AAAAiG64DpQ",
+      "head_sha": "12e2fc06c2ebfc01685a1f56bb7de79981618d6f",
+      "url": "https://api.github.com/repos/JoeyXXia/trade-java/actions/jobs/146493277093",
+      "html_url": "https://github.com/JoeyXXia/trade-java/actions/runs/47779054265/job/146493277093",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T08:17:52Z",
+      "started_at": "2026-12-07T08:17:54Z",
+      "completed_at": "2026-12-07T08:18:57Z",
+      "name": "checks",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T08:17:55Z",
+          "completed_at": "2026-12-07T08:17:57Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T08:17:57Z",
+          "completed_at": "2026-12-07T08:17:58Z"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T08:17:58Z",
+          "completed_at": "2026-12-07T08:17:59Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T08:17:59Z",
+          "completed_at": "2026-12-07T08:18:05Z"
+        },
+        {
+          "name": "Validate Compose without starting services",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T08:18:05Z",
+          "completed_at": "2026-12-07T08:18:06Z"
+        },
+        {
+          "name": "Unit and HTTP tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T08:18:06Z",
+          "completed_at": "2026-12-07T08:18:36Z"
+        },
+        {
+          "name": "Reproducible frontend build and audit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T08:18:36Z",
+          "completed_at": "2026-12-07T08:18:53Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-07T08:18:53Z",
+          "completed_at": "2026-12-07T08:18:54Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T08:18:54Z",
+          "completed_at": "2026-12-07T08:18:54Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T08:18:54Z",
+          "completed_at": "2026-12-07T08:18:55Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-07T08:18:55Z",
+          "completed_at": "2026-12-07T08:18:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-07T08:18:55Z",
+          "completed_at": "2026-12-07T08:18:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/JoeyXXia/trade-java/check-runs/146493277093",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000320,
+      "runner_name": "GitHub Actions 1000000320",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 146493806256,
+      "run_id": 47779054265,
+      "workflow_name": "Application checks",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/JoeyXXia/trade-java/actions/runs/47779054265",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvRsN88AAAAiG7YWsA",
+      "head_sha": "12e2fc06c2ebfc01685a1f56bb7de79981618d6f",
+      "url": "https://api.github.com/repos/JoeyXXia/trade-java/actions/jobs/146493806256",
+      "html_url": "https://github.com/JoeyXXia/trade-java/actions/runs/47779054265/job/146493806256",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T08:18:57Z",
+      "started_at": "2026-12-07T08:19:00Z",
+      "completed_at": "2026-12-07T08:28:36Z",
+      "name": "integration",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T08:19:01Z",
+          "completed_at": "2026-12-07T08:19:02Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T08:19:02Z",
+          "completed_at": "2026-12-07T08:19:03Z"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T08:19:03Z",
+          "completed_at": "2026-12-07T08:19:03Z"
+        },
+        {
+          "name": "Require Docker Linux engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T08:19:03Z",
+          "completed_at": "2026-12-07T08:19:04Z"
+        },
+        {
+          "name": "Run real integration tests twice",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T08:19:04Z",
+          "completed_at": "2026-12-07T08:28:31Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T08:28:31Z",
+          "completed_at": "2026-12-07T08:28:33Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-07T08:28:33Z",
+          "completed_at": "2026-12-07T08:28:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-07T08:28:33Z",
+          "completed_at": "2026-12-07T08:28:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-07T08:28:33Z",
+          "completed_at": "2026-12-07T08:28:33Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/JoeyXXia/trade-java/check-runs/146493806256",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000321,
+      "runner_name": "GitHub Actions 1000000321",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "integrationLogExcerpt": [
+    "2026-12-07T08:22:06.3884864Z DAY18 real provider committed refund, HTTP response discarded, query/sweep recovered original refund",
+    "2026-12-07T08:22:08.3496954Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.71 s -- in dev.commerceflow.trade.infrastructure.RefundFlowIT",
+    "2026-12-07T08:24:08.5200573Z [INFO] Tests run: 83, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-07T08:24:08.5263558Z [INFO] BUILD SUCCESS",
+    "2026-12-07T08:24:08.5264797Z [INFO] Total time:  05:02 min",
+    "2026-12-07T08:26:31.0709807Z DAY18 real provider committed refund, HTTP response discarded, query/sweep recovered original refund",
+    "2026-12-07T08:26:33.0285734Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.97 s -- in dev.commerceflow.trade.infrastructure.RefundFlowIT",
+    "2026-12-07T08:28:31.6896371Z [INFO] Tests run: 83, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-07T08:28:31.6988903Z [INFO] BUILD SUCCESS",
+    "2026-12-07T08:28:31.6990812Z [INFO] Total time:  04:21 min"
+  ]
+}
