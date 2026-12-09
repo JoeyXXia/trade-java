@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "tool": "Playwright CLI 0.1.24, real Chrome",
+  "baseUrl": "http://127.0.0.1:5175",
+  "backend": "isolated MySQL containers, standalone provider JAR, Trade database/payments profiles",
+  "steps": ["buyer UI login", "checkout SKU 1 quantity 2", "order 1 created at payable 3000 CNY cents", "UI simulated payment", "operator UI login, pick and ship CF_SIM_1", "buyer UI login, confirm delivery and full refund", "operator UI login, receive return", "timeline shows six committed events and RECEIVED"],
+  "browserCompletedAt": "2026-12-09T08:23:47Z",
+  "finalScreenshot": "browser-returned.png",
+  "finalSnapshot": "browser-final.yml",
+  "databaseEvidence": "browser-db.json",
+  "postconditions": {"orders": 1, "requests": 1, "outbox": 6, "physical": 5, "reserved": 0, "returns": 1, "refundState": "SUCCEEDED", "returnState": "RECEIVED"},
+  "initialPhysical": 5,
+  "notes": "Synthetic fixture accounts only. Browser actions used visible controls, not token injection or direct order API shortcuts. This is one observed desktop browser flow, not repeated cross-browser or load validation."
+}
