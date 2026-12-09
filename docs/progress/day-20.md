@@ -35,3 +35,11 @@
 ## CI工具引导失败与修正
 
 Actions48261374444绑定421cac8，checks失败、integration跳过；真实日志为wget无法获取锁定Maven3.9.11发行包，发生在Maven/测试启动前。见github-actions-initial.json，不能以此声称业务测试失败或通过。Day17出现过同阶段问题，本次为两个CI作业各增加独立Maven -v引导步骤，最多3次、间隔3秒；正式verify及两轮集成命令不重试、不放宽断言。保留Wrapper版本与校验配置、无新actions依赖。此修正只能处理可重试引导失败，持续网络失败仍退出非零。实际远程复验待新的提交运行，不凭YAML变更宣称通过。
+
+## 远程验收完成
+
+[Actions48262302977](https://github.com/JoeyXXia/trade-java/actions/runs/48262302977)绑定CI引导修正提交 `bd86f846969c8c5cf2540dbb6e46576defd160b7`，最终completed/success，更新时间2026-12-09 16:46:21（上海）。checks/integration均成功；引导步骤成功，实际日志两轮Trade94项IT、0失败/错误/跳过、均BUILD SUCCESS，耗时4分43秒、4分28秒。每轮ReturnFlowIT4项均通过。证据github-actions.json包含完整作业步骤和日志摘录。
+
+checks同时通过27项前端测试/构建与既有high审计门槛、普通后端测试及Compose配置。门槛成功不等于零漏洞。连接器多次读取传输失败，公开API备用查询限流，停止重复请求；随后连接器恢复并交叉核验run、jobs与真实日志。没有使用查询错误推断CI失败，也没有重跑业务测试掩盖失败。
+
+实现6e0b1a1、测试440e7ef、报告421cac8与CI引导修正bd86f84已交付。本地完整失败与原CI下载失败均保留，远程两轮成功不抹除本机连接池/环境限制。Day20工程、真实浏览器及必要本地/远程验收现已完成。此后补录文档提交不冒充本run已验证SHA。Day21未开始；人工学习复现仍独立，历史PDF/本地手册/其他项目不改。
