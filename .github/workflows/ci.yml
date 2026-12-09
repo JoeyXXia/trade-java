@@ -35,6 +35,14 @@ jobs:
         run: |
           docker compose --env-file deploy/versions.env -f deploy/compose.yml config --quiet
           docker compose --env-file deploy/versions.env -f deploy/provider/compose.yml config --quiet
+      - name: Bootstrap pinned Maven with bounded retries
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if bash ./mvnw -v; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep 3; fi
+          done
+          exit 1
       - name: Unit and HTTP tests
         run: bash ./mvnw -B -ntp verify
       - name: Reproducible frontend build and audit
@@ -64,6 +72,14 @@ jobs:
           java-version: '21'
       - name: Require Docker Linux engine
         run: docker info --format '{{.OSType}}' | grep -qx linux
+      - name: Bootstrap pinned Maven with bounded retries
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if bash ./mvnw -v; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep 3; fi
+          done
+          exit 1
       - name: Run real integration tests twice
         shell: bash
         run: |

@@ -31,3 +31,7 @@
 夹具退出前实际读取：orders=1、requests=1、outbox=6、return_receipt=1、physical=5、reserved=0，退款SUCCEEDED/RECEIVED；初始physical=5，买两件发货后为3，验收后恢复5。截图已目视检查中文与布局。临时数据库与provider随夹具关闭，未对开发库注入故障或新账号。脚本仅含合成fixture凭据，不是开发/生产账号。
 
 这是一轮桌面浏览器实测，没有跨浏览器/移动端/长时间定时/生产容量证明。库存并发限制与本地环境失败保留，远程CI待提交后核验。Day21未开始；手册和历史PDF未改，本人学习清单仍独立。
+
+## CI工具引导失败与修正
+
+Actions48261374444绑定421cac8，checks失败、integration跳过；真实日志为wget无法获取锁定Maven3.9.11发行包，发生在Maven/测试启动前。见github-actions-initial.json，不能以此声称业务测试失败或通过。Day17出现过同阶段问题，本次为两个CI作业各增加独立Maven -v引导步骤，最多3次、间隔3秒；正式verify及两轮集成命令不重试、不放宽断言。保留Wrapper版本与校验配置、无新actions依赖。此修正只能处理可重试引导失败，持续网络失败仍退出非零。实际远程复验待新的提交运行，不凭YAML变更宣称通过。
