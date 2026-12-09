@@ -1,0 +1,11 @@
+import { it, expect, vi } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import { createPinia } from 'pinia'
+import { createMemoryHistory } from 'vue-router'
+import { makeRouter } from '../router'
+import { useSession } from '../stores/session'
+import OrderTimeline from './OrderTimeline.vue'
+const value = { orderId: '1', state: 'PAID', payableCents: '9007199254741993', fulfillment: { state: 'SHIPPED', tracking_id: 'CF_SIM_1' }, refund: { state: 'SUCCEEDED', return_state: 'PENDING' }, events: [{ event_type: 'REFUND_SUCCEEDED', created_at: '2026-12-09' }] }
+async function setup(role: 'BUYER' | 'OPERATOR') { const pinia = createPinia(); const session = useSession(pinia); session.user = { id: '1', loginName: 'fixture', role }; const router = makeRouter(pinia, createMemoryHistory()); await router.push('/orders/1/timeline'); return { session, options: { global: { plugins: [pinia, router] } } } }
+it('shows exact money and operator return action, keeping unknown outcomes pending', async () => { const { session, options } = await setup('OPERATOR'); const api = vi.spyOn(session, 'api').mockResolvedValueOnce(value).mockRejectedValueOnce(new Error('network')).mockResolvedValueOnce({ ...value, refund: { ...value.refund, return_state: 'RECEIVED' } }); const w = mount(OrderTimeline, options); await flushPromises(); expect(w.text()).toContain('¥90071992547419.93'); await w.findAll('button').find(x => x.text() === '确认退货验收')!.trigger('click'); await flushPromises(); expect(w.text()).toContain('PENDING'); expect(w.text()).toContain('结果未确认'); await w.findAll('button')[0]!.trigger('click'); await flushPromises(); expect(w.text()).toContain('RECEIVED'); expect(api.mock.calls[1]![0]).toContain('return-receipt'); w.unmount() })
+it('does not offer operator receipt to a buyer or show prior account data', async () => { const { session, options } = await setup('BUYER'); let done!: (v: unknown) => void; vi.spyOn(session, 'api').mockImplementationOnce(() => new Promise(resolve => { done = resolve })).mockResolvedValue({ ...value, orderId: '2' }); const w = mount(OrderTimeline, options); session.user = { id: '2', loginName: 'other', role: 'BUYER' }; await flushPromises(); done(value); await flushPromises(); expect(w.text()).not.toContain('CF_SIM_1'); expect(w.text()).not.toContain('确认退货验收'); w.unmount() })
