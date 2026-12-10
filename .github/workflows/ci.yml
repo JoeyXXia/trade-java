@@ -79,7 +79,15 @@ jobs:
           set -euo pipefail
           mkdir -p .tools/ci
           mq() { docker compose --env-file deploy/versions.env -f deploy/mq/compose.yml "$@"; }
-          trap 'mq logs --no-color > .tools/ci/mq-compose.txt; mq down' EXIT
+          cleanup() {
+            mq logs --no-color | tee .tools/ci/mq-compose.txt
+            mq cp broker:/home/rocketmq/logs/rocketmqlogs/broker.log .tools/ci/mq-broker.txt || true
+            mq cp broker:/home/rocketmq/logs/rocketmqlogs/store.log .tools/ci/mq-store.txt || true
+            tail -n 100 .tools/ci/mq-broker.txt .tools/ci/mq-store.txt || true
+            mq down
+          }
+          trap cleanup EXIT
+          mq run --rm --no-deps --entrypoint sh broker -c 'id; ls -ld /home/rocketmq/store; if test -w /home/rocketmq/store; then echo store-writable; else echo store-not-writable; fi'
           mq up -d
           ready=false
           for attempt in $(seq 1 30); do
@@ -87,6 +95,7 @@ jobs:
               ready=true
               break
             fi
+            test -z "$(mq ps --status exited -q broker)" || break
             sleep 2
           done
           test "$ready" = true
