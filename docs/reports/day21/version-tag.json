@@ -1,0 +1,12 @@
+{
+  "kind": "engineering baseline; personal learning pending",
+  "tagObject": "4f9a348ae7e25d1ed98a963d834c402c00384f71",
+  "verifiedRun": 48493386853,
+  "verifiedAtUtc": "2026-12-10T07:24:11.2363850+00:00",
+  "target": "b27f29695d4801cff45988ad501fa75618ff2370",
+  "tag": "v0.3",
+  "remote": [
+    "4f9a348ae7e25d1ed98a963d834c402c00384f71\trefs/tags/v0.3",
+    "b27f29695d4801cff45988ad501fa75618ff2370\trefs/tags/v0.3^{}"
+  ]
+}

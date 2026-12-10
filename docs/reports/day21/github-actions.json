@@ -1,0 +1,182 @@
+{
+  "id": 48493386853,
+  "sha": "b27f29695d4801cff45988ad501fa75618ff2370",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/48493386853",
+  "updated_at": "2026-12-10T07:22:44Z",
+  "jobs": [
+    {
+      "id": 148969564718,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48493386853,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Validate Compose without starting services",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Bootstrap pinned Maven with bounded retries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Unit and HTTP tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Reproducible frontend build and audit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 148970052854,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48493386853,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Require Docker Linux engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Bootstrap pinned Maven with bounded retries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run real integration tests twice",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "integrationLogExcerpt": [
+    "2026-12-10T07:14:34.8386619Z DAY21 {\"refund\":{\"refund_id\":\"refund_order_3\",\"state\":\"REQUESTED\"},\"scenario\":\"lost_response\",\"stock\":{\"physical\":10,\"reserved\":2},\"orderState\":\"PAID\",\"refundEvents\":0,\"providerRefundCount\":1,\"stage\":\"response_lost\"}",
+    "2026-12-10T07:14:34.9003818Z DAY21 {\"refund\":{\"refund_id\":\"refund_order_3\",\"state\":\"SUCCEEDED\"},\"scenario\":\"lost_response\",\"stock\":{\"physical\":10,\"reserved\":0},\"orderState\":\"PAID\",\"refundEvents\":1,\"providerRefundCount\":1,\"stage\":\"query_recovered\"}",
+    "2026-12-10T07:15:26.1271685Z DAY21 {\"refund\":{\"state\":\"SUCCEEDED\",\"refund_id\":\"refund_order_4\",\"amount_cents\":\"5000\",\"return_state\":\"RECEIVED\"},\"stock\":{\"physical\":10,\"reserved\":0},\"orderState\":\"PAID\",\"scenario\":\"successful_return\",\"fulfillment\":{\"state\":\"SHIPPED\",\"tracking_id\":\"CF_SIM_4\"},\"stage\":\"complete\",\"receipts\":1,\"timelineEvents\":[{\"event_type\":\"ORDER_CREATED\",\"created_at\":\"2026-12-10T07:15:25.973+00:00\"},{\"event_type\":\"ORDER_PAID\",\"created_at\":\"2026-12-10T07:15:26.016+00:00\"},{\"event_type\":\"ORDER_SHIPPED\",\"created_at\":\"2026-12-10T07:15:26.042+00:00\"},{\"event_type\":\"REFUND_SUCCEEDED\",\"created_at\":\"2026-12-10T07:15:26.081+00:00\"},{\"event_type\":\"ORDER_RETURNED\",\"created_at\":\"2026-12-10T07:15:26.098+00:00\"}]}",
+    "2026-12-10T07:17:23.5204776Z [INFO] Tests run: 94, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-10T07:17:23.5289247Z [INFO] BUILD SUCCESS",
+    "2026-12-10T07:17:23.5296447Z [INFO] Total time:  05:42 min",
+    "2026-12-10T07:19:43.8034566Z DAY21 {\"stock\":{\"physical\":10,\"reserved\":2},\"orderState\":\"PAID\",\"refundEvents\":0,\"providerRefundCount\":1,\"stage\":\"response_lost\",\"refund\":{\"refund_id\":\"refund_order_3\",\"state\":\"REQUESTED\"},\"scenario\":\"lost_response\"}",
+    "2026-12-10T07:19:43.8037299Z DAY21 {\"stock\":{\"physical\":10,\"reserved\":0},\"orderState\":\"PAID\",\"refundEvents\":1,\"providerRefundCount\":1,\"stage\":\"query_recovered\",\"refund\":{\"refund_id\":\"refund_order_3\",\"state\":\"SUCCEEDED\"},\"scenario\":\"lost_response\"}",
+    "2026-12-10T07:20:35.2117733Z DAY21 {\"orderState\":\"PAID\",\"scenario\":\"successful_return\",\"fulfillment\":{\"state\":\"SHIPPED\",\"tracking_id\":\"CF_SIM_4\"},\"stage\":\"complete\",\"receipts\":1,\"timelineEvents\":[{\"event_type\":\"ORDER_CREATED\",\"created_at\":\"2026-12-10T07:20:35.045+00:00\"},{\"event_type\":\"ORDER_PAID\",\"created_at\":\"2026-12-10T07:20:35.098+00:00\"},{\"event_type\":\"ORDER_SHIPPED\",\"created_at\":\"2026-12-10T07:20:35.125+00:00\"},{\"event_type\":\"REFUND_SUCCEEDED\",\"created_at\":\"2026-12-10T07:20:35.160+00:00\"},{\"event_type\":\"ORDER_RETURNED\",\"created_at\":\"2026-12-10T07:20:35.177+00:00\"}],\"refund\":{\"state\":\"SUCCEEDED\",\"refund_id\":\"refund_order_4\",\"amount_cents\":\"5000\",\"return_state\":\"RECEIVED\"},\"stock\":{\"physical\":10,\"reserved\":0}}",
+    "2026-12-10T07:22:40.7697779Z [INFO] Tests run: 94, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-10T07:22:40.7783702Z [INFO] BUILD SUCCESS",
+    "2026-12-10T07:22:40.7784346Z [INFO] Total time:  05:15 min"
+  ]
+}

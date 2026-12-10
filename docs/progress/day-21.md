@@ -25,3 +25,13 @@ review.cast为实际stdout按本轮Stopwatch记录的asciicast v2；success.cast
 明确披露：流式响应未测全程读截止；每轮50条扫描无公平/退避保证；关单过期券仍回AVAILABLE但Pricing有效期校验拒绝使用，EXPIRED状态未完成；部分Outbox事件统一版本字段待relay前审查；本机池超时/释放失败限制保留。完整消息投递、Inbox及服务拆分均未实现。这些不是生产合格声明。
 
 个人独立讲解、亲自负例复现与v0.1仍待本人完成。v0.3若创建，仅按既有v0.2约定作为工程复盘基线，不冒充个人成绩；需本地和远程验收真实通过，标签不得覆盖旧引用。目前远程本轮与标签待交付核对。Day22未开始。
+
+## 最终远程验收与工程v0.3
+
+实现/演示提交[d3f69b0](https://github.com/JoeyXXia/trade-java/commit/d3f69b0)、复盘[b27f296](https://github.com/JoeyXXia/trade-java/commit/b27f296)已正常推送。[Actions48493386853](https://github.com/JoeyXXia/trade-java/actions/runs/48493386853)绑定b27f29695d4801cff45988ad501fa75618ff2370，completed/success，更新时间2026-12-10 15:22:44（上海）。checks/integration均成功，实际日志两轮Trade94项IT、0失败/错误/跳过、BUILD SUCCESS，耗时5分42秒、5分15秒；每轮均出现DAY21丢失响应/查询恢复/成功退货三阶段事实，provider数量保持1。远程fixture订单3/4与本地订单1是不同隔离库，不跨运行混用ID。完整步骤与摘录见github-actions.json。
+
+录制事实与三份cast的SHA-256已再次核对，无新增用例数；远程checks包含原有前端测试/构建/high审计门槛，不宣称本地本日又跑了前端或零漏洞。首次读取run有连接器传输错误，随后成功核验，不以查询错误推断CI失败。
+
+满足工程本地/远程条件后，按既有v0.2约定创建全新注解标签[v0.3](https://github.com/JoeyXXia/trade-java/tree/v0.3)。实际tag对象4f9a348ae7e25d1ed98a963d834c402c00384f71，远端解引用b27f29695d4801cff45988ad501fa75618ff2370，与验收SHA一致，见version-tag.json。没有强推/覆盖旧标签，Maven开发快照版本不变；该标签明确是工程基线，个人独立讲解/亲自复现仍待本人完成，v0.1未补签。注解中披露容量、超时、券状态及消息契约限制。
+
+后续仅补录文档，不能把补录提交或标签推送可能触发的新运行冒称为本run已验证。Day21工程复盘与必要验收完成；下一轮核对后才做Day22。历史PDF、手册及其他项目任务不改。
