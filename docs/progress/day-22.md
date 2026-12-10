@@ -1,0 +1,31 @@
+# Day22：RocketMQ 普通事件传输
+
+2026-12-10（上海），起点27aab7e，已fetch核对origin/main相同。Day1–21工程交付依据既有报告；本日只做Day22，不按日期或触发次数加号。已重读三份planning、Day1约束、Day21报告、pom、应用配置、锁定镜像及既有中间件探针。原.gitignore、docs/handbook、scripts/build_handbook.py不归本日提交，历史PDF不动。
+
+## 当前实现、最小方案与审查分组
+
+现有Trade订单/库存/券/支付/退款/履约事务与本地Outbox，独立provider数据边界；Day1只有可选MQ原生探针，业务尚无传输适配。复用5.3.1镜像/Java原生客户端，不引入Proxy、新starter或Cloud框架，不改数据库迁移/业务状态机。
+
+三组独立审查：① deploy/mq/compose.yml、broker.conf和CI配置检查，独立NameServer/Broker、仅回环端口、显式topic/group、不自动清卷；② Trade pom、messaging/RocketMqTransport.java、MessagingConfiguration.java、application-messaging.yml，显式profile、普通发送、LitePull消费者工厂和路由健康；③ RocketMqTransportIT.java、运行手册、本报告与原始日志，真实Broker收发/位点/断连负例。消费工厂无自动消费线程入口，业务relay/Inbox留给后续Day。
+
+五个可观察条件：默认服务无MQ仍启动且health正常；显式topic/group能读回相同key/正文和queue offset；poll不提交，未确认消息可重读，显式提交后的新消费者从下一位点恢复；无效输入与不可达NameServer抛异常；启动不自动发业务消息，Compose实际进程/路由就绪可检查。
+
+最可能失败边界：Broker通告地址/端口宿主不可达；把SDK start/路由缓存/SEND_OK误当落盘或业务成功；位点跳过失败消息；Assign模式重叠分配；超时后误用新事件ID重试。没有跨队列顺序、exactly-once、生产HA或性能承诺。
+
+## 实际执行与失败修正
+
+命令在[运行手册](../runbooks/day22-messaging.md)。日志在[day22](../reports/day22/)。首次普通沙箱运行在provider原有HTTP测试因Permission denied: connect失败（targeted-sandbox-failure.txt），Trade未执行；不是MQ成功。允许本地连接后发现新IT的Transferable包名不对（targeted-compile-failure.txt），修正为org.testcontainers.images.builder.Transferable，没有升级依赖或跳过断言。其后真实定向运行进行中。
+
+既有回归于16:22:53 BUILD SUCCESS，用时9分38秒，Trade94项IT/provider8项IT、0失败/错误/跳过。实际命令是 `-Pintegration '-Dit.test=!RocketMqTransportIT' verify`；负向筛选覆盖默认includes，Failsafe也运行了Trade5项/provider2项普通测试，日志总数99/10；普通阶段另跑7项，不能把重复执行增加为新用例。仅新MQ IT未纳入这一轮。库存100/200/500并发实测reserved25/50/78，200与500的POOL_TIMEOUT为70/402，释放均核对完成；这不是吞吐或容量达标证明。依赖树离线导出成功（dependencies.txt），MQ5.3.1/Netty4.1.135.Final由既有版本管理约束。
+
+Docker Linux29.9.3可用，但首次锁定镜像拉取多个大层持续缓慢，随后数分钟无层进度。16:23只终止本轮Maven/Compose拉取客户端，保存targeted-pull-stalled.txt、compose-pull-stalled.txt；Compose单路重试仍无进展，保存compose-pull-retry-stalled.txt，改用单个docker pull同一索引摘要（image-pull.txt），未改镜像源、引擎配置或他人容器。该过程不是Broker收发成功。
+
+为区分代码问题与下载问题，复用Day1已安装的5.3.1原生发行包，在独立39876/30911端口和.tools/day22-native数据目录启动NameServer/Broker，没有运行整个Day1脚本或Nacos。用临时Java runner编译并调用最新RocketMqTransportIT的两段断言（不是JUnit运行，也不是容器验收），显式建1队列topic/group后通过，见native-probe.txt：相同key/正文offset0；未确认的新消费者重读成功；commit后独立直接查Broker位点1且新消费者空读；startupEmpty=true，offlineSend=exception，invalidInput=rejected。Spring messaging配置与路由健康UP同时通过。原生进程仅用于本轮诊断，结束时核对PID/启动时间后停止。
+
+CI新增独立MQ Compose实际启动检查：显式建topic/group、检查通告路由和宿主TCP端口，退出时down保留卷；后续默认两轮全量IT自动包含RocketMqTransportIT，不用原生诊断替代容器。代码已有真实引擎诊断和既有回归证据，提交后继续核对远程必要验收；本日容器验收当前待完成，不把文件存在或native成功视为Day完成。
+
+## 语义与保留限制
+
+普通生产者同步发送、SDK自动发送重试0次、上限60KiB正文；稳定key由调用方提供，不能依赖MQ key去重。DefaultLitePullConsumer的Assign模型、autoCommit=false；业务成功后提交下一位点，持久化RPC后由新客户端直接读取Broker验证。Route健康仅元数据，ACK仅Broker接受；ASYNC_FLUSH单机不等于磁盘同步或副本仲裁。消费业务幂等和投递租约未实现。
+
+Day10/20本机连接池超时/释放失败、前端历史中危审计、扫描公平性/读超时、过期券EXPIRED及Outbox统一版本字段缺口仍保留；Day23接relay前必须审查事件契约，不能借本日MQ通过宣称已修复。个人学习复现、v0.1仍待本人完成；v0.2/v0.3不移动。

@@ -1,0 +1,7 @@
+create topic to 127.0.0.1:30911 success.
+TopicConfig [topicName=Day22Events, readQueueNums=1, writeQueueNums=1, perm=RW-, topicFilterType=SINGLE_TAG, topicSysFlag=0, order=false, attributes={}]
+create subscription group to 127.0.0.1:30911 success.
+SubscriptionGroupConfig{groupName=Day22Readers, consumeEnable=true, consumeFromMinEnable=false, consumeBroadcastEnable=false, consumeMessageOrderly=false, retryQueueNums=1, retryMaxTimes=16, groupRetryPolicy=GroupRetryPolicy{type=CUSTOMIZED, exponentialRetryPolicy=null, customizedRetryPolicy=null}, brokerId=0, whichBrokerWhenConsumeSlowly=1, notifyConsumerIdsChangedEnable=true, groupSysFlag=0, consumeTimeoutMinute=15, subscriptionDataSet=null, attributes={}}
+DAY22 FACT topic=Day22Events group=Day22Readers key=day22-1 offset=0 committed=1 replay=true startupEmpty=true
+DAY22 FACT offlineSend=exception invalidInput=rejected noDatabaseOrOutboxAccess=true
+DAY22 NATIVE PROBE SUCCESS (not a container or JUnit run)

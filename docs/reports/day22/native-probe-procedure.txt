@@ -1,0 +1,49 @@
+Diagnostic only; not a JUnit/container run. Executed 2026-12-10 Shanghai.
+Existing .tools/rocketmq-all-5.3.1-bin-release was reused, no system installation.
+Fresh isolated directory .tools/day22-native; host ports 39876/30911 checked free.
+NameServer config: listenPort=39876, bindAddress=127.0.0.1.
+Broker: brokerName=day22-native, brokerIP1=127.0.0.1, listenPort=30911,
+namesrvAddr=127.0.0.1:39876, autoCreateTopicEnable=false,
+autoCreateSubscriptionGroup=false, mappedFileSizeCommitLog=16777216,
+mappedFileSizeConsumeQueue=300000, diskMaxUsedSpaceRatio=99,
+storePathRootDir=.tools/day22-native/store.
+Hidden Java processes: NamesrvStartup and BrokerStartup with -c corresponding config,
+-Xms64m -Xmx256m, -Duser.home=<isolated directory>,
+-Drocketmq.home.dir=<existing distribution>, -cp <distribution>/lib/*,
+--add-opens=java.base/java.lang=ALL-UNNAMED,
+--add-opens=java.base/java.nio=ALL-UNNAMED. Boot success checked in both stdout logs.
+
+Maven dependency plugin 3.8.1 build-classpath ran offline for backend/trade-service,
+absolute output path <repo>/.tools/day22-classpath.txt. Initial ../../../ relative
+path resolved outside repository and failed to write; corrected absolute path used.
+javac -encoding UTF-8 compiled latest TestImages.java, RocketMqTransportIT.java,
+and temporary Day22NativeRunner.java into .tools/day22-native/classes, with
+backend/trade-service/target/classes and exported Maven dependency classpath.
+
+java -Xmx128m -cp <distribution>/lib/* org.apache.rocketmq.tools.command.MQAdminStartup
+  updateTopic -n 127.0.0.1:39876 -b 127.0.0.1:30911 -t Day22Events -r 1 -w 1
+java -Xmx128m -cp <distribution>/lib/* org.apache.rocketmq.tools.command.MQAdminStartup
+  updateSubGroup -n 127.0.0.1:39876 -b 127.0.0.1:30911 -g Day22Readers
+java -Xmx256m -cp <compiled diagnostic classes>;<main classes>;<Maven classpath>
+  dev.commerceflow.trade.infrastructure.Day22NativeRunner
+
+Runner source (temporary helper, production code and assertions remain in repository):
+package dev.commerceflow.trade.infrastructure;
+public class Day22NativeRunner {
+  public static void main(String[] args) throws Exception {
+    RocketMqTransportIT.address = "127.0.0.1:39876";
+    var probe = new RocketMqTransportIT();
+    try {
+      probe.ordinarySendReplayAndExplicitOffsetCommit();
+      probe.invalidInputAndUnavailableNameserverAreNotSuccess();
+      System.out.println("DAY22 NATIVE PROBE SUCCESS (not a container or JUnit run)");
+    } finally { RocketMqTransportIT.network.close(); }
+  }
+}
+
+Uses a fresh store/topic/group; reusing this store would invalidate startup-empty
+assertion. Never delete an existing store to fake success. Normal reproducible
+container verification remains Maven -Pintegration -Dit.test=RocketMqTransportIT.
+Native processes tracked by PID + exact start time, checked then Stop-Process.
+Initial PowerShell foreach redirection failed after both stops; independent PID
+absence check succeeded and wrote native-cleanup.txt. No other process stopped.
