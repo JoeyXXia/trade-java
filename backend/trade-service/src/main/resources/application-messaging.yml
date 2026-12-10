@@ -1,0 +1,5 @@
+commerceflow:
+  mq:
+    nameserver: ${MQ_NAMESRV_ADDR}
+    topic: ${MQ_TOPIC}
+    producer-group: ${MQ_PRODUCER_GROUP}
