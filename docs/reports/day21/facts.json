@@ -1,0 +1,74 @@
+[
+  {
+    "orderState": "PAID",
+    "stock": {
+      "physical": 10,
+      "reserved": 2
+    },
+    "scenario": "lost_response",
+    "refund": {
+      "refund_id": "refund_order_1",
+      "state": "REQUESTED"
+    },
+    "stage": "response_lost",
+    "providerRefundCount": 1,
+    "refundEvents": 0
+  },
+  {
+    "orderState": "PAID",
+    "stock": {
+      "physical": 10,
+      "reserved": 0
+    },
+    "scenario": "lost_response",
+    "refund": {
+      "refund_id": "refund_order_1",
+      "state": "SUCCEEDED"
+    },
+    "stage": "query_recovered",
+    "providerRefundCount": 1,
+    "refundEvents": 1
+  },
+  {
+    "orderState": "PAID",
+    "stock": {
+      "physical": 10,
+      "reserved": 0
+    },
+    "refund": {
+      "state": "SUCCEEDED",
+      "refund_id": "refund_order_1",
+      "amount_cents": "5000",
+      "return_state": "RECEIVED"
+    },
+    "timelineEvents": [
+      {
+        "event_type": "ORDER_CREATED",
+        "created_at": "2026-12-10T15:04:53.646+08:00"
+      },
+      {
+        "event_type": "ORDER_PAID",
+        "created_at": "2026-12-10T15:04:54.118+08:00"
+      },
+      {
+        "event_type": "ORDER_SHIPPED",
+        "created_at": "2026-12-10T15:04:54.205+08:00"
+      },
+      {
+        "event_type": "REFUND_SUCCEEDED",
+        "created_at": "2026-12-10T15:04:54.302+08:00"
+      },
+      {
+        "event_type": "ORDER_RETURNED",
+        "created_at": "2026-12-10T15:04:54.356+08:00"
+      }
+    ],
+    "receipts": 1,
+    "stage": "complete",
+    "fulfillment": {
+      "state": "SHIPPED",
+      "tracking_id": "CF_SIM_1"
+    },
+    "scenario": "successful_return"
+  }
+]

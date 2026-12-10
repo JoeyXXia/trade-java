@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "recordings": [
+    {
+      "events": 272,
+      "file": "review.cast",
+      "durationSeconds": 127.776,
+      "sha256": "4fee523e702e58d6613e70c59d61f7f4620dc507f28dd61b1c5410e2dc2b583c"
+    },
+    {
+      "events": 72,
+      "file": "success.cast",
+      "durationSeconds": 37.453,
+      "sha256": "c095170a566c110fd6cd1f66de191b04c207c33f0cdfd84cdbd52ef0b857dfc4"
+    },
+    {
+      "events": 99,
+      "file": "failure.cast",
+      "durationSeconds": 49.576,
+      "sha256": "2690a7979c483d8da5ddfda33e21699298baf65a284a5cc406f0581f2e18ef1b"
+    }
+  ],
+  "format": "asciicast v2",
+  "timezone": "Asia/Shanghai",
+  "source": "review.txt"
+}
