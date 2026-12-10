@@ -1,0 +1,23 @@
+name: commerceflow-mq
+services:
+  namesrv:
+    image: ${ROCKETMQ_IMAGE:?Load deploy/versions.env}
+    command: ["sh", "mqnamesrv"]
+    environment:
+      JAVA_OPT_EXT: "-Xms64m -Xmx128m -Xmn64m"
+    ports:
+      - "127.0.0.1:19876:9876"
+  broker:
+    image: ${ROCKETMQ_IMAGE:?Load deploy/versions.env}
+    command: ["sh", "mqbroker", "-n", "namesrv:9876", "-c", "/home/rocketmq/broker.conf"]
+    environment:
+      JAVA_OPT_EXT: "-Xms128m -Xmx256m -Xmn64m"
+    depends_on:
+      - namesrv
+    ports:
+      - "127.0.0.1:10911:10911"
+    volumes:
+      - ./broker.conf:/home/rocketmq/broker.conf:ro
+      - broker-data:/home/rocketmq/store
+volumes:
+  broker-data:
