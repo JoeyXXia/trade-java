@@ -30,6 +30,10 @@ CI新增独立MQ Compose实际启动检查：显式建topic/group、检查通告
 
 诊断提交14528e8对应[Actions48506500820](https://github.com/JoeyXXia/trade-java/actions/runs/48506500820)再次checks成功/Compose失败，未执行IT；job149014201824实际输出UID3000、store目录root:root/0755/store-not-writable，broker.log明确FileNotFoundException: /home/rocketmq/store/lock (Permission denied)，后续shutdown NPE为次生异常。最小修正为同镜像broker-init一次性初始化本项目卷顶层3000:3000/0750，禁网络/只读根文件系统，Broker等待成功但仍以普通用户运行；不递归改数据、不删卷、不用777。修正后继续真实验收。
 
+修正358200c对应[Actions48507492353](https://github.com/JoeyXXia/trade-java/actions/runs/48507492353)：checks成功，真实Linux Docker Compose部署步骤成功，UID3000可写卷，Broker boot success，显式topic/group、127.0.0.1:10911通告路由和宿主TCP检查全部通过，清理down未删卷。启动就绪前第一次管理调用连接失败，既有有界就绪循环随后成功，不是重跑业务测试。其后bootstrap对同一锁定Maven3.9.11官方zip连续三次wget失败（间隔3秒），integration失败、IT尚未执行，见ci-compose-and-bootstrap.json。连接器请求只重跑失败job返回403 Resource not accessible by integration；没有因此更改账号、提取凭据或增加空提交。此处补录真实部署成功与下载失败后正常提交，继续下一轮必要验收；不改Maven版本、校验和或测试断言。
+
+本机单独docker pull客户端约21分钟没有层进度后已取消，image-pull.txt记录中断，不声称本机容器通过。真实Compose成功证据来自上述远程Linux引擎；原生进程已核对停止。早期raw日志保留原空白，git diff --check对源代码/文档检查，未篡改stdout来消除空白提示。
+
 普通生产者同步发送、SDK自动发送重试0次、上限60KiB正文；稳定key由调用方提供，不能依赖MQ key去重。DefaultLitePullConsumer的Assign模型、autoCommit=false；业务成功后提交下一位点，持久化RPC后由新客户端直接读取Broker验证。Route健康仅元数据，ACK仅Broker接受；ASYNC_FLUSH单机不等于磁盘同步或副本仲裁。消费业务幂等和投递租约未实现。
 
 Day10/20本机连接池超时/释放失败、前端历史中危审计、扫描公平性/读超时、过期券EXPIRED及Outbox统一版本字段缺口仍保留；Day23接relay前必须审查事件契约，不能借本日MQ通过宣称已修复。个人学习复现、v0.1仍待本人完成；v0.2/v0.3不移动。
