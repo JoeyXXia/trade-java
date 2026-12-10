@@ -1,5 +1,14 @@
 name: commerceflow-mq
 services:
+  broker-init:
+    image: ${ROCKETMQ_IMAGE:?Load deploy/versions.env}
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    entrypoint: ["sh", "-ec"]
+    command: ["chown 3000:3000 /home/rocketmq/store && chmod 0750 /home/rocketmq/store"]
+    volumes:
+      - broker-data:/home/rocketmq/store
   namesrv:
     image: ${ROCKETMQ_IMAGE:?Load deploy/versions.env}
     command: ["sh", "mqnamesrv"]
@@ -13,7 +22,10 @@ services:
     environment:
       JAVA_OPT_EXT: "-Xms128m -Xmx256m -Xmn64m"
     depends_on:
-      - namesrv
+      namesrv:
+        condition: service_started
+      broker-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:10911:10911"
     volumes:

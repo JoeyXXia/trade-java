@@ -87,8 +87,8 @@ jobs:
             mq down
           }
           trap cleanup EXIT
-          mq run --rm --no-deps --entrypoint sh broker -c 'id; ls -ld /home/rocketmq/store; if test -w /home/rocketmq/store; then echo store-writable; else echo store-not-writable; fi'
           mq up -d
+          mq run --rm --no-deps --entrypoint sh broker -ec 'id; ls -ld /home/rocketmq/store; test -w /home/rocketmq/store; echo store-writable'
           ready=false
           for attempt in $(seq 1 30); do
             if mq exec -T broker sh mqadmin updateTopic -n namesrv:9876 -b 127.0.0.1:10911 -t CommerceFlowProbe -r 1 -w 1 | grep -q 'create topic .* success'; then

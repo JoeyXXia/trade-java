@@ -17,6 +17,8 @@ docker compose --env-file deploy/versions.env -f deploy/mq/compose.yml exec brok
 
 等待日志出现 boot success 后再执行管理命令；命令失败就停止排查，不把容器 Running 当作消息可用。自动建 topic/group 已关闭，管理命令是显式操作。NameServer 容器内9876映射宿主19876；Broker 通告127.0.0.1:10911，内外端口相同。适配器关闭 VIP channel，无需暴露10909。容器内其他应用不能使用这个仅面向宿主的通告地址；不能只换端口映射而不改通告地址。
 
+broker-init是同一锁定镜像的一次性卷初始化，不是业务服务：无网络、只读根文件系统，仅将本项目broker-data卷顶层目录属主设为3000:3000、权限0750，不递归改写或删除消息。Broker等待其成功后启动，仍使用镜像普通用户rocketmq。首次真实CI已证实Docker创建的空卷为root:root/0755，原配置因此无法创建store/lock；不要改成777、root运行Broker或清卷规避。
+
 ```powershell
 . ./scripts/env.ps1
 $env:MQ_NAMESRV_ADDR='127.0.0.1:19876'

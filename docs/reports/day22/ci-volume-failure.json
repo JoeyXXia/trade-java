@@ -1,0 +1,16 @@
+{
+  "run": 48506500820,
+  "sha": "14528e8212b200eb19808a34ebcd09e934e115de",
+  "job": 149014201824,
+  "checks": "success",
+  "integration": "failure",
+  "itExecuted": false,
+  "evidence": [
+    "2026-12-10T08:39:38.7510904Z uid=3000(rocketmq) gid=3000(rocketmq) groups=3000(rocketmq)",
+    "2026-12-10T08:39:38.7522988Z drwxr-xr-x 2 root root 4096 Dec 10 08:39 /home/rocketmq/store",
+    "2026-12-10T08:39:38.7526698Z store-not-writable",
+    "2026-12-10T08:39:43.6709961Z 2026-12-10 16:39:40 ERROR main - BrokerController#initialize: unexpected error occurs",
+    "2026-12-10T08:39:43.6710523Z java.io.FileNotFoundException: /home/rocketmq/store/lock (Permission denied)",
+    "2026-12-10T08:39:43.6713078Z \tat org.apache.rocketmq.broker.BrokerController.initializeMessageStore(BrokerController.java:790)"
+  ]
+}

@@ -28,6 +28,8 @@ CI新增独立MQ Compose实际启动检查：显式建topic/group、检查通告
 
 首轮远程[Actions48505463925](https://github.com/JoeyXXia/trade-java/actions/runs/48505463925)绑定d01544a：checks通过；integration在MQ Compose部署失败，后续两轮IT未执行。镜像实际已拉取，NameServer启动，但Broker退出。归档ci-deployment-failure.txt来自artifact16382542680；stdout只显示ScheduleMessageService.configFilePath在shutdown阶段NPE，尚不能确定初始化根因。继续补取Broker/store文件日志和只读目录权限事实，不凭搜索结果断言权限问题或放宽到777。原生通过不覆盖此失败，Day22仍待容器验收。
 
+诊断提交14528e8对应[Actions48506500820](https://github.com/JoeyXXia/trade-java/actions/runs/48506500820)再次checks成功/Compose失败，未执行IT；job149014201824实际输出UID3000、store目录root:root/0755/store-not-writable，broker.log明确FileNotFoundException: /home/rocketmq/store/lock (Permission denied)，后续shutdown NPE为次生异常。最小修正为同镜像broker-init一次性初始化本项目卷顶层3000:3000/0750，禁网络/只读根文件系统，Broker等待成功但仍以普通用户运行；不递归改数据、不删卷、不用777。修正后继续真实验收。
+
 普通生产者同步发送、SDK自动发送重试0次、上限60KiB正文；稳定key由调用方提供，不能依赖MQ key去重。DefaultLitePullConsumer的Assign模型、autoCommit=false；业务成功后提交下一位点，持久化RPC后由新客户端直接读取Broker验证。Route健康仅元数据，ACK仅Broker接受；ASYNC_FLUSH单机不等于磁盘同步或副本仲裁。消费业务幂等和投递租约未实现。
 
 Day10/20本机连接池超时/释放失败、前端历史中危审计、扫描公平性/读超时、过期券EXPIRED及Outbox统一版本字段缺口仍保留；Day23接relay前必须审查事件契约，不能借本日MQ通过宣称已修复。个人学习复现、v0.1仍待本人完成；v0.2/v0.3不移动。
