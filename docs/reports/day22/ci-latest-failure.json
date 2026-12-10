@@ -1,0 +1,31 @@
+{
+  "observedAt": "2026-12-10T17:48:37.0687001+08:00",
+  "source": "Public GitHub Actions HTML (read-only HTTP fallback)",
+  "runId": "48509702462",
+  "runUrl": "https://github.com/JoeyXXia/trade-java/actions/runs/48509702462",
+  "commit": "6ac3f354d61511049a63a6734cf69a4840fec496",
+  "state": {
+    "status": "WORKFLOW_RUN_STATUS_COMPLETED",
+    "conclusion": "WORKFLOW_RUN_CONCLUSION_FAILURE"
+  },
+  "checks": {
+    "job": 149024525380,
+    "conclusion": "success"
+  },
+  "integration": {
+    "job": 149025214320,
+    "conclusion": "failure",
+    "failedStep": "Run real integration tests twice",
+    "annotation": "Process completed with exit code 1.",
+    "stackTraceVerified": false,
+    "testCountsVerified": false
+  },
+  "accessLimitations": [
+    "GitHub connector transport errors",
+    "Anonymous GitHub API shared-egress rate limit",
+    "In-app browser navigation and binding timeouts",
+    "Public job HTML requires sign-in to view log bodies"
+  ],
+  "day22Complete": false,
+  "nextAction": "Obtain integration logs or restore connector; fix exact failure and rerun real container acceptance; do not advance Day23"
+}

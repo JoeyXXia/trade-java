@@ -37,3 +37,11 @@ CI新增独立MQ Compose实际启动检查：显式建topic/group、检查通告
 普通生产者同步发送、SDK自动发送重试0次、上限60KiB正文；稳定key由调用方提供，不能依赖MQ key去重。DefaultLitePullConsumer的Assign模型、autoCommit=false；业务成功后提交下一位点，持久化RPC后由新客户端直接读取Broker验证。Route健康仅元数据，ACK仅Broker接受；ASYNC_FLUSH单机不等于磁盘同步或副本仲裁。消费业务幂等和投递租约未实现。
 
 Day10/20本机连接池超时/释放失败、前端历史中危审计、扫描公平性/读超时、过期券EXPIRED及Outbox统一版本字段缺口仍保留；Day23接relay前必须审查事件契约，不能借本日MQ通过宣称已修复。个人学习复现、v0.1仍待本人完成；v0.2/v0.3不移动。
+
+## 本轮最终状态：Day22未完成，停留本日
+
+补录提交6ac3f35对应[Actions48509702462](https://github.com/JoeyXXia/trade-java/actions/runs/48509702462)，公开Actions页面明确completed/failure并绑定该SHA。checks job149024525380成功；integration job149025214320在“Run real integration tests twice”步骤exit1，页面显示5分58秒。没有读到失败堆栈、实际测试数量或两轮结果，不能猜测是MQ代码、环境还是旧用例失败，不能把本机旧回归数代入这个run，更不能标Day22完成。
+
+真实阻碍：GitHub连接器持续Transport send error，公共API共享出口rate limit；浏览器只读打开Actions及绑定超时，未进行业务浏览器验收。最后只读HTTP获取公开Actions/运行/job页面成功，核对了失败步骤，但job正文提示Sign in to view logs。未提取或上传凭据，也未擅自更改用户代理/网络/权限。证据ci-latest-failure.json；公开HTML临时存于.tools，不提交其中不必要的会话/页面信息。
+
+已交付的事实仍有效：生产者/LitePull最小适配；真实原生Broker收发/未确认重读/提交位点诊断通过；本机既有94项Trade IT和8项provider IT通过；远程真实Compose部署在修正卷权限后通过。尚缺最新完整容器IT失败定位与修复、成功全量结果及最终远端核对。原生诊断进程与本轮拉取客户端已停止；原.gitignore、手册/PDF、其他项目均保留。下一轮必须先续查此run或恢复连接器/取得integration日志后修复并重验Day22，不推进Day23，不重复实现已验证部分。
