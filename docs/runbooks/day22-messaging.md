@@ -50,4 +50,6 @@ $env:MAVEN_USER_HOME=Join-Path (Get-Location) '.tools/maven-user'
 
 定向测试是隔离的真实 NameServer/Broker 容器，读取同一锁定摘要；每次显式创建1队列 topic/group，不依赖 Compose 数据。测试 Broker 内外使用相同随机端口，以满足通告地址可达性；本机/CI均要求测试运行在 Docker 宿主。没有 Docker 则失败，不静默 skip。普通 verify 不执行 IT；CI integration 原有两轮全量 verify 会自动包含此 IT。日志和失败修正见当日报告；不会把定向2项IT称为全量。
 
+fixture的管理命令返回成功后，还须等NameServer公布路由；RocketMqTransportIT使用独立元数据探针以45秒轮询预算检查1队列路由，超预算明确失败并保留异常。探针不发消息，关闭后用例重新创建客户端。此检查是基础设施就绪，不重试用例、发送或业务提交。原两次CI均因建topic后即时查路由返回CODE17失败，真实失败事实保留在报告中。
+
 源码学习：[5.3.1 LitePull API](https://github.com/apache/rocketmq/blob/rocketmq-all-5.3.1/client/src/main/java/org/apache/rocketmq/client/consumer/DefaultLitePullConsumer.java)、[实现及位点处理](https://github.com/apache/rocketmq/blob/rocketmq-all-5.3.1/client/src/main/java/org/apache/rocketmq/client/impl/consumer/DefaultLitePullConsumerImpl.java)、[官方 Pull/LitePull 消费模型](https://rocketmq.apache.org/docs/4.x/consumer/03pull/)。先解释队列分配、位点与业务提交的差异，再亲自断网/不提交复现；AI测试不替代个人学习。

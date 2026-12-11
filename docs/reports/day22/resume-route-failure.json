@@ -1,0 +1,29 @@
+{
+  "observedOn": "2026-12-11",
+  "runs": [
+    {
+      "id": 48509702462,
+      "sha": "6ac3f354d61511049a63a6734cf69a4840fec496",
+      "job": 149025214320
+    },
+    {
+      "id": 48518459222,
+      "sha": "3ffa1247ec2a5ebfa0e77effac4c1241328fb787",
+      "job": 149055372354
+    }
+  ],
+  "evidence": [
+    "2026-12-10T09:57:12.1696046Z [INFO] Running dev.commerceflow.trade.infrastructure.RocketMqTransportIT",
+    "2026-12-10T09:57:19.3698389Z DAY22 ADMIN create topic to 127.0.0.1:33955 success.",
+    "2026-12-10T09:57:23.1400118Z DAY22 ADMIN create subscription group to 127.0.0.1:33955 success.",
+    "2026-12-10T09:57:23.7747746Z DAY22 FACT offlineSend=exception invalidInput=rejected noDatabaseOrOutboxAccess=true",
+    "2026-12-10T09:57:27.1747254Z [ERROR] Tests run: 2, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 15.00 s <<< FAILURE! -- in dev.commerceflow.trade.infrastructure.RocketMqTransportIT",
+    "2026-12-10T09:57:27.1760601Z [ERROR] dev.commerceflow.trade.infrastructure.RocketMqTransportIT.ordinarySendReplayAndExplicitOffsetCommit -- Time elapsed: 0.525 s <<< ERROR!",
+    "2026-12-10T09:57:27.1762247Z Can not find Message Queue for this topic, Day22Events",
+    "2026-12-10T09:57:27.1768508Z \tat dev.commerceflow.trade.infrastructure.RocketMqTransportIT.ordinarySendReplayAndExplicitOffsetCommit(RocketMqTransportIT.java:87)",
+    "2026-12-10T09:57:27.1771830Z Caused by: org.apache.rocketmq.client.exception.MQClientException: CODE: 17  DESC: No topic route info in name server for the topic: Day22Events",
+    "2026-12-10T09:59:19.0128024Z [ERROR]   RocketMqTransportIT.ordinarySendReplayAndExplicitOffsetCommit:87 » MQClient Can not find Message Queue for this topic, Day22Events",
+    "2026-12-10T09:59:19.0130297Z [ERROR] Tests run: 96, Failures: 0, Errors: 1, Skipped: 0"
+  ],
+  "conclusion": "Both real container runs created topic/group but immediate producer route lookup failed with NameServer code 17; first full round failed, second round was not executed."
+}

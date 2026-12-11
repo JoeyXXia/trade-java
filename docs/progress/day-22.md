@@ -45,3 +45,13 @@ Day10/20本机连接池超时/释放失败、前端历史中危审计、扫描�
 真实阻碍：GitHub连接器持续Transport send error，公共API共享出口rate limit；浏览器只读打开Actions及绑定超时，未进行业务浏览器验收。最后只读HTTP获取公开Actions/运行/job页面成功，核对了失败步骤，但job正文提示Sign in to view logs。未提取或上传凭据，也未擅自更改用户代理/网络/权限。证据ci-latest-failure.json；公开HTML临时存于.tools，不提交其中不必要的会话/页面信息。
 
 已交付的事实仍有效：生产者/LitePull最小适配；真实原生Broker收发/未确认重读/提交位点诊断通过；本机既有94项Trade IT和8项provider IT通过；远程真实Compose部署在修正卷权限后通过。尚缺最新完整容器IT失败定位与修复、成功全量结果及最终远端核对。原生诊断进程与本轮拉取客户端已停止；原.gitignore、手册/PDF、其他项目均保留。下一轮必须先续查此run或恢复连接器/取得integration日志后修复并重验Day22，不推进Day23，不重复实现已验证部分。
+
+## 2026-12-11 续做：路由就绪竞争
+
+重新阅读planning三份计划、Day1约束、当前适配与IT、既有证据；fetch核对本地/远端仍为3ffa124，没有同Day在途变更。原.gitignore及本地手册保留。连接器恢复后读到原job149025214320，以及最新[Actions48518459222](https://github.com/JoeyXXia/trade-java/actions/runs/48518459222)（3ffa124）的job149055372354日志，两个run均实际Trade96项、0失败/1错误/0跳过，第一轮失败后第二轮未执行。MQ负例通过，正例在RocketMqTransportIT:87即时routeCount失败，cause明确NameServer CODE17/No topic route info；不是推测、卷权限或业务断言失败。见resume-route-failure.json。之前“数量未知”保留为当时读取限制，现补上实际事实。
+
+现有实现仍是5.3.1原生生产者/LitePull和独立Compose，无relay/Inbox。最小方案分两组：测试fixture修正；报告与运行/计划入口补录。涉及RocketMqTransportIT.java、day-22.md、day22-messaging.md、README与每日计划入口、docs/reports/day22本轮证据。生产适配、依赖、状态机、迁移不改。
+
+四项可观察验收：NameServer路由可见后才开始用例；原有key/正文/offset断言不放宽；poll不确认/新消费者重读及commit后新消费者续读仍成立；两轮全量真实容器结果成功。主要边界是管理RPC成功不等于路由同步可见。BeforeAll新增独立生产者仅查元数据，45秒轮询预算、200ms间隔，未就绪最终抛AssertionError并保留最后MQClientException；单次SDK请求可能跨过预算，不宣称严格墙钟45秒。无固定长睡眠、发送重试、消息写入或业务测试重跑。就绪探针关闭后，用例仍新建独立producer/client，不能靠探针缓存替代真实路由。
+
+本轮验收进行中，只有实际通过后补录完成；原始失败及本机环境限制继续保留。
