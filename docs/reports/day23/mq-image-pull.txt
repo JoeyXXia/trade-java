@@ -1,0 +1,35 @@
+docker.io/apache/rocketmq@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16: Pulling from apache/rocketmq
+4f4fb700ef54: Pulling fs layer
+de44b265507a: Pulling fs layer
+ae2feb52a586: Pulling fs layer
+d2c1d3874a91: Pulling fs layer
+a833422b45d2: Pulling fs layer
+29ebaf0b532a: Pulling fs layer
+5c2a67ca5b13: Pulling fs layer
+b73a351faf9e: Pulling fs layer
+40b6055ed9f1: Pulling fs layer
+d48f835f0d4d: Pulling fs layer
+4f4fb700ef54: Already exists
+d2c1d3874a91: Download complete
+ae2feb52a586: Download complete
+29ebaf0b532a: Download complete
+5c2a67ca5b13: Download complete
+d48f835f0d4d: Download complete
+40b6055ed9f1: Download complete
+b73a351faf9e: Download complete
+f08cb4f7f38c: Download complete
+de44b265507a: Download complete
+de44b265507a: Pull complete
+ae2feb52a586: Pull complete
+a833422b45d2: Download complete
+29ebaf0b532a: Pull complete
+a833422b45d2: Pull complete
+d2c1d3874a91: Pull complete
+5c2a67ca5b13: Pull complete
+d48f835f0d4d: Pull complete
+4f4fb700ef54: Pull complete
+40b6055ed9f1: Pull complete
+b73a351faf9e: Pull complete
+Digest: sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16
+Status: Downloaded newer image for apache/rocketmq@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16
+docker.io/apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16
