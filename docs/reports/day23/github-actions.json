@@ -1,0 +1,211 @@
+{
+  "run": {
+    "id": 48745955013,
+    "url": "https://github.com/JoeyXXia/trade-java/actions/runs/48745955013",
+    "sha": "0d0a8621709d55be2ffbbf177fff28c7dff3ba06",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-11T08:50:12Z"
+  },
+  "command": "bash ./mvnw -B -ntp -Pintegration verify (two complete rounds)",
+  "counts": {
+    "trade106": 2,
+    "provider8": 2,
+    "store6": 2,
+    "relay4": 2,
+    "rollback": 2,
+    "contract": 2,
+    "lease": 2,
+    "uncommitted": 2,
+    "retry": 2,
+    "crash": 2,
+    "invalid": 2,
+    "scheduled": 2,
+    "buildSuccess": 2
+  },
+  "meaning": "Each round has 106 Trade IT (96 existing + Store6 + Relay4), provider8 IT; zero failures/errors/skips. Repeated executions are not additional distinct cases.",
+  "jobs": [
+    {
+      "id": 149849476293,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Compose without starting services",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Bootstrap pinned Maven with bounded retries",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Unit and HTTP tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproducible frontend build and audit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 149850431693,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require Docker Linux engine",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify standalone MQ deployment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Bootstrap pinned Maven with bounded retries",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run real integration tests twice",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    "2026-12-11T08:35:58.8059498Z store-writable",
+    "2026-12-11T08:36:15.8335262Z \t\t\t\"brokerAddrs\":{0:\"127.0.0.1:10911\"",
+    "2026-12-11T08:36:18.9989508Z broker-1   | The broker[commerceflow-local, 127.0.0.1:10911] boot success. serializeType=JSON and name server is namesrv:9876",
+    "2026-12-11T08:36:19.1743075Z 2026-12-11 16:36:00 INFO main - The broker[commerceflow-local, 127.0.0.1:10911] boot success. serializeType=JSON and name server is namesrv:9876",
+    "2026-12-11T08:37:33.1719307Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.27 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-11T08:37:58.6765119Z DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER",
+    "2026-12-11T08:38:15.8040137Z DAY23 RETRY sameEventId=true failedPending=true backoffHonored=true finalSent=true brokerReceived=true attempts=2",
+    "2026-12-11T08:38:21.3737669Z DAY23 T08 sendAcceptedBeforeMark=true localSending=true recovered=true sameEventId=true sameBody=true brokerDeliveries=2 finalSent=true networkOutsideTx=true sqlRowUnlocked=true",
+    "2026-12-11T08:38:21.4959868Z DAY23 VALIDATION ledgerEnvelopeMismatchRejected=true senderCalls=0 pendingRetained=true",
+    "2026-12-11T08:38:22.2129673Z DAY23 SCHEDULER explicitProfilesRequired=true realScheduledSend=true finalSent=true brokerReceived=true",
+    "2026-12-11T08:38:25.7964883Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.95 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT",
+    "2026-12-11T08:41:53.0189370Z DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER",
+    "2026-12-11T08:41:53.0734787Z DAY23 TX rollbackBusiness=true rollbackVersion=true rollbackOutbox=true outsideTxRejected=true",
+    "2026-12-11T08:41:53.1648140Z DAY23 CONTRACT kinds=6 canonicalOrder=true versions=1..6",
+    "2026-12-11T08:41:58.3666423Z DAY23 LEASE exclusiveRows=2 recoveredRows=2 staleMarkRejected=true staleRetryRejected=true",
+    "2026-12-11T08:41:58.4205068Z DAY23 TX uncommittedInvisible=true committedClaimable=true",
+    "2026-12-11T08:41:58.7238502Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.05 s -- in dev.commerceflow.trade.infrastructure.OutboxStoreIT",
+    "2026-12-11T08:43:43.5410193Z [INFO] Tests run: 106, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-11T08:43:43.5499711Z [INFO] BUILD SUCCESS",
+    "2026-12-11T08:43:43.5500933Z [INFO] Total time:  06:59 min",
+    "2026-12-11T08:43:43.5501453Z [INFO] Finished at: 2026-12-11T08:43:43Z",
+    "2026-12-11T08:44:11.0520427Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.35 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-11T08:44:29.8854749Z DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER",
+    "2026-12-11T08:44:47.0128452Z DAY23 RETRY sameEventId=true failedPending=true backoffHonored=true finalSent=true brokerReceived=true attempts=2",
+    "2026-12-11T08:44:52.5797230Z DAY23 T08 sendAcceptedBeforeMark=true localSending=true recovered=true sameEventId=true sameBody=true brokerDeliveries=2 finalSent=true networkOutsideTx=true sqlRowUnlocked=true",
+    "2026-12-11T08:44:52.7038218Z DAY23 VALIDATION ledgerEnvelopeMismatchRejected=true senderCalls=0 pendingRetained=true",
+    "2026-12-11T08:44:53.4256641Z DAY23 SCHEDULER explicitProfilesRequired=true realScheduledSend=true finalSent=true brokerReceived=true",
+    "2026-12-11T08:44:56.9818866Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.00 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT",
+    "2026-12-11T08:48:23.7609240Z DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER",
+    "2026-12-11T08:48:23.8177198Z DAY23 TX rollbackBusiness=true rollbackVersion=true rollbackOutbox=true outsideTxRejected=true",
+    "2026-12-11T08:48:23.9197080Z DAY23 CONTRACT kinds=6 canonicalOrder=true versions=1..6",
+    "2026-12-11T08:48:29.1024353Z DAY23 LEASE exclusiveRows=2 recoveredRows=2 staleMarkRejected=true staleRetryRejected=true",
+    "2026-12-11T08:48:29.1612416Z DAY23 TX uncommittedInvisible=true committedClaimable=true",
+    "2026-12-11T08:48:29.4908667Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.21 s -- in dev.commerceflow.trade.infrastructure.OutboxStoreIT",
+    "2026-12-11T08:50:08.8419268Z [INFO] Tests run: 106, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-11T08:50:08.8491655Z [INFO] BUILD SUCCESS",
+    "2026-12-11T08:50:08.8495656Z [INFO] Total time:  06:23 min",
+    "2026-12-11T08:50:08.8496273Z [INFO] Finished at: 2026-12-11T08:50:08Z"
+  ],
+  "limits": [
+    "Day23 covers publication and redelivery only; no Inbox/business side-effect deduplication",
+    "Process death window injected as Error after real send; no OS/JVM kill claimed",
+    "No strict global order, lease renewal, finite retries/DLQ, fairness or production performance claims",
+    "Historical failed local builds and known limitations retained"
+  ]
+}

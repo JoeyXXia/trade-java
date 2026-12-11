@@ -1,0 +1,120 @@
+{
+  "observedOn": "2026-12-11",
+  "baseCommit": "9bcf2b5bf5b493508f108714c29d0be3af2075e4",
+  "implementedCommit": "0d0a8621709d55be2ffbbf177fff28c7dff3ba06",
+  "localFullSnapshot": {
+    "result": "FAILURE",
+    "tradeTests": 105,
+    "failures": 1,
+    "errors": 0,
+    "skips": 0,
+    "reason": "Eligibility was checked after producer shutdown and additional reads; the 3.360s test had crossed the 2s window. Check moved before cleanup; production delay unchanged.",
+    "includesLaterSchedulerCase": false,
+    "evidence": [
+      "[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.74 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT\r",
+      "org.opentest4j.AssertionFailedError: Backoff must gate immediate retry ==> expected: <true> but was: <false>\r",
+      "[ERROR]   OutboxRelayIT.unavailableSenderRetriesWithSameEventIdentity:98 Backoff must gate immediate retry ==> expected: <true> but was: <false>\r",
+      "[ERROR] Tests run: 105, Failures: 1, Errors: 0, Skipped: 0\r",
+      "[INFO] Total time:  11:05 min\r",
+      "[INFO] Finished at: 2026-12-11T16:27:35+08:00\r"
+    ]
+  },
+  "latestRelay": {
+    "result": "SUCCESS",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "command": "./mvnw.cmd -B -ntp -Pintegration -Dit.test=OutboxRelayIT -Dfailsafe.failIfNoSpecifiedTests=false verify",
+    "evidence": [
+      "DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER\r",
+      "DAY23 RETRY sameEventId=true failedPending=true backoffHonored=true finalSent=true brokerReceived=true attempts=2\r",
+      "DAY23 T08 sendAcceptedBeforeMark=true localSending=true recovered=true sameEventId=true sameBody=true brokerDeliveries=2 finalSent=true networkOutsideTx=true sqlRowUnlocked=true\r",
+      "DAY23 VALIDATION ledgerEnvelopeMismatchRejected=true senderCalls=0 pendingRetained=true\r",
+      "DAY23 SCHEDULER explicitProfilesRequired=true realScheduledSend=true finalSent=true brokerReceived=true\r",
+      "[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 48.49 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT\r",
+      "[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0\r",
+      "[INFO] BUILD SUCCESS\r",
+      "[INFO] Total time:  01:16 min\r",
+      "[INFO] Finished at: 2026-12-11T16:30:16+08:00\r"
+    ]
+  },
+  "initialStore": {
+    "tests": 6,
+    "result": "SUCCESS",
+    "migrationRevision": "Initial temporary-table revision, owner privileges; final limited-user revision validated by local full MySqlMigrationIT",
+    "evidence": [
+      "DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER\r",
+      "DAY23 TX rollbackBusiness=true rollbackVersion=true rollbackOutbox=true outsideTxRejected=true\r",
+      "DAY23 CONTRACT kinds=6 canonicalOrder=true versions=1..6\r",
+      "DAY23 LEASE exclusiveRows=2 recoveredRows=2 staleMarkRejected=true staleRetryRejected=true\r",
+      "DAY23 TX uncommittedInvisible=true committedClaimable=true\r"
+    ]
+  },
+  "firstNonMq": {
+    "result": "INTERRUPTED_AFTER_KNOWN_ERROR",
+    "errorCode": 1044,
+    "stage": "Explicit temporary table not allowed for limited migrator; replaced by windowed derived UPDATE without permission expansion"
+  },
+  "rawFiles": [
+    {
+      "name": "unit.txt",
+      "gitBlobOid": "0616463f9afd3c5d835f246749cede9b187f5025"
+    },
+    {
+      "name": "store-it.txt",
+      "gitBlobOid": "ba9d8227903646f83b6f74b97ecd508ac90e9f07"
+    },
+    {
+      "name": "non-mq-integration.txt",
+      "gitBlobOid": "20257f95b557cea4b7625a09a3df3d78df001e1e"
+    },
+    {
+      "name": "full-integration.txt",
+      "gitBlobOid": "aba8a271e0c0f4e69401402e4ac695e194f8596b"
+    },
+    {
+      "name": "relay-it.txt",
+      "gitBlobOid": "e726ee2d7d19bcebd5c9549b387dcee1fa77e7a9"
+    },
+    {
+      "name": "mq-image-pull.txt",
+      "gitBlobOid": "ac2d7db88f0cc58a2eaa7eff6426ea924913696e"
+    },
+    {
+      "name": "final-full-integration.txt",
+      "gitBlobOid": "c0d7c329a5e856080fa49144f9d8abb7e2a063d1"
+    }
+  ],
+  "remoteFullAcceptance": "SUCCESS: Actions48745955013, source0d0a8621709d55be2ffbbf177fff28c7dff3ba06, two full rounds; see github-actions.json",
+  "finalLocalFull": {
+    "sourceCommit": "0d0a8621709d55be2ffbbf177fff28c7dff3ba06",
+    "result": "SUCCESS",
+    "tradeTests": 106,
+    "providerTests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "file": "final-full-integration.txt",
+    "command": "./mvnw.cmd -B -ntp -Pintegration verify",
+    "evidence": [
+      "[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.27 s -- in dev.commerceflow.payment.ProviderIntentsIT\r",
+      "DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER\r",
+      "DAY23 RETRY sameEventId=true failedPending=true backoffHonored=true finalSent=true brokerReceived=true attempts=2\r",
+      "DAY23 T08 sendAcceptedBeforeMark=true localSending=true recovered=true sameEventId=true sameBody=true brokerDeliveries=2 finalSent=true networkOutsideTx=true sqlRowUnlocked=true\r",
+      "DAY23 VALIDATION ledgerEnvelopeMismatchRejected=true senderCalls=0 pendingRetained=true\r",
+      "DAY23 SCHEDULER explicitProfilesRequired=true realScheduledSend=true finalSent=true brokerReceived=true\r",
+      "[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 53.84 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT\r",
+      "DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER\r",
+      "DAY23 TX rollbackBusiness=true rollbackVersion=true rollbackOutbox=true outsideTxRejected=true\r",
+      "DAY23 CONTRACT kinds=6 canonicalOrder=true versions=1..6\r",
+      "DAY23 LEASE exclusiveRows=2 recoveredRows=2 staleMarkRejected=true staleRetryRejected=true\r",
+      "DAY23 TX uncommittedInvisible=true committedClaimable=true\r",
+      "[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.01 s -- in dev.commerceflow.trade.infrastructure.OutboxStoreIT\r",
+      "[INFO] Tests run: 106, Failures: 0, Errors: 0, Skipped: 0\r",
+      "[INFO] BUILD SUCCESS\r",
+      "[INFO] Total time:  11:19 min\r",
+      "[INFO] Finished at: 2026-12-11T16:53:43+08:00\r"
+    ]
+  }
+}
