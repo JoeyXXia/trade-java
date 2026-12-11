@@ -1,0 +1,194 @@
+{
+  "run": {
+    "id": 48732604360,
+    "url": "https://github.com/JoeyXXia/trade-java/actions/runs/48732604360",
+    "sha": "cd39ebf61a5ec2e81ca886b73238c4d3e37ed6f1",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-11T07:12:56Z"
+  },
+  "command": "bash ./mvnw -B -ntp -Pintegration verify (two complete rounds)",
+  "counts": {
+    "trade96": 2,
+    "provider8": 2,
+    "mq2": 2,
+    "ready": 2,
+    "positive": 2,
+    "negative": 2,
+    "buildSuccess": 2
+  },
+  "meaning": "Counts are executions across two rounds, not additional distinct test cases. Each round: Trade96 IT (including MQ2), provider8 IT, zero failures/errors/skips.",
+  "jobs": [
+    {
+      "id": 149805310604,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate Compose without starting services",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Bootstrap pinned Maven with bounded retries",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Unit and HTTP tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproducible frontend build and audit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 149805702700,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require Docker Linux engine",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify standalone MQ deployment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Bootstrap pinned Maven with bounded retries",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run real integration tests twice",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    "2026-12-11T07:00:37.4385697Z store-writable",
+    "2026-12-11T07:00:51.3693869Z create subscription group to 127.0.0.1:10911 success.",
+    "2026-12-11T07:00:55.4615209Z \t\t\t\"brokerAddrs\":{0:\"127.0.0.1:10911\"",
+    "2026-12-11T07:00:58.6329501Z broker-1   | The broker[commerceflow-local, 127.0.0.1:10911] boot success. serializeType=JSON and name server is namesrv:9876",
+    "2026-12-11T07:00:58.7896652Z 2026-12-11 15:00:39 INFO main - The broker[commerceflow-local, 127.0.0.1:10911] boot success. serializeType=JSON and name server is namesrv:9876",
+    "2026-12-11T07:02:19.4351876Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.92 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-11T07:06:01.9415472Z DAY22 ADMIN create topic to 127.0.0.1:38685 success.",
+    "2026-12-11T07:06:04.9440985Z DAY22 ADMIN create subscription group to 127.0.0.1:38685 success.",
+    "2026-12-11T07:06:07.8137589Z DAY22 READY topic=Day22Events queues=1",
+    "2026-12-11T07:06:09.0481057Z DAY22 FACT topic=Day22Events group=Day22Readers key=day22-1 offset=0 committed=1 replay=true startupEmpty=true",
+    "2026-12-11T07:06:09.0881845Z DAY22 FACT offlineSend=exception invalidInput=rejected noDatabaseOrOutboxAccess=true",
+    "2026-12-11T07:06:09.4376672Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.24 s -- in dev.commerceflow.trade.infrastructure.RocketMqTransportIT",
+    "2026-12-11T07:07:30.9290286Z [INFO] Tests run: 96, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-11T07:07:30.9371429Z [INFO] BUILD SUCCESS",
+    "2026-12-11T07:07:30.9372616Z [INFO] Total time:  06:07 min",
+    "2026-12-11T07:07:30.9373076Z [INFO] Finished at: 2026-12-11T07:07:30Z",
+    "2026-12-11T07:07:56.8308320Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.46 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-11T07:11:26.4078316Z DAY22 ADMIN create topic to 127.0.0.1:33921 success.",
+    "2026-12-11T07:11:32.4126674Z DAY22 ADMIN create subscription group to 127.0.0.1:33921 success.",
+    "2026-12-11T07:11:32.7609691Z DAY22 READY topic=Day22Events queues=1",
+    "2026-12-11T07:11:33.9764871Z DAY22 FACT topic=Day22Events group=Day22Readers key=day22-1 offset=0 committed=1 replay=true startupEmpty=true",
+    "2026-12-11T07:11:34.0154701Z DAY22 FACT offlineSend=exception invalidInput=rejected noDatabaseOrOutboxAccess=true",
+    "2026-12-11T07:11:37.3888390Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.96 s -- in dev.commerceflow.trade.infrastructure.RocketMqTransportIT",
+    "2026-12-11T07:12:49.9994057Z [INFO] Tests run: 96, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-11T07:12:50.0064593Z [INFO] BUILD SUCCESS",
+    "2026-12-11T07:12:50.0065256Z [INFO] Total time:  05:17 min",
+    "2026-12-11T07:12:50.0068814Z [INFO] Finished at: 2026-12-11T07:12:50Z"
+  ],
+  "limits": [
+    "Windows local MQ container acceptance not performed; pinned image pull limitation remains",
+    "No relay or Inbox implemented",
+    "Previous pool timeout, expiry state and Outbox schema limits remain",
+    "No new browser business E2E or performance certification"
+  ]
+}

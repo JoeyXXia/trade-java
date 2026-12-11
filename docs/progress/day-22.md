@@ -1,5 +1,7 @@
 # Day22：RocketMQ 普通事件传输
 
+最新状态（2026-12-11）：工程与必要真实容器验收已完成。修正测试fixture路由就绪竞争后，Actions48732604360绑定cd39ebf两轮全量通过；旧失败、原生诊断和本机镜像拉取限制均保留，详见末节。Day23未开始。
+
 2026-12-10（上海），起点27aab7e，已fetch核对origin/main相同。Day1–21工程交付依据既有报告；本日只做Day22，不按日期或触发次数加号。已重读三份planning、Day1约束、Day21报告、pom、应用配置、锁定镜像及既有中间件探针。原.gitignore、docs/handbook、scripts/build_handbook.py不归本日提交，历史PDF不动。
 
 ## 当前实现、最小方案与审查分组
@@ -55,3 +57,15 @@ Day10/20本机连接池超时/释放失败、前端历史中危审计、扫描�
 四项可观察验收：NameServer路由可见后才开始用例；原有key/正文/offset断言不放宽；poll不确认/新消费者重读及commit后新消费者续读仍成立；两轮全量真实容器结果成功。主要边界是管理RPC成功不等于路由同步可见。BeforeAll新增独立生产者仅查元数据，45秒轮询预算、200ms间隔，未就绪最终抛AssertionError并保留最后MQClientException；单次SDK请求可能跨过预算，不宣称严格墙钟45秒。无固定长睡眠、发送重试、消息写入或业务测试重跑。就绪探针关闭后，用例仍新建独立producer/client，不能靠探针缓存替代真实路由。
 
 本轮验收进行中，只有实际通过后补录完成；原始失败及本机环境限制继续保留。
+
+本地 `. ./scripts/env.ps1`、设置既有MAVEN_USER_HOME后执行 `./mvnw.cmd -B -ntp verify`，14:57:06（上海）BUILD SUCCESS、46.991秒；provider2项/Trade5项普通及HTTP测试，零失败/错误/跳过，见resume-unit.txt。这是本轮编译/普通验证，不是容器结果。修正[b2e92ea](https://github.com/JoeyXXia/trade-java/commit/b2e92ea)、诊断报告[cd39ebf](https://github.com/JoeyXXia/trade-java/commit/cd39ebf)已正常推送；[Actions48732604360](https://github.com/JoeyXXia/trade-java/actions/runs/48732604360)绑定cd39ebf61a5ec2e81ca886b73238c4d3e37ed6f1，提交时普通checks/真实Compose/Maven引导成功，全量测试仍执行中，当时未提前声明通过。
+
+## Day22最终验收完成（2026-12-11）
+
+上述[Actions48732604360](https://github.com/JoeyXXia/trade-java/actions/runs/48732604360)已completed/success，15:12:56（上海）更新；raw API核对head_sha=cd39ebf61a5ec2e81ca886b73238c4d3e37ed6f1，checks job149805310604与integration job149805702700均成功。逐行核对后归档[resume-container-acceptance.json](../reports/day22/resume-container-acceptance.json)，不以绿色图标替代实际数量。
+
+每轮真实Linux Docker全量均为provider8项IT、Trade96项IT（原94+MQ2），0失败/错误/跳过；两轮BUILD SUCCESS，用时6分07秒、5分17秒。这是两次完整执行，不是新增192个Trade用例，也不是性能指标。每轮均有READY queues=1，topic/group/key正确、offset0/committed1、replay=true/startupEmpty=true，断连异常及无效输入拒绝事实；新消费者未确认重读、提交后空读断言通过。默认服务无MQ仍健康的普通/HTTP测试及CI前端测试/构建/high审计门槛亦通过；不声明零漏洞。
+
+独立Compose真实启动、卷初始化后UID3000可写、显式topic/group、回环通告路由/宿主端口以及退出down步骤同样成功。修复范围仅22行测试fixture：等待真实NameServer路由，不重跑业务断言、不发就绪探测业务消息、不修改生产适配/依赖/迁移/前端。之前两个CODE17失败、卷权限失败、Maven下载失败及临时查询阻碍均保留；本机尚无MQ容器成功记录，远程真实Linux引擎完成本次必要容器验收，不冒称Windows本机或新浏览器E2E。
+
+Day22工程与必要验收现已完成。结项补录只更新文档和证据，后续补录提交可能触发新CI，不称本run验证了补录SHA。下一轮核对仓库/在途工作后才可选Day23；relay接入前审查Outbox统一版本字段，其他历史限制和个人学习清单独立保留；v0.2/v0.3及历史PDF不动。
