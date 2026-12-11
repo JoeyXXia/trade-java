@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
 import org.apache.rocketmq.client.consumer.DefaultLitePullConsumer;
+import org.apache.rocketmq.client.exception.MQClientException;
 import org.apache.rocketmq.client.consumer.store.ReadOffsetType;
 import org.apache.rocketmq.common.message.MessageExt;
 import org.apache.rocketmq.common.message.MessageQueue;
@@ -59,6 +60,27 @@ class RocketMqTransportIT {
         broker.start();
         admin("updateTopic", "-b", "127.0.0.1:" + port, "-t", topic, "-r", "1", "-w", "1");
         admin("updateSubGroup", "-b", "127.0.0.1:" + port, "-g", group);
+        awaitTopicRoute();
+    }
+
+    // Admin success only confirms broker metadata, not NameServer propagation.
+    // This is fixture readiness, not a retry of sends, ACKs, or test assertions.
+    static void awaitTopicRoute() throws Exception {
+        long deadline = System.nanoTime() + Duration.ofSeconds(45).toNanos();
+        MQClientException lastFailure = null;
+        try (var probe = new RocketMqTransport(address, topic, "Day22RouteReadiness")) {
+            probe.start();
+            do {
+                try {
+                    if (probe.routeCount() == 1) {
+                        System.out.println("DAY22 READY topic=" + topic + " queues=1");
+                        return;
+                    }
+                } catch (MQClientException notReady) { lastFailure = notReady; }
+                Thread.sleep(200);
+            } while (System.nanoTime() < deadline);
+        }
+        throw new AssertionError("Topic route did not become visible within readiness deadline", lastFailure);
     }
 
     static void admin(String... args) throws Exception {
