@@ -25,7 +25,7 @@ public class Fulfillment {
   else if(kind.equals("SHIPPED")){if(!current.state().equals("PICKED"))throw new Conflict("ORDER_NOT_PICKED");inventory.ship(order,actor);jdbc.update("UPDATE order_fulfillment SET state='SHIPPED',tracking_id=? WHERE order_id=? AND state='PICKED'","CF_SIM_"+order,order);}
   else{if(!current.state().equals("SHIPPED"))throw new Conflict("ORDER_NOT_SHIPPED");jdbc.update("UPDATE order_fulfillment SET state='DELIVERED' WHERE order_id=? AND state='SHIPPED'",order);}
   try{jdbc.update("INSERT INTO fulfillment_event(event_id,order_id,kind,actor_id) VALUES (?,?,?,?)",event,order,kind,actor);}catch(org.springframework.dao.DuplicateKeyException ex){throw new Conflict("LOGISTICS_EVENT_CONFLICT");}
-  if(!kind.equals("PICKED")){String payload;try{payload=json.writeValueAsString(Map.of("eventId",event,"schemaVersion",1,"orderId",Long.toString(order),"aggregateId",Long.toString(order),"eventType","ORDER_"+kind,"trackingId","CF_SIM_"+order,"occurredAt",java.time.Instant.now().toString(),"traceId",dev.commerceflow.trade.identity.TraceIds.current()));}catch(java.io.IOException ex){throw new IllegalStateException(ex);}jdbc.update("INSERT INTO trade_outbox(event_id,order_id,event_type,schema_version,payload) VALUES (?,?,?,1,?)",event,order,"ORDER_"+kind,payload);}
+  if(!kind.equals("PICKED"))dev.commerceflow.trade.messaging.OutboxEvents.append(jdbc,json,order,event,"ORDER_"+kind,Map.of("trackingId","CF_SIM_"+order));
   return view(order);
  }
 }

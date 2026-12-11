@@ -23,7 +23,7 @@ public class RefundStore {
   if(r.get("state").equals("SUCCEEDED")){if(!hash.equals(r.get("payload_hash"))||!r.get("event_id").equals(event.path("eventId").textValue()))throw new Conflict("REFUND_EVENT_CONFLICT");return status(order,buyer);}
   if(r.get("return_state").equals("NOT_REQUIRED"))inventory.release(order,"REFUND_SUCCEEDED_BEFORE_SHIPMENT");
   try{if(jdbc.update("UPDATE trade_refund SET state='SUCCEEDED',event_id=?,payload_hash=?,refunded_at=? WHERE order_id=? AND state='REQUESTED'",event.path("eventId").textValue(),hash,java.sql.Timestamp.from(java.time.Instant.parse(event.path("refundedAt").textValue())),order)!=1)throw new Conflict("REFUND_EVENT_CONFLICT");}catch(org.springframework.dao.DuplicateKeyException e){throw new Conflict("REFUND_EVENT_CONFLICT");}
-  String id=UUID.randomUUID().toString(),payload;try{var eventBody=new TreeMap<String,Object>(Map.of("eventId",id,"schemaVersion",1,"eventType","REFUND_SUCCEEDED","aggregateId",Long.toString(order),"orderId",Long.toString(order),"version",3,"refundId",r.get("refund_id"),"amountCents",r.get("amount_cents").toString(),"currency","CNY","occurredAt",java.time.Instant.now().toString()));eventBody.put("traceId",dev.commerceflow.trade.identity.TraceIds.current());payload=json.writeValueAsString(eventBody);}catch(java.io.IOException e){throw new IllegalStateException(e);}
-  jdbc.update("INSERT INTO trade_outbox(event_id,order_id,event_type,schema_version,payload) VALUES (?,?,'REFUND_SUCCEEDED',1,?)",id,order,payload);return status(order,buyer);
+  String id=UUID.randomUUID().toString();
+  dev.commerceflow.trade.messaging.OutboxEvents.append(jdbc,json,order,id,"REFUND_SUCCEEDED",Map.of("refundId",r.get("refund_id"),"amountCents",r.get("amount_cents").toString(),"currency","CNY"));return status(order,buyer);
  }
 }

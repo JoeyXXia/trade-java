@@ -21,7 +21,7 @@ import static dev.commerceflow.trade.orders.OrderTypes.*;
 public class OrderService {
  private final JdbcTemplate jdbc;private final PricingService pricing;private final InventoryReservations inventory;private final ObjectMapper json;
  public OrderService(JdbcTemplate jdbc,PricingService pricing,InventoryReservations inventory,ObjectMapper json){this.jdbc=jdbc;this.pricing=pricing;this.inventory=inventory;this.json=json;
-  jdbc.queryForList("SELECT id,buyer_id,address FROM trade_order LIMIT 0");jdbc.queryForList("SELECT buyer_id,operation,request_key FROM order_request LIMIT 0");jdbc.queryForList("SELECT event_id,payload FROM trade_outbox LIMIT 0");}
+  jdbc.queryForList("SELECT id,buyer_id,address,event_version FROM trade_order LIMIT 0");jdbc.queryForList("SELECT buyer_id,operation,request_key FROM order_request LIMIT 0");jdbc.queryForList("SELECT event_id,payload FROM trade_outbox LIMIT 0");}
  private long actor(){return Long.parseLong(((JwtAuthenticationToken)SecurityContextHolder.getContext().getAuthentication()).getToken().getSubject());}
  private String encode(Object value){try{return json.writeValueAsString(value);}catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new IllegalStateException(e);}}
  private Create canonical(Create input){
@@ -44,7 +44,7 @@ public class OrderService {
   inventory.reserve(order,user,normalized.pricing().items().stream().map(i->new InventoryTypes.Line(Long.parseLong(i.skuId()),i.quantity())).toList());
   jdbc.update("INSERT INTO order_request(buyer_id,operation,request_key,request_hash,order_id) VALUES (?,'CREATE_ORDER',?,?,?)",user,key,digest,order);
   String event=UUID.randomUUID().toString();
-  jdbc.update("INSERT INTO trade_outbox(event_id,order_id,event_type,schema_version,payload) VALUES (?,?,'ORDER_CREATED',1,?)",event,order,encode(Map.of("eventId",event,"schemaVersion",1,"orderId",Long.toString(order),"aggregateId",Long.toString(order),"version",1,"occurredAt",java.time.Instant.now().toString(),"traceId",dev.commerceflow.trade.identity.TraceIds.current(),"eventType","ORDER_CREATED","currency","CNY","payableCents",price.payableCents())));
+  dev.commerceflow.trade.messaging.OutboxEvents.append(jdbc,json,order,event,"ORDER_CREATED",Map.of("currency","CNY","payableCents",price.payableCents()));
   return new Result(view(order,user,true),false);
  }
  @Transactional(readOnly=true) public View get(long id){return view(id,actor(),false);}

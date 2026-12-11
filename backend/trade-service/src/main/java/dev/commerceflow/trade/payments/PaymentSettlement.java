@@ -27,7 +27,7 @@ public class PaymentSettlement {
   if(price.get("coupon_claim_id")!=null&&jdbc.update("UPDATE coupon_claim SET state='USED' WHERE id=? AND state='RESERVED'",price.get("coupon_claim_id"))!=1)throw new Conflict("PAYMENT_COUPON_CONFLICT");
   try{jdbc.update("INSERT INTO trade_payment(order_id,intent_id,payment_id,event_id,amount_cents,currency,payload_hash,paid_at) VALUES (?,?,?,?,?,'CNY',?,?)",order,event.intentId(),event.paymentId(),event.eventId(),event.amountCents(),hash,Timestamp.from(Instant.parse(event.paidAt())));}catch(org.springframework.dao.DuplicateKeyException e){throw new Conflict("PAYMENT_EVENT_CONFLICT");}
   if(jdbc.update("UPDATE trade_order SET state='PAID' WHERE id=? AND state IN ('PENDING_PAYMENT','CLOSING')",order)!=1)throw new Conflict("ORDER_NOT_PAYABLE");
-  String id=UUID.randomUUID().toString(),payload;try{var body=new TreeMap<String,Object>(Map.of("eventId",id,"schemaVersion",1,"orderId",event.orderId(),"aggregateId",event.orderId(),"version",2,"eventType","ORDER_PAID","occurredAt",Instant.now().toString(),"paymentId",event.paymentId(),"payableCents",event.amountCents(),"currency","CNY"));body.put("traceId",dev.commerceflow.trade.identity.TraceIds.current());payload=json.writeValueAsString(body);}catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new IllegalStateException(e);}
-  jdbc.update("INSERT INTO trade_outbox(event_id,order_id,event_type,schema_version,payload) VALUES (?,?,'ORDER_PAID',1,?)",id,order,payload);return new Accepted(event.orderId(),"PAID",false);
+  String id=UUID.randomUUID().toString();
+  dev.commerceflow.trade.messaging.OutboxEvents.append(jdbc,json,order,id,"ORDER_PAID",Map.of("paymentId",event.paymentId(),"payableCents",event.amountCents(),"currency","CNY"));return new Accepted(event.orderId(),"PAID",false);
  }
 }
