@@ -1,0 +1,14 @@
+{
+  "runId": 48749805968,
+  "sha": "bac460a2e9765d83f55a30db9ddad785af11e59f",
+  "conclusion": "failure",
+  "checksJob": 149862462052,
+  "integration": "skipped",
+  "meaning": "Post-Day23 documentation snapshot failed before tests at pinned Maven bootstrap. Does not replace earlier 0d0a862 real integration success; current Day24 requires new complete verification.",
+  "evidence": [
+    "2026-12-11T08:59:47.4673915Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip",
+    "2026-12-11T08:59:50.6268402Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip",
+    "2026-12-11T08:59:53.7606703Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip",
+    "2026-12-11T08:59:53.7622111Z ##[error]Process completed with exit code 1."
+  ]
+}
