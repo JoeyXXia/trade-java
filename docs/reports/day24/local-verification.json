@@ -1,0 +1,46 @@
+{
+  "limits": [
+    "Error injection is not an actual JVM kill",
+    "T09 dead-letter replay remains Day25",
+    "Rewind-failure fail-closed branch included in final build but no separate seek-RPC failure injection",
+    "Single explicit queue owner; no distributed owner election",
+    "No new browser E2E or performance measurement"
+  ],
+  "ordinaryUnit": {
+    "result": "INTERRUPTED",
+    "log": "unit.txt"
+  },
+  "latestTargeted": {
+    "result": "SUCCESS",
+    "log": "inbox-retry.txt",
+    "failures": 0,
+    "finished": "2026-12-14T15:20:15+08:00",
+    "duration": "01:10 min",
+    "tests": 7,
+    "errors": 0,
+    "skips": 0
+  },
+  "firstTargeted": {
+    "result": "FAILURE",
+    "skips": 0,
+    "tests": 6,
+    "failures": 1,
+    "errors": 3,
+    "log": "inbox-it.txt"
+  },
+  "codeCommit": "5745aee48f0c703f0ffd9a623711d4e5fd03d33d",
+  "finalFull": {
+    "errors": 0,
+    "finished": "2026-12-14T15:32:51+08:00",
+    "ordinaryProvider": 2,
+    "result": "SUCCESS",
+    "ordinaryTrade": 5,
+    "duration": "11:11 min",
+    "log": "full-integration.txt",
+    "tradeIT": 113,
+    "skips": 0,
+    "providerIT": 8,
+    "failures": 0
+  },
+  "date": "2026-12-14"
+}

@@ -1,0 +1,194 @@
+{
+  "evidence": [
+    "2026-12-14T08:19:35.0122675Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.72 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-14T08:22:37.3553297Z DAY24 SCHEDULE explicitProfiles=true realBroker=true notification=1",
+    "2026-12-14T08:22:37.5942425Z DAY24 OFFSET failedMessageReplayed=true laterNotificationAbsent=true noOffsetSkipped=true",
+    "2026-12-14T08:22:37.7769795Z DAY24 ROLLBACK inbox=0 notification=0 retryBoth=1",
+    "2026-12-14T08:22:37.9077302Z DAY24 UNIQUE inboxEvents=2 notifications=1 changedBodyRejected=true",
+    "2026-12-14T08:22:38.0343644Z DAY24 CONCURRENT workers=6 inbox=2 notifications=1",
+    "2026-12-14T08:22:38.3123654Z DAY24 T09 realBrokerReplay=true sameEventId=true sameOffset=true sqlCommittedBeforeLostAck=true notifications=1 brokerOffsetCommitted=true",
+    "2026-12-14T08:26:03.5025873Z [INFO] Tests run: 113, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-14T08:26:03.5088407Z [INFO] BUILD SUCCESS",
+    "2026-12-14T08:26:03.5089883Z [INFO] Total time:  07:20 min",
+    "2026-12-14T08:26:31.7721358Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.05 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-14T08:29:32.1540233Z DAY24 SCHEDULE explicitProfiles=true realBroker=true notification=1",
+    "2026-12-14T08:29:32.3674946Z DAY24 OFFSET failedMessageReplayed=true laterNotificationAbsent=true noOffsetSkipped=true",
+    "2026-12-14T08:29:32.5525849Z DAY24 ROLLBACK inbox=0 notification=0 retryBoth=1",
+    "2026-12-14T08:29:32.6993869Z DAY24 UNIQUE inboxEvents=2 notifications=1 changedBodyRejected=true",
+    "2026-12-14T08:29:32.8402902Z DAY24 CONCURRENT workers=6 inbox=2 notifications=1",
+    "2026-12-14T08:29:33.1525512Z DAY24 T09 realBrokerReplay=true sameEventId=true sameOffset=true sqlCommittedBeforeLostAck=true notifications=1 brokerOffsetCommitted=true",
+    "2026-12-14T08:33:02.8585952Z [INFO] Tests run: 113, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-14T08:33:02.8685335Z [INFO] BUILD SUCCESS",
+    "2026-12-14T08:33:02.8686785Z [INFO] Total time:  06:58 min"
+  ],
+  "durations": [
+    "07:20 min",
+    "06:58 min"
+  ],
+  "run": {
+    "status": "completed",
+    "url": "https://github.com/JoeyXXia/trade-java/actions/runs/49239641925",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "integration",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 151492974016,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Require Docker Linux engine",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify standalone MQ deployment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Bootstrap pinned Maven with bounded retries",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run real integration tests twice",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "checks",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 151492975521,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate Compose without starting services",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Bootstrap pinned Maven with bounded retries",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Unit and HTTP tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reproducible frontend build and audit",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "attempt": 2,
+    "sha": "5745aee48f0c703f0ffd9a623711d4e5fd03d33d",
+    "id": 49239641925,
+    "updated_at": "2026-12-14T08:33:09Z"
+  },
+  "initialAttempt": {
+    "log": "github-job-151483330432.txt",
+    "reason": "Pinned Maven download failed before integration tests",
+    "integrationJob": 151483330432,
+    "conclusion": "failure"
+  },
+  "counts": {
+    "schedule": 2,
+    "buildSuccess": 2,
+    "trade113": 2,
+    "rollback": 2,
+    "provider8": 2,
+    "offset": 2,
+    "concurrent": 2,
+    "unique": 2,
+    "inbox7": 2,
+    "t09": 2
+  },
+  "meaning": "Two complete rounds, each Trade113/provider8 IT, all zero failures/errors/skips; repeated execution is not new test count."
+}

@@ -1,4 +1,6 @@
-# Day24：Inbox与通知副作用（进行中）
+# Day24：Inbox与通知副作用
+
+最新状态（2026-12-14）：Day24工程与必要验收已完成。本机完整一次与远程完整两轮均Trade113/provider8项IT，0失败/错误/跳过。下文保留初始阻碍与失败过程，最终结果见末节。Day25未开始，个人学习复现仍独立待完成。
 
 2026-12-14上海，当前代码基线bac460a。Day23已有完整验收，Day24未完成，不推进Day25。原本地手册、PDF及.gitignore保持独立。
 
@@ -49,3 +51,21 @@
 本轮完整日志再次包含七项NotificationInboxIT成功、实际Spring调度、SQL失败原子回滚、六线程重复/换号唯一、原ID不同正文拒绝、SQL提交后跳过位点确认并真实新reader同offset/body重读、通知仍一条、独立reader确认Broker位点，以及错误信封回退/后续通知未执行。新增seek失败停止后续poll保护纳入本次构建；未声称另行制造了底层seek RPC故障。
 
 本机必要检查通过，准备按三组正常提交并推送，随后核验远程真实CI；远程结果此刻仍待，不提前宣布Day24结项。前端无修改，本机本日未重新跑浏览器/前端测试；远程前端检查按实际新run结果记录。旧unit中止及首轮6项失败均保留，定向7项与完整113项不是可相加的新增用例。
+
+## GitHub交付与远程核验过程
+
+三组提交已正常推送main：契约/事务[f28370e](https://github.com/JoeyXXia/trade-java/commit/f28370e)、消费接线[6342b3b](https://github.com/JoeyXXia/trade-java/commit/6342b3b)、真实测试及报告[5745aee](https://github.com/JoeyXXia/trade-java/commit/5745aee)。第三组完整SHA为5745aee48f0c703f0ffd9a623711d4e5fd03d33d。提交前fetch仍为bac460a；没有强推、空提交或标签移动。原始Maven日志含其自身的行尾空格，diff检查明确排除原始txt证据，代码/文档检查通过，未为格式检查改写原始日志。
+
+[Actions49239641925](https://github.com/JoeyXXia/trade-java/actions/runs/49239641925)第一次checks151482774116成功（普通/HTTP、前端构建及high审计门槛）；integration151483330432在Maven3.9.11引导wget下载三次失败，真实集成步骤跳过，不记两轮通过。原日志github-job-151483330432.txt保留。没有修改依赖、重试预算或业务断言。
+
+GitHub连接器重跑接口403 Resource not accessible by integration，随后其读取也有传输错误；改用项目既有GitHub认证的官方API重跑失败作业，HTTP201成功，凭据不输出/保存到报告。attempt2 raw API核对head_sha=5745aee48f0c703f0ffd9a623711d4e5fd03d33d，checks151492975521成功；integration151492974016已通过Docker/独立MQ部署与Maven引导，进入两轮真实集成测试。此刻仍in_progress，后续以实际完成状态和日志核验，不把重跑获准当验收通过。
+
+## 最终远程完整验收与结项
+
+Actions49239641925 attempt2已completed/success，raw API核对head_sha=5745aee48f0c703f0ffd9a623711d4e5fd03d33d，checks151492975521与integration151492974016成功。原始jobs日志已本地归档，结构化摘要见[github-actions.json](../reports/day24/github-actions.json)，本机过程及最终结果见[local-verification.json](../reports/day24/local-verification.json)。
+
+远程真实Linux Docker两轮每轮Trade113项IT（原106+NotificationInbox7）、provider8项IT，均0失败/错误/跳过、BUILD SUCCESS；用时7分20秒、6分58秒，是构建测试用时，不是性能指标或新增226个Trade用例。每轮均实际出现SCHEDULE、OFFSET、ROLLBACK、UNIQUE、CONCURRENT、T09六组事实。重复eventId/换号、hash冲突、真实SQL失败回滚、六线程并发、实际Scheduled入口、提交后丢失位点确认的新reader同offset/body重读且通知一条、失败消息回退不越过等均已核验。两轮现有交易测试也通过；没有以旧快照或定向结果拼接全量成功。
+
+checks包含普通/HTTP、前端构建与high审计门槛成功，不声称零漏洞或本机新增浏览器E2E。保留首轮Maven引导失败及连接器403/传输错误；重跑只恢复必要CI，没有改变生产约束、引擎版本或测试断言。
+
+Day24工程与必要验收完成。仅落地Trade本地站内通知，没有邮件/短信/新服务、通知查询API或页面；仍无自动rebalance/分布式owner锁、有限重试/DLQ、跨队列全局顺序、生产容量或HA证明。T09死信重放、错误消息处理留Day25，不能因本次重读成功宣称这些已完成。既有历史限制、个人学习清单、v0.2/v0.3及手册/PDF保持独立。后续结项文档提交不是上述run验证的SHA，不能偷换验证对象。
