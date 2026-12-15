@@ -1,0 +1,59 @@
+{
+  "finalFull": {
+    "duration": "12:51 min",
+    "finished": "2026-12-15T15:19:07+08:00",
+    "ordinaryProvider": 2,
+    "failures": 0,
+    "errors": 0,
+    "tradeIT": 121,
+    "skips": 0,
+    "providerIT": 8,
+    "ordinaryTrade": 5,
+    "log": "full-integration.txt"
+  },
+  "firstTargeted": {
+    "finished": "2026-12-15T15:01:37+08:00",
+    "skips": 0,
+    "tests": 12,
+    "failures": 0,
+    "duration": "02:25 min",
+    "log": "targeted.txt",
+    "errors": 0
+  },
+  "latestTargeted": {
+    "finished": "2026-12-15T15:05:27+08:00",
+    "skips": 0,
+    "tests": 15,
+    "failures": 0,
+    "duration": "02:53 min",
+    "log": "targeted-final.txt",
+    "errors": 0
+  },
+  "date": "2026-12-15",
+  "gitBlobs": {
+    "targeted-final.txt": "5294c6a98fb81669458a87f2ad4205121bd2b8de",
+    "full-integration.txt": "a05af9b0942870ad4a2adbfd4380dde86b19d0b9",
+    "targeted.txt": "094d8d6b9b60edc1a8ee449360f1166631c8a1cf"
+  },
+  "limits": [
+    "SQL recovery ledger, not native RocketMQ DLQ",
+    "Notification watermark does not mutate financial/order state; no ORDER_CLOSED event invented",
+    "Legacy mapped MAX is not proof of historical continuity",
+    "Error injection is not an actual JVM kill",
+    "No new administrator HTTP/browser end-to-end test",
+    "Stored-hash mismatch and cross-instance stale-finalizer races not separately fault-injected",
+    "No new capacity, fairness, strict full-call timeout or HA claim"
+  ],
+  "preFixCommit": "1ec9d71ab12dd6ed0ba9a829f0580eb8cb25a041",
+  "postFixTargeted": {
+    "errors": 0,
+    "finished": "2026-12-15T15:27:58+08:00",
+    "log": "handoff-fix.txt",
+    "failures": 0,
+    "skips": 0,
+    "meaning": "Real Broker forced old-offset redelivery cannot bypass DEAD; audited replay still has one effect",
+    "duration": "02:52 min",
+    "tests": 15
+  },
+  "fullSnapshotMeaning": "The local full121 run predates the handoff redelivery fix. Final full validation must use the new remote CI SHA; no post-fix local full run claimed."
+}

@@ -16,6 +16,8 @@ notification_progress按逻辑consumer/order维护last_version，同Inbox和通�
 
 NotificationConsumer开启恢复后，业务成功或失败记录成功提交，才允许提交原MQ下一offset。这个“移交成功”不表示业务已经成功：记录若失败，仍回退原offset停本批；回退本身失败则停止owner后续poll。持久账本采用topic/broker/queue/offset唯一身份，不使用MQ msgId替代eventId。原message key/body不变，注册重复原始投递不增加记录或预算。
 
+同一原投递已有恢复记录时，Broker重读只核对原正文hash并确认，不能再次直接执行Inbox；无论记录正在RETRY/PROCESSING、已DEAD或DONE，都由持久恢复流程拥有执行权。否则原位点确认丢失可能绕过DEAD的人工审计。发生原位置正文冲突时拒绝确认，须人工核对Broker/数据库历史；不能删Broker卷或手工推进位点绕过。
+
 初始失败计attempts=1、2秒后可领取；第二次失败后4秒到第三次，最多3次（包含初始），失败终结DEAD不再自动领取。每轮最多10条；DB UTC时间、RC短事务SKIP LOCKED领取、UUID token和30秒租约；Inbox在领取事务之外提交，再用有效token确认DONE/RETRY/DEAD。旧owner不能覆盖新租约。进程在Inbox成功后、账本确认前死亡，过期后可重做，同Inbox/通知唯一键保护；若已耗尽预算则进入DEAD供人工核对，不据此推断业务必然失败。
 
 预算按恢复记录计；相同eventId发布到不同offset会有不同恢复记录，业务仍共用Inbox去重。这不是按eventId的全局重试限流或容量保证。

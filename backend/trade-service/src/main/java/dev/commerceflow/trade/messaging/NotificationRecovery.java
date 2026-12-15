@@ -33,6 +33,15 @@ public final class NotificationRecovery {
             message.getTopic(),message.getBrokerName(),message.getQueueId(),message.getQueueOffset(),messageKey,stored,hash,
             stored==null?"DEAD":"RETRY",failure.getClass().getSimpleName()));
     }
+    /** Once handed off, only the durable recovery workflow may execute this original delivery. */
+    public boolean retained(MessageExt message) throws Exception {
+        var hashes=jdbc.queryForList("SELECT body_hash FROM notification_failure WHERE topic=? AND broker=? AND queue_id=? AND queue_offset=?",String.class,
+            message.getTopic(),message.getBrokerName(),message.getQueueId(),message.getQueueOffset());
+        if(hashes.isEmpty())return false;
+        byte[] raw=message.getBody()==null?new byte[0]:message.getBody();
+        if(!hashes.getFirst().equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw))))throw new IllegalStateException("Delivery origin reused with different body");
+        return true;
+    }
     public int runDue() {
         if(TransactionSynchronizationManager.isActualTransactionActive()) throw new IllegalStateException("Recovery owns commit boundary");
         var claims=tx.execute(s->{

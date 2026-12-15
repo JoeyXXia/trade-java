@@ -43,15 +43,24 @@ class NotificationRecoveryIT {
     @Test void realBrokerDeadLetterReplayKeepsIdentityAndSingleBusinessEffect() throws Exception {
         var reader=OutboxRelayIT.transport.consumer(OutboxRelayIT.GROUP);reader.start();var queue=reader.fetchMessageQueues(OutboxRelayIT.TOPIC).iterator().next();reader.assign(List.of(queue));reader.seekToEnd(queue);
         long order=db.order();String id=db.event(order,"ORDER_PAID");byte[] raw=body(id);
+        long originalOffset=-1;
         db.jdbc.execute("ALTER TABLE order_notification ADD CONSTRAINT ck_day25_reject CHECK(kind<>'PAYMENT_RECEIVED')");
         try {
             var worker=new NotificationConsumer(reader,queue,inbox);worker.enableRecovery(recovery);
             var sent=OutboxRelayIT.transport.send(id,raw);
+            originalOffset=sent.getQueueOffset();
             OutboxDatabaseFixture.await(()->{try{worker.pollOnce();return count("notification_failure")==1;}catch(Exception e){throw new RuntimeException(e);}});
             var verifier=OutboxRelayIT.transport.consumer(OutboxRelayIT.GROUP);verifier.start();verifier.assign(List.of(queue));
             try{OutboxDatabaseFixture.await(()->verifier.getOffsetStore().readOffset(queue,ReadOffsetType.READ_FROM_STORE)==sent.getQueueOffset()+1);}finally{verifier.shutdown();}
             assertEquals(0,count("notification_inbox"));due();recovery.runDue();due();recovery.runDue();assertEquals("DEAD",state());
         }finally{db.jdbc.execute("ALTER TABLE order_notification DROP CHECK ck_day25_reject");reader.shutdown();}
+        // Explicit seek models an old delivery returning after durable handoff (including lost ACK).
+        var duplicate=OutboxRelayIT.transport.consumer(OutboxRelayIT.GROUP);
+        try{
+            var worker=new NotificationConsumer(duplicate,queue,inbox);worker.enableRecovery(recovery);worker.start();duplicate.seek(queue,originalOffset);
+            OutboxDatabaseFixture.await(()->{try{return worker.pollOnce()>0;}catch(Exception e){throw new RuntimeException(e);}});
+            assertEquals("DEAD",state());assertEquals(0,count("notification_inbox"));assertEquals(0,count("order_notification"));
+        }finally{duplicate.shutdown();}
         long failure=failureId();String request=UUID.randomUUID().toString();
         assertEquals("RETRY",recovery.replay(failure,db.buyer,request,"test environment restored"));
         assertEquals("RETRY",recovery.replay(failure,db.buyer,request,"test environment restored"));
@@ -59,7 +68,7 @@ class NotificationRecoveryIT {
         assertEquals("DONE",recovery.replay(failure,db.buyer,request,"test environment restored"));
         inbox.accept(id,raw);assertEquals(1,count("notification_inbox"));assertEquals(1,count("order_notification"));
         assertArrayEquals(raw,db.jdbc.queryForObject("SELECT body FROM notification_failure",byte[].class));
-        System.out.println("DAY25 T09 realBroker=true failedSqlRetainedBeforeOffset=true deadLetterReplayed=true originalBodyAndId=true audit=1 notifications=1");
+        System.out.println("DAY25 T09 realBroker=true failedSqlRetainedBeforeOffset=true retainedRedeliveryCannotBypassDead=true deadLetterReplayed=true originalBodyAndId=true audit=1 notifications=1");
     }
     @Test void expiredClaimRecoversWithoutRepeatingSideEffect() throws Exception {
         String id=db.event(db.order(),"ORDER_PAID");recovery.retain(message(id,body(id)),new IllegalStateException());

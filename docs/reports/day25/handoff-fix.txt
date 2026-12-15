@@ -1,0 +1,385 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] commerceflow                                                       [pom]
+[INFO] contracts                                                          [jar]
+[INFO] payment-simulator                                                  [jar]
+[INFO] trade-service                                                      [jar]
+[INFO] 
+[INFO] -------------------< dev.commerceflow:commerceflow >--------------------
+[INFO] Building commerceflow 0.1.0-SNAPSHOT                               [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ commerceflow ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] ---------------------< dev.commerceflow:contracts >---------------------
+[INFO] Building contracts 0.1.0-SNAPSHOT                                  [2/4]
+[INFO]   from backend\contracts\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ contracts ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ contracts ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ contracts ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ contracts ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ contracts ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] 
+[INFO] -----------------< dev.commerceflow:payment-simulator >-----------------
+[INFO] Building payment-simulator 0.1.0-SNAPSHOT                          [3/4]
+[INFO]   from backend\payment-simulator\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ payment-simulator ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ payment-simulator ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ payment-simulator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ payment-simulator ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\payment-simulator\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ payment-simulator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ payment-simulator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.payment.HealthEndpointTest
+15:25:10.229 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.commerceflow.payment.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:25:10.440 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.commerceflow.payment.PaymentSimulatorApplication for test class dev.commerceflow.payment.HealthEndpointTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-15T15:25:11.125+08:00  INFO 33184 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : Starting HealthEndpointTest using Java 21.0.13 with PID 33184 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\payment-simulator)
+2026-12-15T15:25:11.127+08:00  INFO 33184 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T15:25:13.041+08:00  INFO 33184 --- [payment-simulator] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-15T15:25:13.057+08:00  INFO 33184 --- [payment-simulator] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T15:25:13.058+08:00  INFO 33184 --- [payment-simulator] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-15T15:25:13.146+08:00  INFO 33184 --- [payment-simulator] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-15T15:25:13.147+08:00  INFO 33184 --- [payment-simulator] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1976 ms
+2026-12-15T15:25:14.059+08:00  INFO 33184 --- [payment-simulator] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-15T15:25:14.382+08:00  INFO 33184 --- [payment-simulator] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 12965 (http) with context path '/'
+2026-12-15T15:25:14.398+08:00  INFO 33184 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : Started HealthEndpointTest in 3.74 seconds (process running for 5.028)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (H:\codex\???\java-trade\.tools\m2\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T15:25:15.698+08:00  INFO 33184 --- [payment-simulator] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T15:25:15.698+08:00  INFO 33184 --- [payment-simulator] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T15:25:15.699+08:00  INFO 33184 --- [payment-simulator] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.922 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ payment-simulator ---
+[INFO] Building jar: H:\codex\��Ŀ\java-trade\backend\payment-simulator\target\payment-simulator-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ payment-simulator ---
+[INFO] Replacing main artifact H:\codex\��Ŀ\java-trade\backend\payment-simulator\target\payment-simulator-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to H:\codex\��Ŀ\java-trade\backend\payment-simulator\target\payment-simulator-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- failsafe:3.5.6:integration-test (default) @ payment-simulator ---
+[INFO] 
+[INFO] --- failsafe:3.5.6:verify (default) @ payment-simulator ---
+[INFO] 
+[INFO] -------------------< dev.commerceflow:trade-service >-------------------
+[INFO] Building trade-service 0.1.0-SNAPSHOT                              [4/4]
+[INFO]   from backend\trade-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ trade-service ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ trade-service ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] Copying 17 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ trade-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 67 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ trade-service ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\trade-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ trade-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 25 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ trade-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.trade.HealthEndpointTest
+15:25:28.952 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.commerceflow.trade.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:25:29.111 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.HealthEndpointTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-15T15:25:29.810+08:00  INFO [trace=] 31760 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : Starting HealthEndpointTest using Java 21.0.13 with PID 31760 (started by 27019 in H:\codex\��Ŀ\java-trade\backend\trade-service)
+2026-12-15T15:25:29.811+08:00  INFO [trace=] 31760 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T15:25:32.636+08:00  INFO [trace=] 31760 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-15T15:25:32.660+08:00  INFO [trace=] 31760 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T15:25:32.661+08:00  INFO [trace=] 31760 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-15T15:25:32.800+08:00  INFO [trace=] 31760 --- [trade-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-15T15:25:32.801+08:00  INFO [trace=] 31760 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2963 ms
+2026-12-15T15:25:33.428+08:00  INFO [trace=] 31760 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-15T15:25:34.051+08:00  INFO [trace=] 31760 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-15T15:25:35.035+08:00  INFO [trace=] 31760 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 12133 (http) with context path '/'
+2026-12-15T15:25:35.050+08:00  INFO [trace=] 31760 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : Started HealthEndpointTest in 5.716 seconds (process running for 7.053)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (H:\codex\???\java-trade\.tools\m2\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-15T15:25:36.115+08:00  INFO [trace=] 31760 --- [trade-service] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T15:25:36.116+08:00  INFO [trace=] 31760 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T15:25:36.118+08:00  INFO [trace=] 31760 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.649 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Running dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Running dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ trade-service ---
+[INFO] Building jar: H:\codex\��Ŀ\java-trade\backend\trade-service\target\trade-service-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ trade-service ---
+[INFO] Replacing main artifact H:\codex\��Ŀ\java-trade\backend\trade-service\target\trade-service-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to H:\codex\��Ŀ\java-trade\backend\trade-service\target\trade-service-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- failsafe:3.5.6:integration-test (default) @ trade-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.trade.infrastructure.NotificationInboxIT
+15:25:39.290 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+15:25:39.297 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+15:25:39.519 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+15:25:39.758 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+15:25:40.166 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+15:25:40.167 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+15:25:40.189 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 7866 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+15:25:40.424 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+15:25:40.788 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: c0d593c9c2df67f02df0b949d42687fb5a91afc6373df0030ed05822bc3a3d5d
+15:25:41.183 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.7587205S
+15:25:41.191 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+15:25:41.191 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+15:25:41.192 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+15:25:41.233 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+15:25:41.380 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: f89d866160e539cdc5165c0ee4c26340ffbc94be13a1331d7d069ccca86ebc4a
+15:25:41.663 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Waiting for database connection to become available at jdbc:mysql://localhost:6063/day23_outbox using query 'SELECT 1'
+15:25:53.413 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT12.1795714S
+15:25:53.413 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container is started (JDBC URL: jdbc:mysql://localhost:6063/day23_outbox)
+15:25:53.845 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://localhost:6063/day23_outbox (MySQL 8.4)
+15:25:53.942 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+15:25:54.012 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table `day23_outbox`.`flyway_schema_history` does not exist yet
+15:25:54.018 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 17 migrations (execution time 00:00.056s)
+15:25:54.062 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table `day23_outbox`.`flyway_schema_history` ...
+15:25:54.195 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `day23_outbox`: << Empty Schema >>
+15:25:54.211 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "1 - create app user"
+15:25:54.314 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "2 - add user role"
+15:25:54.455 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "3 - refresh sessions and throttle"
+15:25:54.680 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "4 - identity audit"
+15:25:54.862 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "5 - catalog"
+15:25:55.074 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "6 - inventory reservations"
+15:25:55.341 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "7 - catalog cache repair"
+15:25:55.430 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "8 - pricing coupons"
+15:25:55.735 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "9 - orders idempotency outbox"
+15:25:55.941 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "10 - verified payments"
+15:25:56.467 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "11 - order closure"
+15:25:56.685 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "12 - full refunds"
+15:25:56.915 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "13 - fulfillment"
+15:25:57.746 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "14 - return receipts"
+15:25:58.490 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 14 migrations to schema `day23_outbox`, now at version v14 (execution time 00:03.759s)
+15:25:58.843 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://localhost:6063/day23_outbox (MySQL 8.4)
+15:25:58.853 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+15:25:58.885 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 17 migrations (execution time 00:00.028s)
+15:25:58.899 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `day23_outbox`: 14
+15:25:58.909 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "15 - outbox relay"
+15:25:59.172 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "16 - notification inbox"
+15:25:59.313 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "17 - notification recovery"
+15:25:59.488 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema `day23_outbox`, now at version v17 (execution time 00:00.490s)
+DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER
+15:25:59.597 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Creating container for image: apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16
+15:25:59.748 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 is starting: c979caff95aef3eefaae191b1271193e8dfbfffa4dcb1dd86b6acd97a87b6f0e
+15:26:01.131 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 started in PT1.5331198S
+15:26:01.133 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Creating container for image: apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16
+15:26:01.246 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 is starting: 4ab7d7caabd738d4fc4bf27e253e3d9cffdbad613a3118b260c149bceaa61626
+15:26:03.207 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 started in PT2.0741614S
+15:26:14.129 [main] INFO org.springframework.scheduling.config.TaskSchedulerRouter -- No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+DAY24 SCHEDULE explicitProfiles=true realBroker=true notification=1
+DAY24 OFFSET failedMessageReplayed=true laterNotificationAbsent=true noOffsetSkipped=true
+DAY24 ROLLBACK inbox=0 notification=0 retryBoth=1
+DAY24 UNIQUE inboxEvents=2 notifications=1 changedBodyRejected=true
+DAY24 CONCURRENT workers=6 inbox=2 notifications=1
+DAY24 T09 realBrokerReplay=true sameEventId=true sameOffset=true sqlCommittedBeforeLostAck=true notifications=1 brokerOffsetCommitted=true
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.75 s -- in dev.commerceflow.trade.infrastructure.NotificationInboxIT
+[INFO] Running dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+15:26:17.894 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+15:26:18.035 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: 7eb2e65e7636e63d86974f82b56670afac3559ff7c4f467ed71eaed0a483bd8e
+15:26:18.330 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Waiting for database connection to become available at jdbc:mysql://localhost:3234/day23_outbox using query 'SELECT 1'
+15:26:29.806 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT11.9114514S
+15:26:29.806 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container is started (JDBC URL: jdbc:mysql://localhost:3234/day23_outbox)
+15:26:29.840 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://localhost:3234/day23_outbox (MySQL 8.4)
+15:26:29.850 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+15:26:29.877 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table `day23_outbox`.`flyway_schema_history` does not exist yet
+15:26:29.879 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 17 migrations (execution time 00:00.026s)
+15:26:29.903 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table `day23_outbox`.`flyway_schema_history` ...
+15:26:30.005 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `day23_outbox`: << Empty Schema >>
+15:26:30.012 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "1 - create app user"
+15:26:30.088 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "2 - add user role"
+15:26:30.240 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "3 - refresh sessions and throttle"
+15:26:30.461 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "4 - identity audit"
+15:26:30.637 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "5 - catalog"
+15:26:30.826 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "6 - inventory reservations"
+15:26:31.064 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "7 - catalog cache repair"
+15:26:31.202 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "8 - pricing coupons"
+15:26:31.462 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "9 - orders idempotency outbox"
+15:26:31.647 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "10 - verified payments"
+15:26:32.209 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "11 - order closure"
+15:26:32.380 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "12 - full refunds"
+15:26:32.617 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "13 - fulfillment"
+15:26:33.494 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "14 - return receipts"
+15:26:34.258 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 14 migrations to schema `day23_outbox`, now at version v14 (execution time 00:03.840s)
+15:26:34.463 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://localhost:3234/day23_outbox (MySQL 8.4)
+15:26:34.472 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+15:26:34.495 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 17 migrations (execution time 00:00.021s)
+15:26:34.507 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `day23_outbox`: 14
+15:26:34.514 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "15 - outbox relay"
+15:26:34.784 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "16 - notification inbox"
+15:26:34.904 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "17 - notification recovery"
+15:26:35.100 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema `day23_outbox`, now at version v17 (execution time 00:00.495s)
+DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER
+15:26:35.154 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Creating container for image: apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16
+15:26:35.289 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 is starting: d13610bbcd70bac0f7591fae238d072b07be1b8fe0228faaa4e3b6a441712151
+15:26:36.645 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 started in PT1.491074S
+15:26:36.647 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Creating container for image: apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16
+15:26:36.742 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 is starting: 9d1fd749a1d55785b627634738e6c9a96dd649a0fead14edd2b929c9bf9ae94c
+15:26:38.721 [main] INFO tc.apache/rocketmq:5.3.1@sha256:d2b231... -- Container apache/rocketmq:5.3.1@sha256:d2b231c1b9204129e4f4dd65ec1521c81b8d6826e5f1fe8daa521dab0db5bf16 started in PT2.0743009S
+DAY25 CRASH realSqlCommitted=true markLost=true realLeaseExpired=true recovered=true notification=1
+DAY25 AUDIT failedAuditRollsBack=true replayBudget3Enforced=true
+DAY25 ORDER gapRetained=true originalIdentityRecovered=true watermark=2 staleVersionNoRegression=true closedOrderUnchanged=true
+DAY25 POISON attempts=3 dead=true laterAutomaticAttempts=0 metadataOnly=true
+DAY25 T09 realBroker=true failedSqlRetainedBeforeOffset=true retainedRedeliveryCannotBypassDead=true deadLetterReplayed=true originalBodyAndId=true audit=1 notifications=1
+15:27:37.688 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Creating container for image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+15:27:37.815 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 is starting: b02052c6b6766c0fdcf96e70feff2e8576b8b62d6712f94e1aa5d0dbca1575ed
+15:27:38.130 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Waiting for database connection to become available at jdbc:mysql://localhost:8249/day23_outbox using query 'SELECT 1'
+15:27:49.658 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902 started in PT11.9700212S
+15:27:49.658 [main] INFO tc.mysql:8.4.13@sha256:a81d04... -- Container is started (JDBC URL: jdbc:mysql://localhost:8249/day23_outbox)
+15:27:49.692 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://localhost:8249/day23_outbox (MySQL 8.4)
+15:27:49.702 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+15:27:49.722 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table `day23_outbox`.`flyway_schema_history` does not exist yet
+15:27:49.724 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 17 migrations (execution time 00:00.020s)
+15:27:49.744 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table `day23_outbox`.`flyway_schema_history` ...
+15:27:49.838 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `day23_outbox`: << Empty Schema >>
+15:27:49.843 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "1 - create app user"
+15:27:49.920 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "2 - add user role"
+15:27:50.072 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "3 - refresh sessions and throttle"
+15:27:50.288 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "4 - identity audit"
+15:27:50.464 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "5 - catalog"
+15:27:50.659 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "6 - inventory reservations"
+15:27:50.894 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "7 - catalog cache repair"
+15:27:51.016 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "8 - pricing coupons"
+15:27:51.253 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "9 - orders idempotency outbox"
+15:27:51.425 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "10 - verified payments"
+15:27:51.992 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "11 - order closure"
+15:27:52.162 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "12 - full refunds"
+15:27:52.364 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "13 - fulfillment"
+15:27:53.200 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "14 - return receipts"
+15:27:53.951 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 14 migrations to schema `day23_outbox`, now at version v14 (execution time 00:03.736s)
+15:27:54.133 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://localhost:8249/day23_outbox (MySQL 8.4)
+15:27:54.141 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+15:27:54.163 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 17 migrations (execution time 00:00.020s)
+15:27:54.174 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `day23_outbox`: 14
+15:27:54.179 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "15 - outbox relay"
+15:27:54.419 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "16 - notification inbox"
+15:27:54.535 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema `day23_outbox`, now at version v16 (execution time 00:00.308s)
+DAY23 MIGRATION historicalUnsent=6 canonicalVersions=1..6 aggregate=ORDER
+15:27:54.623 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://localhost:8249/day23_outbox (MySQL 8.4)
+15:27:54.631 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+15:27:54.656 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 17 migrations (execution time 00:00.023s)
+15:27:54.669 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `day23_outbox`: 16
+15:27:54.677 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `day23_outbox` to version "17 - notification recovery"
+15:27:54.855 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `day23_outbox`, now at version v17 (execution time 00:00.159s)
+DAY25 MIGRATION legacyInboxPreserved=true mappedWatermark=6 noHistoricalContinuityClaim=true
+DAY25 AUTH buyerDenied=true adminMetadataAllowed=true unusableBodyCannotReplay=true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 99.73 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.6:verify (default) @ trade-service ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for commerceflow 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] commerceflow ....................................... SUCCESS [  0.514 s]
+[INFO] contracts .......................................... SUCCESS [  1.110 s]
+[INFO] payment-simulator .................................. SUCCESS [  9.555 s]
+[INFO] trade-service ...................................... SUCCESS [02:40 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:52 min
+[INFO] Finished at: 2026-12-15T15:27:58+08:00
+[INFO] ------------------------------------------------------------------------

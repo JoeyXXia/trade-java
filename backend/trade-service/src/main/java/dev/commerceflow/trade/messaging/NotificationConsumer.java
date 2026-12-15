@@ -25,8 +25,10 @@ public final class NotificationConsumer implements AutoCloseable {
     }
     /** Visible boundary allows a test to drop offset acknowledgement AFTER a real SQL commit. */
     public void process(MessageExt message, Runnable acknowledge) throws Exception {
+        if(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("Consumer owns SQL commit boundary");
         if(!queue.getTopic().equals(message.getTopic()) || queue.getQueueId()!=message.getQueueId()
             || !queue.getBrokerName().equals(message.getBrokerName())) throw new IllegalArgumentException("Unexpected queue");
+        if(recovery!=null && recovery.retained(message)){acknowledge.run();return;}
         try{inbox.accept(message.getKeys(),message.getBody());}
         catch(Exception failure){if(recovery==null)throw failure;recovery.retain(message,failure);}
         acknowledge.run();
