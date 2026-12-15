@@ -27,7 +27,8 @@ final class OutboxDatabaseFixture implements AutoCloseable {
     static final List<String> TYPES = List.of("ORDER_CREATED","ORDER_PAID","ORDER_SHIPPED",
             "ORDER_DELIVERED","REFUND_SUCCEEDED","ORDER_RETURNED");
 
-    OutboxDatabaseFixture() throws Exception {
+    OutboxDatabaseFixture() throws Exception {this("latest");}
+    OutboxDatabaseFixture(String target) throws Exception {
         mysql.start();
         Flyway.configure().dataSource(mysql.getJdbcUrl(), mysql.getUsername(), mysql.getPassword())
                 .locations("classpath:db/migration").target("14").cleanDisabled(true).load().migrate();
@@ -47,7 +48,7 @@ final class OutboxDatabaseFixture implements AutoCloseable {
                     event, order, TYPES.get(i), payload, Timestamp.from(Instant.parse("2026-01-01T00:00:00Z").plusSeconds(i)));
         }
         Flyway.configure().dataSource(mysql.getJdbcUrl(), mysql.getUsername(), mysql.getPassword())
-                .locations("classpath:db/migration").cleanDisabled(true).load().migrate();
+                .locations("classpath:db/migration").target(target).cleanDisabled(true).load().migrate();
         var historical = jdbc.queryForList("SELECT aggregate_version,payload FROM trade_outbox ORDER BY aggregate_version");
         assertEquals(6, historical.size());
         for (int i = 0; i < historical.size(); i++) {

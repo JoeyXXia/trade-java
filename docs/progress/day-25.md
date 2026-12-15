@@ -1,0 +1,39 @@
+# Day25：版本、有限重试与受控重放（进行中）
+
+2026-12-15上海，基线a8d92ad。远端main实际一致，Docker返回linux；Day24结项Actions49289149996 completed/success，没有同Day在途业务改动。已读planning三份计划、Day1约束、Day24代码/报告、Inbox/消费者/显式调度及真实fixture。原.gitignore、手册、PDF和其他项目保持独立，不做Day26。
+
+## 最小方案与审查分组
+
+现有Inbox/通知同事务且SQL成功后才提交位点，但无版本进度、有限重试或死信，坏消息会阻塞队列。本日三组：①V17与NotificationInbox版本水位；②NotificationRecovery持久重试/SQL死信、消费者及Scheduled接线、ADMIN查看/重放接口；③真实MySQL/Broker/方法鉴权验收和本报告/运行说明。
+
+五项可观察验收：v2先到留下可恢复记录，v1后到再恢复v2；旧版本不降低水位且不改CLOSED/PAID订单；毒消息最多3次自动尝试后DEAD不再自动领取；失败账本提交后才推进MQ位点；ADMIN受控重放保留原身份/正文、审计与通知唯一键，普通买家拒绝。最易失败边界是业务SQL成功而重试账本标记前崩溃、旧租约覆盖新owner，以及重放换号/改正文绕过去重。
+
+## 实现边界
+
+仅维护通知消费水位，不由MQ改写订单、支付、关闭资金状态。当前发布契约只有六种ORDER事件，没有ORDER_CLOSED，不能伪造新增关闭事件验收；关闭竞争仍由既有真实OrderClosureIT回归。本日另用CLOSED订单的延迟ORDER_PAID消费检查订单状态不倒退。旧付款事实仍可生成幂等站内通知，不等于重新付款或把关闭订单改为PAID。
+
+V17显式建版本进度、SQL恢复账本与重放审计；历史水位仅从仍有本地Outbox可映射的成功Inbox取MAX，作为升级前已消费基线，不能证明历史连续消费或重建真实提交顺序。找不到原Outbox的历史行不伪造版本，需运维核对。新版本缺口回滚Inbox/通知/水位，进入持久恢复；旧版本只允许幂等通知，水位GREATEST不倒退。
+
+原队列唯一topic/broker/queue/offset定位恢复记录，eventId仍来自原key/body，不用MQ msgId。首次失败计1，2秒后第二次、再4秒第三次，最多3次，之后SQL DEAD；DB时间/短事务SKIP LOCKED领取、30秒token租约、事务外独立Inbox提交、有效token确认。处理已成功但确认未知允许去重重做；租约到期且已达到3次则DEAD等待人工核对，不假定业务未成功。每批最多10，无新服务/框架、自动rebalance、生产吞吐或公平性承诺。
+
+恢复记录提交成功才提交原MQ位点，若记录失败仍seek原offset停止本批。payload为空或超过60KiB只留hash/元信息且直接DEAD，不允许重放；正常正文原样保存，不提供修改API。SQL死信不是RocketMQ原生DLQ。ADMIN元信息查看最多50条，不返回body；重放仅DEAD、有正文、至多3轮，UUID请求+actor+reason原子审计，重复同请求返回当前状态，不再增加预算；仍走同一Inbox/通知唯一键。
+
+## 验证过程
+
+已启动真实 `./mvnw.cmd -B -ntp -Pintegration -Dit.test=NotificationInboxIT,NotificationRecoveryIT -Dfailsafe.failIfNoSpecifiedTests=false verify`，targeted.txt为实际日志。尚未得到结果，不提前宣布通过。当前新增测试包括版本缺口恢复、毒消息上限、真实Broker失败提交位点及SQL死信重放、租约恢复、真实Spring方法鉴权；Day24七项同时回归。
+
+历史限制继续保留：券EXPIRED、扫描公平性/HTTP全程截止、Day10/20池超时与释放失败、中危审计、单队列owner运维约束；测试注入不是实际kill JVM，个人学习复现与v0.1仍独立，v0.2/v0.3不移动。
+
+首轮targeted.txt于15:01:37上海BUILD SUCCESS，2分25秒，Day24的7项与Day25首批5项共12项IT，0失败/错误/跳过，普通provider2/Trade5亦通过。随后补充V16历史升级、真实SQL提交后注入Error等待实际30秒租约恢复，以及审计失败/人工预算边界，未用第一批结果冒称新增测试已执行。
+
+最新targeted-final.txt于15:05:27上海BUILD SUCCESS，2分53秒，NotificationInbox7+NotificationRecovery8共15项IT，0失败/错误/跳过，普通7项也通过。实际出现ORDER、POISON、T09、MIGRATION、CRASH、AUDIT、AUTH七组Day25事实；CRASH真实SQL提交后Error，不是真kill JVM；旧过期领取恢复用例另用SQL构造已过期fixture，不冒称它等待了实际租约，真实等待由CRASH用例提供。
+
+在该编译快照后，另为V17恢复状态补充token/lease形状CHECK，并为重试前原正文加入存储hash校验；完整 `-Pintegration verify` 已启动full-integration.txt，最终以该完整结果为准，不提前标工程完成。管理员权限为真实Spring方法授权验收，尚无新增管理HTTP全链路或浏览器验收。失败/中止结果如出现继续保留，不以重试或跳过伪造绿灯。
+
+## 本机最终完整验收（2026-12-15）
+
+最终源码 `./mvnw.cmd -B -ntp -Pintegration verify` 于15:19:07上海BUILD SUCCESS，12分51秒。Trade121项IT（原113+本日Recovery8）、provider8项IT，均0失败/错误/跳过；普通Trade5/provider2项也通过。锁定MySQL、Redis、provider独立JAR、RocketMQ NameServer/Broker均真实参与。MySqlMigrationIT6项通过受限迁移账号V17升级，NotificationInbox7项与Recovery8项在该完整构建再次通过，包含最终CHECK和正文hash校验路径。
+
+原始targeted.txt/targeted-final.txt/full-integration.txt分别是12项、15项定向和121项完整，不相加为新增用例，未混用编译快照。本轮未出现JUnit断言失败；预期SQL约束异常与旧测试库关闭后连接警告不等于JUnit失败数量。存储hash不匹配分支与跨实例旧owner返回竞态没有另做专门故障注入，不把SQL条件防护描述为已完成的多实例容量/竞态实测；实际租约恢复与提交后确认丢失已有上述真实测试。
+
+本机必要检查通过，准备按三组正常提交推送，随后核验新的远程CI。本机无前端改动，未新增前端/浏览器验收；远程checks按实际结果记录。工程此刻尚未结项，不推进Day26。

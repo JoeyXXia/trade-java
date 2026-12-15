@@ -1,5 +1,7 @@
 # Day24：Inbox与站内通知
 
+后续版本说明：Day25加入版本缺口、持久有限重试和SQL死信。当前inbox profile在失败记录成功提交后也可推进原MQ位点；最新迁移及失败处理请结合[Day25运行说明](day25-recovery.md)，下文保留Day24首次交付边界。
+
 范围：消费Trade的六种现有ORDER事件，记录consumer+eventId唯一Inbox；ORDER_PAID生成PAYMENT_RECEIVED站内通知，以(order_id,kind)为业务唯一键。其余五种合法事件仅记处理账本，不更新订单状态。不发邮件/短信、无外部通知服务；尚无通知查询页面/API。消费与订单同属Trade数据库，不跨服务JOIN。
 
 ## 事务与身份
