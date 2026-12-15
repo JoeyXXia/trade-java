@@ -11,6 +11,8 @@ public final class NotificationConsumer implements AutoCloseable {
     private final MessageQueue queue;
     private final NotificationInbox inbox;
     private boolean rewindFailed;
+    private NotificationRecovery recovery;
+    public void enableRecovery(NotificationRecovery recovery){this.recovery=java.util.Objects.requireNonNull(recovery);}
     public NotificationConsumer(DefaultLitePullConsumer reader, MessageQueue queue, NotificationInbox inbox) {
         this.reader=reader; this.queue=queue; this.inbox=inbox;
     }
@@ -25,7 +27,8 @@ public final class NotificationConsumer implements AutoCloseable {
     public void process(MessageExt message, Runnable acknowledge) throws Exception {
         if(!queue.getTopic().equals(message.getTopic()) || queue.getQueueId()!=message.getQueueId()
             || !queue.getBrokerName().equals(message.getBrokerName())) throw new IllegalArgumentException("Unexpected queue");
-        inbox.accept(message.getKeys(),message.getBody());
+        try{inbox.accept(message.getKeys(),message.getBody());}
+        catch(Exception failure){if(recovery==null)throw failure;recovery.retain(message,failure);}
         acknowledge.run();
     }
     public synchronized int pollOnce() throws Exception {
