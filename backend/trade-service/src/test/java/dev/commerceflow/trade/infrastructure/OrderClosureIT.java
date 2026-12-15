@@ -67,6 +67,25 @@ class OrderClosureIT {
  @Test void earlyCloseIsRejectedAndWrongBuyerCannotAccess()throws Exception{long id=create(null);assertThatThrownBy(()->closure.close(id,buyer.id())).isInstanceOf(dev.commerceflow.trade.payments.PaymentTypes.Conflict.class);assertThatThrownBy(()->closure.close(id,other.id())).isInstanceOf(dev.commerceflow.trade.catalog.CatalogTypes.Missing.class);state(id,"PENDING_PAYMENT");}
  @Test void paymentAndClosureRaceConvergesToProviderWinner()throws Exception{long coupon=claim(buyer,campaignId(3)),id=create(coupon);var p=payments.prepare(id,buyer.id());expire(id);try(var pool=Executors.newFixedThreadPool(2)){var barrier=new CyclicBarrier(2);var pay=pool.submit(()->{barrier.await();try{return provider.pay(p).toString();}catch(dev.commerceflow.trade.payments.PaymentTypes.Conflict e){return "CLOSED";}});var close=pool.submit(()->{barrier.await();return closure.close(id,buyer.id());});pay.get(20,TimeUnit.SECONDS);close.get(20,TimeUnit.SECONDS);}var finalState=closure.close(id,buyer.id()).state();assertThat(finalState).isIn("PAID","CLOSED");boolean paid=finalState.equals("PAID");assertThat(jdbc.queryForObject("SELECT state FROM coupon_claim WHERE id=?",String.class,coupon)).isEqualTo(paid?"USED":"AVAILABLE");assertThat(jdbc.queryForObject("SELECT reserved FROM inventory_stock WHERE sku_id=?",Long.class,a)).isEqualTo(paid?2:0);assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM trade_payment WHERE order_id=?",Long.class,id)).isEqualTo(paid?1:0);}
  @Autowired dev.commerceflow.trade.payments.ClosureSweep sweep;
- @Test void sweepClosesExpiredAndLeavesFreshOrders()throws Exception{long expired=create(null),fresh=create(null);expire(expired);sweep.sweep();state(expired,"CLOSED");state(fresh,"PENDING_PAYMENT");}}
+ @Test void sweepClosesExpiredAndLeavesFreshOrders()throws Exception{long expired=create(null),fresh=create(null);expire(expired);sweep.sweep();state(expired,"CLOSED");state(fresh,"PENDING_PAYMENT");}
+ @Autowired dev.commerceflow.trade.payments.ClosureStore closureStore;
+ @Test void expiredScannerThenLateOldCompletionReleasesOnlyOnce()throws Exception {
+  long coupon=claim(buyer,campaignId(3)),id=create(coupon);expire(id);
+  var first=new dev.commerceflow.trade.reconciliation.ScanCoordinator(jdbc,manager,5);
+  var old=first.claim(dev.commerceflow.trade.reconciliation.ScanCoordinator.Task.CLOSURE).orElseThrow();
+  closureStore.begin(id,buyer.id());
+  OutboxDatabaseFixture.await(()->!first.owned(old));
+  var next=new dev.commerceflow.trade.reconciliation.ScanCoordinator(jdbc,manager,30);
+  new dev.commerceflow.trade.payments.ClosureSweep(jdbc,closure,next).sweep();state(id,"CLOSED");
+  closureStore.finish(id,buyer.id());
+  assertThat(first.finish(old,new dev.commerceflow.trade.reconciliation.ScanCoordinator.Result(1,0),null)).isFalse();
+  assertThat(jdbc.queryForObject("SELECT reserved FROM inventory_stock WHERE sku_id=?",Long.class,a)).isZero();
+  assertThat(jdbc.queryForObject("SELECT physical FROM inventory_stock WHERE sku_id=?",Long.class,a)).isEqualTo(10);
+  assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_event WHERE order_id=? AND kind='RELEASE'",Integer.class,id)).isEqualTo(2);
+  assertThat(jdbc.queryForObject("SELECT state FROM coupon_claim WHERE id=?",String.class,coupon)).isEqualTo("AVAILABLE");
+  assertThat(jdbc.queryForObject("SELECT outcome FROM scan_task_run WHERE token=?",String.class,old.token())).isEqualTo("EXPIRED");
+  System.out.println("DAY26 BUSINESS realProviderClosed=true oldLeaseExpired=true freshScannerClosed=true lateOldFinishIdempotent=true releaseRows=2 reserved=0 staleAuditRejected=true");
+ }
+}
 
 

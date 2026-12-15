@@ -1,0 +1,969 @@
+﻿2026-12-15T07:53:45.9623119Z Current runner version: '2.338.2'
+2026-12-15T07:53:45.9640041Z ##[group]Runner Image Provisioner
+2026-12-15T07:53:45.9640767Z Hosted Compute Agent
+2026-12-15T07:53:45.9641188Z Version: 20261111.635
+2026-12-15T07:53:45.9641636Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T07:53:45.9642209Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T07:53:45.9642808Z Worker ID: {7d6070e9-7e65-4dfc-80d8-77127a7c136a}
+2026-12-15T07:53:45.9643297Z Region: us-east-1
+2026-12-15T07:53:45.9643707Z Cloud: AWS
+2026-12-15T07:53:45.9644080Z ##[endgroup]
+2026-12-15T07:53:45.9645251Z ##[group]Operating System
+2026-12-15T07:53:45.9645683Z Ubuntu
+2026-12-15T07:53:45.9646037Z 24.04.5
+2026-12-15T07:53:45.9646487Z LTS
+2026-12-15T07:53:45.9646846Z ##[endgroup]
+2026-12-15T07:53:45.9647240Z ##[group]Runner Image
+2026-12-15T07:53:45.9647664Z Image: ubuntu-24.04
+2026-12-15T07:53:45.9648061Z Version: 20261129.29.1
+2026-12-15T07:53:45.9649192Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T07:53:45.9650871Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T07:53:45.9651605Z ##[endgroup]
+2026-12-15T07:53:45.9652408Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T07:53:45.9654573Z Contents: read
+2026-12-15T07:53:45.9655001Z Metadata: read
+2026-12-15T07:53:45.9655456Z ##[endgroup]
+2026-12-15T07:53:45.9657094Z Secret source: Actions
+2026-12-15T07:53:45.9657745Z Cache mode: write
+2026-12-15T07:53:45.9658432Z Prepare workflow directory
+2026-12-15T07:53:45.9885962Z Prepare all required actions
+2026-12-15T07:53:45.9936783Z Getting action download info
+2026-12-15T07:53:46.3223179Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T07:53:46.8547245Z Download action repository 'actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-15T07:53:47.0283839Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T07:53:47.2704740Z Complete job name: integration
+2026-12-15T07:53:47.3318902Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-15T07:53:47.3319650Z with:
+2026-12-15T07:53:47.3320325Z   repository: JoeyXXia/trade-java
+2026-12-15T07:53:47.3323119Z   token: ***
+2026-12-15T07:53:47.3323499Z   ssh-strict: true
+2026-12-15T07:53:47.3323881Z   ssh-user: git
+2026-12-15T07:53:47.3324255Z   persist-credentials: true
+2026-12-15T07:53:47.3324646Z   clean: true
+2026-12-15T07:53:47.3325075Z   sparse-checkout-cone-mode: true
+2026-12-15T07:53:47.3325498Z   fetch-depth: 1
+2026-12-15T07:53:47.3325868Z   fetch-tags: false
+2026-12-15T07:53:47.3326241Z   show-progress: true
+2026-12-15T07:53:47.3326607Z   lfs: false
+2026-12-15T07:53:47.3326973Z   submodules: false
+2026-12-15T07:53:47.3327361Z   set-safe-directory: true
+2026-12-15T07:53:47.3327824Z   allow-unsafe-pr-checkout: false
+2026-12-15T07:53:47.3328425Z ##[endgroup]
+2026-12-15T07:53:49.7414685Z Syncing repository: JoeyXXia/trade-java
+2026-12-15T07:53:49.7416386Z ##[group]Getting Git version info
+2026-12-15T07:53:49.7416972Z Working directory is '/home/runner/work/trade-java/trade-java'
+2026-12-15T07:53:49.7417691Z [command]/usr/bin/git version
+2026-12-15T07:53:49.8842475Z git version 2.56.1
+2026-12-15T07:53:49.8855299Z ##[endgroup]
+2026-12-15T07:53:49.8864761Z Temporarily overriding HOME='/home/runner/work/_temp/ab08a882-21ec-43c1-8f28-9ba90ddd010a' before making global git config changes
+2026-12-15T07:53:49.8867857Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T07:53:49.8868475Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/trade-java/trade-java
+2026-12-15T07:53:49.8912868Z Deleting the contents of '/home/runner/work/trade-java/trade-java'
+2026-12-15T07:53:49.8916601Z ##[group]Initializing the repository
+2026-12-15T07:53:49.8919646Z [command]/usr/bin/git init /home/runner/work/trade-java/trade-java
+2026-12-15T07:53:49.9058592Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T07:53:49.9059270Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T07:53:49.9060052Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T07:53:49.9060564Z hint: call:
+2026-12-15T07:53:49.9060844Z hint:
+2026-12-15T07:53:49.9061172Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T07:53:49.9061510Z hint:
+2026-12-15T07:53:49.9066212Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T07:53:49.9066844Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T07:53:49.9067300Z hint:
+2026-12-15T07:53:49.9067658Z hint: 	git branch -m <name>
+2026-12-15T07:53:49.9068078Z hint:
+2026-12-15T07:53:49.9068566Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T07:53:49.9069190Z Initialized empty Git repository in /home/runner/work/trade-java/trade-java/.git/
+2026-12-15T07:53:49.9073095Z [command]/usr/bin/git remote add origin https://github.com/JoeyXXia/trade-java
+2026-12-15T07:53:49.9124236Z ##[endgroup]
+2026-12-15T07:53:49.9124742Z ##[group]Disabling automatic garbage collection
+2026-12-15T07:53:49.9126748Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T07:53:49.9148124Z ##[endgroup]
+2026-12-15T07:53:49.9148834Z ##[group]Setting up auth
+2026-12-15T07:53:49.9152980Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T07:53:49.9177677Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T07:53:50.0601224Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T07:53:50.0622878Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T07:53:50.0765162Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T07:53:50.0788648Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T07:53:50.0933197Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T07:53:50.0957861Z ##[endgroup]
+2026-12-15T07:53:50.0958549Z ##[group]Fetching the repository
+2026-12-15T07:53:50.0968447Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1ed6dcfa07d2f5de0c9b168719e330d098ef02f5:refs/remotes/origin/main
+2026-12-15T07:53:50.5267473Z From https://github.com/JoeyXXia/trade-java
+2026-12-15T07:53:50.5268249Z  * [new ref]         1ed6dcfa07d2f5de0c9b168719e330d098ef02f5 -> origin/main
+2026-12-15T07:53:50.5270597Z ##[endgroup]
+2026-12-15T07:53:50.5271165Z ##[group]Determining the checkout info
+2026-12-15T07:53:50.5272766Z ##[endgroup]
+2026-12-15T07:53:50.5276058Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T07:53:50.5341156Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T07:53:50.5353655Z ##[group]Checking out the ref
+2026-12-15T07:53:50.5357622Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-15T07:53:50.5760278Z Switched to a new branch 'main'
+2026-12-15T07:53:50.5766989Z branch 'main' set up to track 'origin/main'.
+2026-12-15T07:53:50.5772595Z ##[endgroup]
+2026-12-15T07:53:50.5805051Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T07:53:50.5821843Z 1ed6dcfa07d2f5de0c9b168719e330d098ef02f5
+2026-12-15T07:53:50.6037271Z ##[group]Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+2026-12-15T07:53:50.6037616Z with:
+2026-12-15T07:53:50.6037944Z   distribution: temurin
+2026-12-15T07:53:50.6038190Z   java-version: 21
+2026-12-15T07:53:50.6038431Z   java-package: jdk
+2026-12-15T07:53:50.6038667Z   check-latest: false
+2026-12-15T07:53:50.6038916Z   server-id: github
+2026-12-15T07:53:50.6039142Z   server-username: GITHUB_ACTOR
+2026-12-15T07:53:50.6039407Z   server-password: GITHUB_TOKEN
+2026-12-15T07:53:50.6039712Z   overwrite-settings: true
+2026-12-15T07:53:50.6040176Z   job-status: success
+2026-12-15T07:53:50.6042125Z   token: ***
+2026-12-15T07:53:50.6042390Z ##[endgroup]
+2026-12-15T07:53:50.7291881Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-15T07:53:50.7296735Z ##[group]Installed distributions
+2026-12-15T07:53:50.8024082Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-15T07:53:50.8024560Z Setting Java 21.0.13+2 as the default
+2026-12-15T07:53:50.8030232Z (node:2151) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:53:50.8030873Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:53:50.8032454Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-15T07:53:50.8095217Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-15T07:53:50.8095570Z 
+2026-12-15T07:53:50.8095680Z Java configuration:
+2026-12-15T07:53:50.8095948Z   Distribution: temurin
+2026-12-15T07:53:50.8096228Z   Version: 21.0.13+2
+2026-12-15T07:53:50.8096530Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:53:50.8096747Z 
+2026-12-15T07:53:50.8097088Z ##[endgroup]
+2026-12-15T07:53:50.8111147Z Creating settings.xml with server-id: github
+2026-12-15T07:53:50.8111590Z Writing to /home/runner/.m2/settings.xml
+2026-12-15T07:53:50.8213853Z ##[group]Run docker info --format '{{.OSType}}' | grep -qx linux
+2026-12-15T07:53:50.8214539Z [36;1mdocker info --format '{{.OSType}}' | grep -qx linux[0m
+2026-12-15T07:53:51.2521861Z shell: /usr/bin/bash -e {0}
+2026-12-15T07:53:51.2522086Z env:
+2026-12-15T07:53:51.2522326Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:53:51.2522681Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:53:51.2522961Z ##[endgroup]
+2026-12-15T07:53:54.4683121Z ##[group]Run set -euo pipefail
+2026-12-15T07:53:54.4683442Z [36;1mset -euo pipefail[0m
+2026-12-15T07:53:54.4683628Z [36;1mmkdir -p .tools/ci[0m
+2026-12-15T07:53:54.4683930Z [36;1mmq() { docker compose --env-file deploy/versions.env -f deploy/mq/compose.yml "$@"; }[0m
+2026-12-15T07:53:54.4684239Z [36;1mcleanup() {[0m
+2026-12-15T07:53:54.4684443Z [36;1m  mq logs --no-color | tee .tools/ci/mq-compose.txt[0m
+2026-12-15T07:53:54.4684812Z [36;1m  mq cp broker:/home/rocketmq/logs/rocketmqlogs/broker.log .tools/ci/mq-broker.txt || true[0m
+2026-12-15T07:53:54.4685252Z [36;1m  mq cp broker:/home/rocketmq/logs/rocketmqlogs/store.log .tools/ci/mq-store.txt || true[0m
+2026-12-15T07:53:54.4685637Z [36;1m  tail -n 100 .tools/ci/mq-broker.txt .tools/ci/mq-store.txt || true[0m
+2026-12-15T07:53:54.4685923Z [36;1m  mq down[0m
+2026-12-15T07:53:54.4686075Z [36;1m}[0m
+2026-12-15T07:53:54.4686225Z [36;1mtrap cleanup EXIT[0m
+2026-12-15T07:53:54.4686398Z [36;1mmq up -d[0m
+2026-12-15T07:53:54.4686810Z [36;1mmq run --rm --no-deps --entrypoint sh broker -ec 'id; ls -ld /home/rocketmq/store; test -w /home/rocketmq/store; echo store-writable'[0m
+2026-12-15T07:53:54.4687208Z [36;1mready=false[0m
+2026-12-15T07:53:54.4687377Z [36;1mfor attempt in $(seq 1 30); do[0m
+2026-12-15T07:53:54.4687828Z [36;1m  if mq exec -T broker sh mqadmin updateTopic -n namesrv:9876 -b 127.0.0.1:10911 -t CommerceFlowProbe -r 1 -w 1 | grep -q 'create topic .* success'; then[0m
+2026-12-15T07:53:54.4688266Z [36;1m    ready=true[0m
+2026-12-15T07:53:54.4688427Z [36;1m    break[0m
+2026-12-15T07:53:54.4688582Z [36;1m  fi[0m
+2026-12-15T07:53:54.4688781Z [36;1m  test -z "$(mq ps --status exited -q broker)" || break[0m
+2026-12-15T07:53:54.4689105Z [36;1m  sleep 2[0m
+2026-12-15T07:53:54.4689256Z [36;1mdone[0m
+2026-12-15T07:53:54.4689405Z [36;1mtest "$ready" = true[0m
+2026-12-15T07:53:54.4689997Z [36;1mmq exec -T broker sh mqadmin updateSubGroup -n namesrv:9876 -b 127.0.0.1:10911 -g CommerceFlowProbeReaders | tee .tools/ci/mq-group.txt[0m
+2026-12-15T07:53:54.4690497Z [36;1mgrep -q 'create subscription group .* success' .tools/ci/mq-group.txt[0m
+2026-12-15T07:53:54.4690935Z [36;1mmq exec -T broker sh mqadmin topicRoute -n namesrv:9876 -t CommerceFlowProbe | tee .tools/ci/mq-route.txt[0m
+2026-12-15T07:53:54.4691326Z [36;1mgrep -q '127.0.0.1:10911' .tools/ci/mq-route.txt[0m
+2026-12-15T07:53:54.4691580Z [36;1mtimeout 5 bash -c '</dev/tcp/127.0.0.1/10911'[0m
+2026-12-15T07:53:54.4722414Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T07:53:54.4722673Z env:
+2026-12-15T07:53:54.4722904Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:53:54.4723253Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:53:54.4723540Z ##[endgroup]
+2026-12-15T07:53:54.5489606Z  broker-init Pulling 
+2026-12-15T07:53:54.5490440Z  broker Pulling 
+2026-12-15T07:53:54.5490872Z  namesrv Pulling 
+2026-12-15T07:53:54.7643558Z  de44b265507a Pulling fs layer 
+2026-12-15T07:53:54.7643894Z  ae2feb52a586 Pulling fs layer 
+2026-12-15T07:53:54.7644133Z  a833422b45d2 Pulling fs layer 
+2026-12-15T07:53:54.7644333Z  29ebaf0b532a Pulling fs layer 
+2026-12-15T07:53:54.7644514Z  5c2a67ca5b13 Pulling fs layer 
+2026-12-15T07:53:54.7644694Z  d2c1d3874a91 Pulling fs layer 
+2026-12-15T07:53:54.7644874Z  d48f835f0d4d Pulling fs layer 
+2026-12-15T07:53:54.7645054Z  b73a351faf9e Pulling fs layer 
+2026-12-15T07:53:54.7645241Z  40b6055ed9f1 Pulling fs layer 
+2026-12-15T07:53:54.7645422Z  4f4fb700ef54 Pulling fs layer 
+2026-12-15T07:53:54.7645601Z  29ebaf0b532a Waiting 
+2026-12-15T07:53:54.7645766Z  5c2a67ca5b13 Waiting 
+2026-12-15T07:53:54.7645923Z  d2c1d3874a91 Waiting 
+2026-12-15T07:53:54.7646088Z  d48f835f0d4d Waiting 
+2026-12-15T07:53:54.7646243Z  b73a351faf9e Waiting 
+2026-12-15T07:53:54.7646437Z  40b6055ed9f1 Waiting 
+2026-12-15T07:53:54.7646593Z  4f4fb700ef54 Waiting 
+2026-12-15T07:53:54.8012913Z  de44b265507a Pulling fs layer 
+2026-12-15T07:53:54.8013754Z  ae2feb52a586 Pulling fs layer 
+2026-12-15T07:53:54.8016153Z  a833422b45d2 Pulling fs layer 
+2026-12-15T07:53:54.8016724Z  29ebaf0b532a Pulling fs layer 
+2026-12-15T07:53:54.8017025Z  5c2a67ca5b13 Pulling fs layer 
+2026-12-15T07:53:54.8017284Z  d2c1d3874a91 Pulling fs layer 
+2026-12-15T07:53:54.8017514Z  d48f835f0d4d Pulling fs layer 
+2026-12-15T07:53:54.8017734Z  b73a351faf9e Pulling fs layer 
+2026-12-15T07:53:54.8017962Z  40b6055ed9f1 Pulling fs layer 
+2026-12-15T07:53:54.8018207Z  5c2a67ca5b13 Waiting 
+2026-12-15T07:53:54.8018415Z  29ebaf0b532a Waiting 
+2026-12-15T07:53:54.8018615Z  4f4fb700ef54 Pulling fs layer 
+2026-12-15T07:53:54.8018846Z  d48f835f0d4d Waiting 
+2026-12-15T07:53:54.8019006Z  d2c1d3874a91 Waiting 
+2026-12-15T07:53:54.8019178Z  4f4fb700ef54 Waiting 
+2026-12-15T07:53:54.8019344Z  b73a351faf9e Waiting 
+2026-12-15T07:53:54.8019501Z  40b6055ed9f1 Waiting 
+2026-12-15T07:53:54.8065561Z  de44b265507a Downloading [>                                                  ]    299kB/29.75MB
+2026-12-15T07:53:54.8066063Z  de44b265507a Downloading [>                                                  ]    299kB/29.75MB
+2026-12-15T07:53:54.8844301Z  a833422b45d2 Downloading [>                                                  ]  535.4kB/54.71MB
+2026-12-15T07:53:54.8845005Z  a833422b45d2 Downloading [>                                                  ]  535.4kB/54.71MB
+2026-12-15T07:53:54.9073150Z  de44b265507a Downloading [=====================>                             ]  12.55MB/29.75MB
+2026-12-15T07:53:54.9073758Z  de44b265507a Downloading [=====================>                             ]  12.55MB/29.75MB
+2026-12-15T07:53:54.9850454Z  a833422b45d2 Downloading [==================>                                ]  20.19MB/54.71MB
+2026-12-15T07:53:54.9851123Z  a833422b45d2 Downloading [==================>                                ]  20.19MB/54.71MB
+2026-12-15T07:53:55.0088673Z  de44b265507a Downloading [======================================>            ]  22.62MB/29.75MB
+2026-12-15T07:53:55.0089138Z  de44b265507a Downloading [======================================>            ]  22.62MB/29.75MB
+2026-12-15T07:53:55.0798384Z  de44b265507a Download complete 
+2026-12-15T07:53:55.0799380Z  de44b265507a Download complete 
+2026-12-15T07:53:55.0857103Z  a833422b45d2 Downloading [===========================>                       ]  30.31MB/54.71MB
+2026-12-15T07:53:55.0857638Z  a833422b45d2 Downloading [===========================>                       ]  30.31MB/54.71MB
+2026-12-15T07:53:55.1050370Z  de44b265507a Extracting [>                                                  ]  327.7kB/29.75MB
+2026-12-15T07:53:55.1051611Z  de44b265507a Extracting [>                                                  ]  327.7kB/29.75MB
+2026-12-15T07:53:55.1255999Z  29ebaf0b532a Downloading [==================================================>]     128B/128B
+2026-12-15T07:53:55.1257487Z  29ebaf0b532a Downloading [==================================================>]     128B/128B
+2026-12-15T07:53:55.1274084Z  29ebaf0b532a Verifying Checksum 
+2026-12-15T07:53:55.1276229Z  29ebaf0b532a Download complete 
+2026-12-15T07:53:55.1290395Z  29ebaf0b532a Verifying Checksum 
+2026-12-15T07:53:55.1319239Z  29ebaf0b532a Download complete 
+2026-12-15T07:53:55.1728298Z  5c2a67ca5b13 Downloading [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:55.1728744Z  5c2a67ca5b13 Verifying Checksum 
+2026-12-15T07:53:55.1729048Z  5c2a67ca5b13 Download complete 
+2026-12-15T07:53:55.1729470Z  5c2a67ca5b13 Downloading [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:55.1729994Z  5c2a67ca5b13 Verifying Checksum 
+2026-12-15T07:53:55.1730222Z  5c2a67ca5b13 Download complete 
+2026-12-15T07:53:55.2013355Z  a833422b45d2 Downloading [===============================>                   ]  34.04MB/54.71MB
+2026-12-15T07:53:55.2013937Z  a833422b45d2 Downloading [===============================>                   ]  34.04MB/54.71MB
+2026-12-15T07:53:55.2113057Z  de44b265507a Extracting [=============>                                     ]  8.192MB/29.75MB
+2026-12-15T07:53:55.2113573Z  de44b265507a Extracting [=============>                                     ]  8.192MB/29.75MB
+2026-12-15T07:53:55.2238952Z  d2c1d3874a91 Downloading [===>                                               ]  16.38kB/228.6kB
+2026-12-15T07:53:55.2239589Z  d2c1d3874a91 Downloading [===>                                               ]  16.38kB/228.6kB
+2026-12-15T07:53:55.2269405Z  d2c1d3874a91 Download complete 
+2026-12-15T07:53:55.2270074Z  d2c1d3874a91 Download complete 
+2026-12-15T07:53:55.2678493Z  d48f835f0d4d Downloading [==================================================>]  2.032kB/2.032kB
+2026-12-15T07:53:55.2679379Z  d48f835f0d4d Verifying Checksum 
+2026-12-15T07:53:55.2680144Z  d48f835f0d4d Download complete 
+2026-12-15T07:53:55.2680580Z  d48f835f0d4d Verifying Checksum 
+2026-12-15T07:53:55.2682844Z  d48f835f0d4d Download complete 
+2026-12-15T07:53:55.3033867Z  a833422b45d2 Downloading [===============================================>   ]  52.15MB/54.71MB
+2026-12-15T07:53:55.3034640Z  a833422b45d2 Downloading [===============================================>   ]  52.15MB/54.71MB
+2026-12-15T07:53:55.3115841Z  de44b265507a Extracting [==========================>                        ]  15.73MB/29.75MB
+2026-12-15T07:53:55.3116465Z  de44b265507a Extracting [==========================>                        ]  15.73MB/29.75MB
+2026-12-15T07:53:55.3310099Z  a833422b45d2 Verifying Checksum 
+2026-12-15T07:53:55.3310746Z  a833422b45d2 Download complete 
+2026-12-15T07:53:55.3310990Z  a833422b45d2 Verifying Checksum 
+2026-12-15T07:53:55.3311240Z  a833422b45d2 Download complete 
+2026-12-15T07:53:55.3737649Z  40b6055ed9f1 Verifying Checksum 
+2026-12-15T07:53:55.3740384Z  40b6055ed9f1 Downloading [==================================================>]  2.228kB/2.228kB
+2026-12-15T07:53:55.3741618Z  40b6055ed9f1 Verifying Checksum 
+2026-12-15T07:53:55.3742084Z  40b6055ed9f1 Download complete 
+2026-12-15T07:53:55.3742350Z  40b6055ed9f1 Download complete 
+2026-12-15T07:53:55.4156552Z  de44b265507a Extracting [==========================================>        ]  25.23MB/29.75MB
+2026-12-15T07:53:55.4157222Z  de44b265507a Extracting [==========================================>        ]  25.23MB/29.75MB
+2026-12-15T07:53:55.4191717Z  b73a351faf9e Downloading [>                                                  ]  539.7kB/90.08MB
+2026-12-15T07:53:55.4192465Z  b73a351faf9e Downloading [>                                                  ]  539.7kB/90.08MB
+2026-12-15T07:53:55.4217886Z  4f4fb700ef54 Downloading [==================================================>]      32B/32B
+2026-12-15T07:53:55.4218358Z  4f4fb700ef54 Verifying Checksum 
+2026-12-15T07:53:55.4218783Z  4f4fb700ef54 Download complete 
+2026-12-15T07:53:55.4219313Z  4f4fb700ef54 Downloading [==================================================>]      32B/32B
+2026-12-15T07:53:55.4219730Z  4f4fb700ef54 Verifying Checksum 
+2026-12-15T07:53:55.4220793Z  4f4fb700ef54 Download complete 
+2026-12-15T07:53:55.5193039Z  b73a351faf9e Downloading [============>                                      ]  22.98MB/90.08MB
+2026-12-15T07:53:55.5193535Z  b73a351faf9e Downloading [============>                                      ]  22.98MB/90.08MB
+2026-12-15T07:53:55.5268727Z  de44b265507a Extracting [==============================================>    ]  27.85MB/29.75MB
+2026-12-15T07:53:55.5269243Z  de44b265507a Extracting [==============================================>    ]  27.85MB/29.75MB
+2026-12-15T07:53:55.6205656Z  b73a351faf9e Downloading [==================>                                ]  33.09MB/90.08MB
+2026-12-15T07:53:55.6206494Z  b73a351faf9e Downloading [==================>                                ]  33.09MB/90.08MB
+2026-12-15T07:53:55.6354936Z  de44b265507a Extracting [==================================================>]  29.75MB/29.75MB
+2026-12-15T07:53:55.6355798Z  de44b265507a Extracting [==================================================>]  29.75MB/29.75MB
+2026-12-15T07:53:55.6683834Z  de44b265507a Pull complete 
+2026-12-15T07:53:55.6684182Z  de44b265507a Pull complete 
+2026-12-15T07:53:55.7330142Z  b73a351faf9e Downloading [==================>                                ]  33.62MB/90.08MB
+2026-12-15T07:53:55.7331085Z  b73a351faf9e Downloading [==================>                                ]  33.62MB/90.08MB
+2026-12-15T07:53:55.8046102Z  de44b265507a Already exists 
+2026-12-15T07:53:55.8058827Z  ae2feb52a586 Pulling fs layer 
+2026-12-15T07:53:55.8059115Z  a833422b45d2 Pulling fs layer 
+2026-12-15T07:53:55.8059341Z  29ebaf0b532a Pulling fs layer 
+2026-12-15T07:53:55.8059578Z  5c2a67ca5b13 Pulling fs layer 
+2026-12-15T07:53:55.8059957Z  d2c1d3874a91 Pulling fs layer 
+2026-12-15T07:53:55.8060155Z  d48f835f0d4d Pulling fs layer 
+2026-12-15T07:53:55.8060388Z  b73a351faf9e Pulling fs layer 
+2026-12-15T07:53:55.8060576Z  40b6055ed9f1 Pulling fs layer 
+2026-12-15T07:53:55.8060754Z  4f4fb700ef54 Pulling fs layer 
+2026-12-15T07:53:55.8060950Z  4f4fb700ef54 Download complete 
+2026-12-15T07:53:55.8061147Z  a833422b45d2 Download complete 
+2026-12-15T07:53:55.8061335Z  29ebaf0b532a Download complete 
+2026-12-15T07:53:55.8061519Z  d48f835f0d4d Download complete 
+2026-12-15T07:53:55.8061786Z  b73a351faf9e Downloading [==================>                                ]  33.62MB/90.08MB
+2026-12-15T07:53:55.8062074Z  40b6055ed9f1 Download complete 
+2026-12-15T07:53:55.8062259Z  5c2a67ca5b13 Download complete 
+2026-12-15T07:53:55.8062441Z  d2c1d3874a91 Download complete 
+2026-12-15T07:53:55.8391426Z  b73a351faf9e Downloading [==============================>                    ]  54.93MB/90.08MB
+2026-12-15T07:53:55.8391823Z  b73a351faf9e Downloading [==============================>                    ]  54.93MB/90.08MB
+2026-12-15T07:53:55.8392349Z  b73a351faf9e Downloading [==============================>                    ]  54.93MB/90.08MB
+2026-12-15T07:53:55.9241295Z  ae2feb52a586 Downloading [>                                                  ]    185kB/16.97MB
+2026-12-15T07:53:55.9241732Z  ae2feb52a586 Downloading [>                                                  ]    185kB/16.97MB
+2026-12-15T07:53:55.9242128Z  ae2feb52a586 Downloading [>                                                  ]    185kB/16.97MB
+2026-12-15T07:53:55.9405387Z  b73a351faf9e Downloading [====================================>              ]  65.09MB/90.08MB
+2026-12-15T07:53:55.9405881Z  b73a351faf9e Downloading [====================================>              ]  65.09MB/90.08MB
+2026-12-15T07:53:55.9406489Z  b73a351faf9e Downloading [====================================>              ]  65.09MB/90.08MB
+2026-12-15T07:53:55.9911594Z  ae2feb52a586 Verifying Checksum 
+2026-12-15T07:53:55.9911862Z  ae2feb52a586 Verifying Checksum 
+2026-12-15T07:53:55.9912106Z  ae2feb52a586 Verifying Checksum 
+2026-12-15T07:53:55.9912402Z  ae2feb52a586 Download complete 
+2026-12-15T07:53:55.9912669Z  ae2feb52a586 Download complete 
+2026-12-15T07:53:55.9912906Z  ae2feb52a586 Download complete 
+2026-12-15T07:53:55.9991283Z  ae2feb52a586 Extracting [>                                                  ]  196.6kB/16.97MB
+2026-12-15T07:53:55.9991834Z  ae2feb52a586 Extracting [>                                                  ]  196.6kB/16.97MB
+2026-12-15T07:53:55.9992263Z  ae2feb52a586 Extracting [>                                                  ]  196.6kB/16.97MB
+2026-12-15T07:53:56.0423427Z  b73a351faf9e Downloading [=====================================>             ]  67.75MB/90.08MB
+2026-12-15T07:53:56.0423873Z  b73a351faf9e Downloading [=====================================>             ]  67.75MB/90.08MB
+2026-12-15T07:53:56.0424278Z  b73a351faf9e Downloading [=====================================>             ]  67.75MB/90.08MB
+2026-12-15T07:53:56.1072182Z  ae2feb52a586 Extracting [========================>                          ]  8.454MB/16.97MB
+2026-12-15T07:53:56.1072865Z  ae2feb52a586 Extracting [========================>                          ]  8.454MB/16.97MB
+2026-12-15T07:53:56.1073604Z  ae2feb52a586 Extracting [========================>                          ]  8.454MB/16.97MB
+2026-12-15T07:53:56.1431563Z  b73a351faf9e Downloading [===============================================>   ]  85.35MB/90.08MB
+2026-12-15T07:53:56.1432544Z  b73a351faf9e Downloading [===============================================>   ]  85.35MB/90.08MB
+2026-12-15T07:53:56.1433235Z  b73a351faf9e Downloading [===============================================>   ]  85.35MB/90.08MB
+2026-12-15T07:53:56.1906852Z  b73a351faf9e Verifying Checksum 
+2026-12-15T07:53:56.1908245Z  b73a351faf9e Download complete 
+2026-12-15T07:53:56.1908528Z  b73a351faf9e Download complete 
+2026-12-15T07:53:56.1908786Z  b73a351faf9e Verifying Checksum 
+2026-12-15T07:53:56.1909009Z  b73a351faf9e Download complete 
+2026-12-15T07:53:56.2161719Z  ae2feb52a586 Extracting [==========================================>        ]  14.35MB/16.97MB
+2026-12-15T07:53:56.2162298Z  ae2feb52a586 Extracting [==========================================>        ]  14.35MB/16.97MB
+2026-12-15T07:53:56.2162823Z  ae2feb52a586 Extracting [==========================================>        ]  14.35MB/16.97MB
+2026-12-15T07:53:56.3226181Z  ae2feb52a586 Extracting [=================================================> ]  16.91MB/16.97MB
+2026-12-15T07:53:56.3226979Z  ae2feb52a586 Extracting [=================================================> ]  16.91MB/16.97MB
+2026-12-15T07:53:56.3227594Z  ae2feb52a586 Extracting [=================================================> ]  16.91MB/16.97MB
+2026-12-15T07:53:56.3290342Z  ae2feb52a586 Extracting [==================================================>]  16.97MB/16.97MB
+2026-12-15T07:53:56.3290761Z  ae2feb52a586 Extracting [==================================================>]  16.97MB/16.97MB
+2026-12-15T07:53:56.3291120Z  ae2feb52a586 Extracting [==================================================>]  16.97MB/16.97MB
+2026-12-15T07:53:56.3409187Z  ae2feb52a586 Pull complete 
+2026-12-15T07:53:56.3409578Z  ae2feb52a586 Pull complete 
+2026-12-15T07:53:56.3409992Z  ae2feb52a586 Pull complete 
+2026-12-15T07:53:56.3556924Z  a833422b45d2 Extracting [>                                                  ]  557.1kB/54.71MB
+2026-12-15T07:53:56.3557525Z  a833422b45d2 Extracting [>                                                  ]  557.1kB/54.71MB
+2026-12-15T07:53:56.4577886Z  a833422b45d2 Extracting [>                                                  ]  557.1kB/54.71MB
+2026-12-15T07:53:56.4578429Z  a833422b45d2 Extracting [==========>                                        ]  11.14MB/54.71MB
+2026-12-15T07:53:56.4579642Z  a833422b45d2 Extracting [==========>                                        ]  11.14MB/54.71MB
+2026-12-15T07:53:56.4580456Z  a833422b45d2 Extracting [==========>                                        ]  11.14MB/54.71MB
+2026-12-15T07:53:56.5587963Z  a833422b45d2 Extracting [======================>                            ]  24.51MB/54.71MB
+2026-12-15T07:53:56.5588778Z  a833422b45d2 Extracting [======================>                            ]  24.51MB/54.71MB
+2026-12-15T07:53:56.5589384Z  a833422b45d2 Extracting [======================>                            ]  24.51MB/54.71MB
+2026-12-15T07:53:56.6599218Z  a833422b45d2 Extracting [===============================>                   ]  33.98MB/54.71MB
+2026-12-15T07:53:56.6600273Z  a833422b45d2 Extracting [===============================>                   ]  33.98MB/54.71MB
+2026-12-15T07:53:56.6600729Z  a833422b45d2 Extracting [===============================>                   ]  33.98MB/54.71MB
+2026-12-15T07:53:56.7658986Z  a833422b45d2 Extracting [========================================>          ]  44.01MB/54.71MB
+2026-12-15T07:53:56.7659491Z  a833422b45d2 Extracting [========================================>          ]  44.01MB/54.71MB
+2026-12-15T07:53:56.7660047Z  a833422b45d2 Extracting [========================================>          ]  44.01MB/54.71MB
+2026-12-15T07:53:56.8759484Z  a833422b45d2 Extracting [=================================================> ]  54.59MB/54.71MB
+2026-12-15T07:53:56.8760605Z  a833422b45d2 Extracting [=================================================> ]  54.59MB/54.71MB
+2026-12-15T07:53:56.8761064Z  a833422b45d2 Extracting [=================================================> ]  54.59MB/54.71MB
+2026-12-15T07:53:56.8785998Z  a833422b45d2 Extracting [==================================================>]  54.71MB/54.71MB
+2026-12-15T07:53:56.8787050Z  a833422b45d2 Extracting [==================================================>]  54.71MB/54.71MB
+2026-12-15T07:53:56.8787862Z  a833422b45d2 Extracting [==================================================>]  54.71MB/54.71MB
+2026-12-15T07:53:56.8974731Z  a833422b45d2 Pull complete 
+2026-12-15T07:53:56.8974998Z  a833422b45d2 Pull complete 
+2026-12-15T07:53:56.8975205Z  a833422b45d2 Pull complete 
+2026-12-15T07:53:56.8980565Z  29ebaf0b532a Extracting [==================================================>]     128B/128B
+2026-12-15T07:53:56.8981114Z  29ebaf0b532a Extracting [==================================================>]     128B/128B
+2026-12-15T07:53:56.8982156Z  29ebaf0b532a Extracting [==================================================>]     128B/128B
+2026-12-15T07:53:56.8982718Z  29ebaf0b532a Extracting [==================================================>]     128B/128B
+2026-12-15T07:53:56.8983285Z  29ebaf0b532a Extracting [==================================================>]     128B/128B
+2026-12-15T07:53:56.8983870Z  29ebaf0b532a Extracting [==================================================>]     128B/128B
+2026-12-15T07:53:56.9025288Z  29ebaf0b532a Pull complete 
+2026-12-15T07:53:56.9025547Z  29ebaf0b532a Pull complete 
+2026-12-15T07:53:56.9025735Z  29ebaf0b532a Pull complete 
+2026-12-15T07:53:56.9031303Z  5c2a67ca5b13 Extracting [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:56.9032052Z  5c2a67ca5b13 Extracting [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:56.9032732Z  5c2a67ca5b13 Extracting [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:56.9034357Z  5c2a67ca5b13 Extracting [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:56.9034944Z  5c2a67ca5b13 Extracting [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:56.9036166Z  5c2a67ca5b13 Extracting [==================================================>]  2.308kB/2.308kB
+2026-12-15T07:53:56.9064423Z  5c2a67ca5b13 Pull complete 
+2026-12-15T07:53:56.9064699Z  5c2a67ca5b13 Pull complete 
+2026-12-15T07:53:56.9064927Z  5c2a67ca5b13 Pull complete 
+2026-12-15T07:53:56.9071027Z  d2c1d3874a91 Extracting [=======>                                           ]  32.77kB/228.6kB
+2026-12-15T07:53:56.9071833Z  d2c1d3874a91 Extracting [=======>                                           ]  32.77kB/228.6kB
+2026-12-15T07:53:56.9073183Z  d2c1d3874a91 Extracting [=======>                                           ]  32.77kB/228.6kB
+2026-12-15T07:53:56.9085463Z  d2c1d3874a91 Extracting [==================================================>]  228.6kB/228.6kB
+2026-12-15T07:53:56.9085974Z  d2c1d3874a91 Extracting [==================================================>]  228.6kB/228.6kB
+2026-12-15T07:53:56.9086427Z  d2c1d3874a91 Extracting [==================================================>]  228.6kB/228.6kB
+2026-12-15T07:53:56.9106888Z  d2c1d3874a91 Extracting [==================================================>]  228.6kB/228.6kB
+2026-12-15T07:53:56.9107399Z  d2c1d3874a91 Extracting [==================================================>]  228.6kB/228.6kB
+2026-12-15T07:53:56.9108463Z  d2c1d3874a91 Extracting [==================================================>]  228.6kB/228.6kB
+2026-12-15T07:53:56.9178629Z  d2c1d3874a91 Pull complete 
+2026-12-15T07:53:56.9179007Z  d2c1d3874a91 Pull complete 
+2026-12-15T07:53:56.9179279Z  d2c1d3874a91 Pull complete 
+2026-12-15T07:53:56.9188234Z  d48f835f0d4d Extracting [==================================================>]  2.032kB/2.032kB
+2026-12-15T07:53:56.9189079Z  d48f835f0d4d Extracting [==================================================>]  2.032kB/2.032kB
+2026-12-15T07:53:56.9189643Z  d48f835f0d4d Extracting [==================================================>]  2.032kB/2.032kB
+2026-12-15T07:53:56.9190351Z  d48f835f0d4d Extracting [==================================================>]  2.032kB/2.032kB
+2026-12-15T07:53:56.9190851Z  d48f835f0d4d Extracting [==================================================>]  2.032kB/2.032kB
+2026-12-15T07:53:56.9191399Z  d48f835f0d4d Extracting [==================================================>]  2.032kB/2.032kB
+2026-12-15T07:53:56.9234902Z  d48f835f0d4d Pull complete 
+2026-12-15T07:53:56.9235137Z  d48f835f0d4d Pull complete 
+2026-12-15T07:53:56.9235328Z  d48f835f0d4d Pull complete 
+2026-12-15T07:53:56.9371142Z  b73a351faf9e Extracting [>                                                  ]  557.1kB/90.08MB
+2026-12-15T07:53:56.9371911Z  b73a351faf9e Extracting [>                                                  ]  557.1kB/90.08MB
+2026-12-15T07:53:56.9372593Z  b73a351faf9e Extracting [>                                                  ]  557.1kB/90.08MB
+2026-12-15T07:53:57.0370612Z  b73a351faf9e Extracting [==============>                                    ]  25.62MB/90.08MB
+2026-12-15T07:53:57.0371750Z  b73a351faf9e Extracting [==============>                                    ]  25.62MB/90.08MB
+2026-12-15T07:53:57.0372524Z  b73a351faf9e Extracting [==============>                                    ]  25.62MB/90.08MB
+2026-12-15T07:53:57.1380528Z  b73a351faf9e Extracting [============================>                      ]  50.69MB/90.08MB
+2026-12-15T07:53:57.1381746Z  b73a351faf9e Extracting [============================>                      ]  50.69MB/90.08MB
+2026-12-15T07:53:57.1383038Z  b73a351faf9e Extracting [============================>                      ]  50.69MB/90.08MB
+2026-12-15T07:53:57.2388453Z  b73a351faf9e Extracting [=================================================> ]  88.57MB/90.08MB
+2026-12-15T07:53:57.2388977Z  b73a351faf9e Extracting [=================================================> ]  88.57MB/90.08MB
+2026-12-15T07:53:57.2389431Z  b73a351faf9e Extracting [=================================================> ]  88.57MB/90.08MB
+2026-12-15T07:53:57.2443254Z  b73a351faf9e Extracting [==================================================>]  90.08MB/90.08MB
+2026-12-15T07:53:57.2444241Z  b73a351faf9e Extracting [==================================================>]  90.08MB/90.08MB
+2026-12-15T07:53:57.2444848Z  b73a351faf9e Extracting [==================================================>]  90.08MB/90.08MB
+2026-12-15T07:53:57.2471130Z  b73a351faf9e Pull complete 
+2026-12-15T07:53:57.2471398Z  b73a351faf9e Pull complete 
+2026-12-15T07:53:57.2471582Z  b73a351faf9e Pull complete 
+2026-12-15T07:53:57.2478399Z  40b6055ed9f1 Extracting [==================================================>]  2.228kB/2.228kB
+2026-12-15T07:53:57.2479085Z  40b6055ed9f1 Extracting [==================================================>]  2.228kB/2.228kB
+2026-12-15T07:53:57.2479869Z  40b6055ed9f1 Extracting [==================================================>]  2.228kB/2.228kB
+2026-12-15T07:53:57.2480521Z  40b6055ed9f1 Extracting [==================================================>]  2.228kB/2.228kB
+2026-12-15T07:53:57.2481085Z  40b6055ed9f1 Extracting [==================================================>]  2.228kB/2.228kB
+2026-12-15T07:53:57.2481655Z  40b6055ed9f1 Extracting [==================================================>]  2.228kB/2.228kB
+2026-12-15T07:53:57.2515664Z  40b6055ed9f1 Pull complete 
+2026-12-15T07:53:57.2515900Z  40b6055ed9f1 Pull complete 
+2026-12-15T07:53:57.2516113Z  40b6055ed9f1 Pull complete 
+2026-12-15T07:53:57.2525714Z  4f4fb700ef54 Extracting [==================================================>]      32B/32B
+2026-12-15T07:53:57.2526186Z  4f4fb700ef54 Extracting [==================================================>]      32B/32B
+2026-12-15T07:53:57.2526653Z  4f4fb700ef54 Extracting [==================================================>]      32B/32B
+2026-12-15T07:53:57.2527332Z  4f4fb700ef54 Extracting [==================================================>]      32B/32B
+2026-12-15T07:53:57.2527762Z  4f4fb700ef54 Extracting [==================================================>]      32B/32B
+2026-12-15T07:53:57.2528136Z  4f4fb700ef54 Extracting [==================================================>]      32B/32B
+2026-12-15T07:53:57.2549058Z  4f4fb700ef54 Pull complete 
+2026-12-15T07:53:57.2549313Z  4f4fb700ef54 Pull complete 
+2026-12-15T07:53:57.2549523Z  4f4fb700ef54 Pull complete 
+2026-12-15T07:53:57.2605171Z  broker-init Pulled 
+2026-12-15T07:53:57.2613808Z  broker Pulled 
+2026-12-15T07:53:57.2614138Z  namesrv Pulled 
+2026-12-15T07:53:57.2629161Z  Network commerceflow-mq_default  Creating
+2026-12-15T07:53:57.2882880Z  Network commerceflow-mq_default  Created
+2026-12-15T07:53:57.2896870Z  Volume "commerceflow-mq_broker-data"  Creating
+2026-12-15T07:53:57.2904226Z  Volume "commerceflow-mq_broker-data"  Created
+2026-12-15T07:53:57.2907654Z  Container commerceflow-mq-namesrv-1  Creating
+2026-12-15T07:53:57.2907971Z  Container commerceflow-mq-broker-init-1  Creating
+2026-12-15T07:53:57.6313943Z  Container commerceflow-mq-broker-init-1  Created
+2026-12-15T07:53:57.6314335Z  Container commerceflow-mq-namesrv-1  Created
+2026-12-15T07:53:57.6314681Z  Container commerceflow-mq-broker-1  Creating
+2026-12-15T07:53:57.6388447Z  Container commerceflow-mq-broker-1  Created
+2026-12-15T07:53:57.6396516Z  Container commerceflow-mq-namesrv-1  Starting
+2026-12-15T07:53:57.6396795Z  Container commerceflow-mq-broker-init-1  Starting
+2026-12-15T07:53:57.7878631Z  Container commerceflow-mq-broker-init-1  Started
+2026-12-15T07:53:58.0227687Z  Container commerceflow-mq-namesrv-1  Started
+2026-12-15T07:53:58.0228036Z  Container commerceflow-mq-broker-init-1  Waiting
+2026-12-15T07:53:58.5241376Z  Container commerceflow-mq-broker-init-1  Exited
+2026-12-15T07:53:58.5267130Z  Container commerceflow-mq-broker-1  Starting
+2026-12-15T07:53:58.6532135Z  Container commerceflow-mq-broker-1  Started
+2026-12-15T07:53:58.9575228Z uid=3000(rocketmq) gid=3000(rocketmq) groups=3000(rocketmq)
+2026-12-15T07:53:58.9581993Z drwxr-x--- 2 rocketmq rocketmq 4096 Dec 15 07:53 /home/rocketmq/store
+2026-12-15T07:53:58.9583875Z store-writable
+2026-12-15T07:54:02.9230566Z org.apache.rocketmq.tools.command.SubCommandException: UpdateTopicSubCommand command failed
+2026-12-15T07:54:02.9231316Z 	at org.apache.rocketmq.tools.command.topic.UpdateTopicSubCommand.execute(UpdateTopicSubCommand.java:198)
+2026-12-15T07:54:02.9231966Z 	at org.apache.rocketmq.tools.command.MQAdminStartup.main0(MQAdminStartup.java:180)
+2026-12-15T07:54:02.9232492Z 	at org.apache.rocketmq.tools.command.MQAdminStartup.main(MQAdminStartup.java:130)
+2026-12-15T07:54:02.9233094Z Caused by: org.apache.rocketmq.remoting.exception.RemotingConnectException: connect to 127.0.0.1:10911 failed
+2026-12-15T07:54:02.9233790Z 	at org.apache.rocketmq.remoting.netty.NettyRemotingClient.invokeSync(NettyRemotingClient.java:572)
+2026-12-15T07:54:02.9234416Z 	at org.apache.rocketmq.client.impl.MQClientAPIImpl.createTopic(MQClientAPIImpl.java:441)
+2026-12-15T07:54:02.9235095Z 	at org.apache.rocketmq.tools.admin.DefaultMQAdminExtImpl.createAndUpdateTopicConfig(DefaultMQAdminExtImpl.java:276)
+2026-12-15T07:54:02.9235855Z 	at org.apache.rocketmq.tools.admin.DefaultMQAdminExt.createAndUpdateTopicConfig(DefaultMQAdminExt.java:202)
+2026-12-15T07:54:02.9236557Z 	at org.apache.rocketmq.tools.command.topic.UpdateTopicSubCommand.execute(UpdateTopicSubCommand.java:152)
+2026-12-15T07:54:02.9237008Z 	... 2 more
+2026-12-15T07:54:13.5532998Z create subscription group to 127.0.0.1:10911 success.
+2026-12-15T07:54:17.2794306Z SubscriptionGroupConfig{groupName=CommerceFlowProbeReaders, consumeEnable=true, consumeFromMinEnable=false, consumeBroadcastEnable=false, consumeMessageOrderly=false, retryQueueNums=1, retryMaxTimes=16, groupRetryPolicy=GroupRetryPolicy{type=CUSTOMIZED, exponentialRetryPolicy=null, customizedRetryPolicy=null}, brokerId=0, whichBrokerWhenConsumeSlowly=1, notifyConsumerIdsChangedEnable=true, groupSysFlag=0, consumeTimeoutMinute=15, subscriptionDataSet=null, attributes={}}{
+2026-12-15T07:54:17.2796361Z 	"brokerDatas":[
+2026-12-15T07:54:17.2796617Z 		{
+2026-12-15T07:54:17.2796822Z 			"brokerAddrs":{0:"127.0.0.1:10911"
+2026-12-15T07:54:17.2797076Z 			},
+2026-12-15T07:54:17.2797290Z 			"brokerName":"commerceflow-local",
+2026-12-15T07:54:17.2797562Z 			"cluster":"CommerceFlowLocal",
+2026-12-15T07:54:17.2797820Z 			"enableActingMaster":false
+2026-12-15T07:54:17.2798044Z 		}
+2026-12-15T07:54:17.2798222Z 	],
+2026-12-15T07:54:17.2798415Z 	"filterServerTable":{},
+2026-12-15T07:54:17.2798672Z 	"queueDatas":[
+2026-12-15T07:54:17.2798859Z 		{
+2026-12-15T07:54:17.2799059Z 			"brokerName":"commerceflow-local",
+2026-12-15T07:54:17.2799329Z 			"perm":6,
+2026-12-15T07:54:17.2799546Z 			"readQueueNums":1,
+2026-12-15T07:54:17.2799941Z 			"topicSysFlag":0,
+2026-12-15T07:54:17.2800167Z 			"writeQueueNums":1
+2026-12-15T07:54:17.2800369Z 		}
+2026-12-15T07:54:17.2800553Z 	]
+2026-12-15T07:54:17.2800720Z }
+2026-12-15T07:54:20.3569627Z broker-1   | 07:53:58,970 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.3.5-rocketmq
+2026-12-15T07:54:20.3571687Z broker-1   | 07:53:58,987 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.LoggerContext[default] - Found resource [/home/rocketmq/rocketmq-5.3.1/conf/rmq.broker.logback.xml] at [file:/home/rocketmq/rocketmq-5.3.1/conf/rmq.broker.logback.xml]
+2026-12-15T07:54:20.3573332Z broker-1   | 07:53:59,144 |-WARN in org.apache.rocketmq.logging.ch.qos.logback.classic.joran.action.LevelAction - <level> element is deprecated. Near [level] on line 700
+2026-12-15T07:54:20.3574731Z broker-1   | 07:53:59,144 |-WARN in org.apache.rocketmq.logging.ch.qos.logback.classic.joran.action.LevelAction - Please use "level" attribute within <logger> or <root> elements instead.
+2026-12-15T07:54:20.3581796Z broker-1   | 07:53:59,188 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.ConfigurationModelHandler - Registering a new ReconfigureOnChangeTask ReconfigureOnChangeTask(born:1797321239188)
+2026-12-15T07:54:20.3583044Z broker-1   | 07:53:59,188 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.ConfigurationModelHandler - Will scan for changes in [file:/home/rocketmq/rocketmq-5.3.1/conf/rmq.broker.logback.xml] 
+2026-12-15T07:54:20.3584206Z broker-1   | 07:53:59,188 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.ConfigurationModelHandler - Setting ReconfigureOnChangeTask scanning period to 30 seconds
+2026-12-15T07:54:20.3585600Z broker-1   | 07:53:59,192 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [DefaultSiftingAppender_inner]
+2026-12-15T07:54:20.3586772Z broker-1   | 07:53:59,192 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3587827Z namesrv-1  | OpenJDK 64-Bit Server VM warning: Using the DefNew young collector with the CMS collector is deprecated and will likely be removed in a future release
+2026-12-15T07:54:20.3588554Z namesrv-1  | OpenJDK 64-Bit Server VM warning: UseCMSCompactAtFullCollection is deprecated and will likely be removed in a future release.
+2026-12-15T07:54:20.3589063Z namesrv-1  | The Name Server boot success. serializeType=JSON, address 0.0.0.0:9876
+2026-12-15T07:54:20.3590794Z broker-1   | 07:53:59,203 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3592017Z broker-1   | 07:53:59,209 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [DefaultSiftingAppender]
+2026-12-15T07:54:20.3593169Z broker-1   | 07:53:59,209 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3594437Z broker-1   | 07:53:59,211 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [DefaultSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[DefaultSiftingAppender]
+2026-12-15T07:54:20.3595593Z broker-1   | 07:53:59,211 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[DefaultSiftingAppender] - Attaching appender named [DefaultSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3596443Z broker-1   | 07:53:59,211 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[DefaultSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3597362Z broker-1   | 07:53:59,211 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqBrokerSiftingAppender_inner]
+2026-12-15T07:54:20.3598476Z broker-1   | 07:53:59,211 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3599700Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3600982Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqBrokerSiftingAppender]
+2026-12-15T07:54:20.3602079Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3603408Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqBrokerSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqBrokerSiftingAppender]
+2026-12-15T07:54:20.3604676Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqBrokerSiftingAppender] - Attaching appender named [RocketmqBrokerSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3605597Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqBrokerSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3606480Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqProtectionSiftingAppender_inner]
+2026-12-15T07:54:20.3607556Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3608801Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3615544Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqProtectionSiftingAppender]
+2026-12-15T07:54:20.3616945Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3618450Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqProtectionSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqProtectionSiftingAppender]
+2026-12-15T07:54:20.3619985Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqProtectionSiftingAppender] - Attaching appender named [RocketmqProtectionSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3620957Z broker-1   | 07:53:59,212 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqProtectionSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3621894Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqWaterMarkSiftingAppender_inner]
+2026-12-15T07:54:20.3622954Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3624186Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3625267Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqWaterMarkSiftingAppender]
+2026-12-15T07:54:20.3626341Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3627720Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqWaterMarkSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqWaterMarkSiftingAppender]
+2026-12-15T07:54:20.3629012Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqWaterMarkSiftingAppender] - Attaching appender named [RocketmqWaterMarkSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3630117Z broker-1   | 07:53:59,213 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqWaterMarkSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3631013Z broker-1   | 07:53:59,214 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqRocksDBSiftingAppender_inner]
+2026-12-15T07:54:20.3632064Z broker-1   | 07:53:59,214 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3633303Z broker-1   | 07:53:59,214 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3634398Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqRocksDBSiftingAppender]
+2026-12-15T07:54:20.3635422Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3636837Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqRocksDBSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRocksDBSiftingAppender]
+2026-12-15T07:54:20.3638421Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRocksDBSiftingAppender] - Attaching appender named [RocketmqRocksDBSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3639634Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRocksDBSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3642280Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqStoreSiftingAppender_inner]
+2026-12-15T07:54:20.3643742Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3645444Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3646809Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqStoreSiftingAppender]
+2026-12-15T07:54:20.3647979Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3649550Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqStoreSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStoreSiftingAppender]
+2026-12-15T07:54:20.3651004Z broker-1   | 07:53:59,216 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStoreSiftingAppender] - Attaching appender named [RocketmqStoreSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3652004Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStoreSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3652949Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqTieredStoreSiftingAppender_inner]
+2026-12-15T07:54:20.3654070Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3655470Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3656610Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqTieredStoreSiftingAppender]
+2026-12-15T07:54:20.3657709Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3659174Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqTieredStoreSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTieredStoreSiftingAppender]
+2026-12-15T07:54:20.3660825Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTieredStoreSiftingAppender] - Attaching appender named [RocketmqTieredStoreSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3661960Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTieredStoreSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3662931Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqTrafficSiftingAppender_inner]
+2026-12-15T07:54:20.3664022Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3665351Z broker-1   | 07:53:59,219 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3666557Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqTrafficSiftingAppender]
+2026-12-15T07:54:20.3667622Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3669123Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqTrafficSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTrafficSiftingAppender]
+2026-12-15T07:54:20.3670627Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTrafficSiftingAppender] - Attaching appender named [RocketmqTrafficSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3671605Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTrafficSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3672550Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqRemotingSiftingAppender_inner]
+2026-12-15T07:54:20.3673689Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3675088Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3676431Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqRemotingSiftingAppender]
+2026-12-15T07:54:20.3677598Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3679118Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqRemotingSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRemotingSiftingAppender]
+2026-12-15T07:54:20.3681064Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRemotingSiftingAppender] - Attaching appender named [RocketmqRemotingSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3682323Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRemotingSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3683327Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqStoreErrorSiftingAppender_inner]
+2026-12-15T07:54:20.3684448Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3685771Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3687037Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqStoreErrorSiftingAppender]
+2026-12-15T07:54:20.3688575Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3690992Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqStoreErrorSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStoreErrorSiftingAppender]
+2026-12-15T07:54:20.3692892Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStoreErrorSiftingAppender] - Attaching appender named [RocketmqStoreErrorSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3693906Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStoreErrorSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3694806Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqTransactionSiftingAppender_inner]
+2026-12-15T07:54:20.3695947Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3697223Z broker-1   | 07:53:59,220 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3698402Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqTransactionSiftingAppender]
+2026-12-15T07:54:20.3699429Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3700956Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqTransactionSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTransactionSiftingAppender]
+2026-12-15T07:54:20.3702588Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTransactionSiftingAppender] - Attaching appender named [RocketmqTransactionSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3703916Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqTransactionSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3705188Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqRebalanceLockSiftingAppender_inner]
+2026-12-15T07:54:20.3706621Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3707969Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3709097Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqRebalanceLockSiftingAppender]
+2026-12-15T07:54:20.3711122Z broker-1   | 07:53:59,221 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3712461Z broker-1   | 07:53:59,223 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqRebalanceLockSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRebalanceLockSiftingAppender]
+2026-12-15T07:54:20.3713957Z broker-1   | 07:53:59,223 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRebalanceLockSiftingAppender] - Attaching appender named [RocketmqRebalanceLockSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3714932Z broker-1   | 07:53:59,223 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRebalanceLockSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3715804Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqFilterSiftingAppender_inner]
+2026-12-15T07:54:20.3716885Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3718117Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3719268Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqRebalanceLockSiftingAppender]
+2026-12-15T07:54:20.3720418Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3721710Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqFilterSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRebalanceLockSiftingAppender]
+2026-12-15T07:54:20.3723054Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRebalanceLockSiftingAppender] - Attaching appender named [RocketmqFilterSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3724025Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqRebalanceLockSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3724907Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqStatsSiftingAppender_inner]
+2026-12-15T07:54:20.3725934Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3727249Z broker-1   | 07:53:59,224 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3728330Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqStatsSiftingAppender]
+2026-12-15T07:54:20.3729343Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3730757Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqStatsSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStatsSiftingAppender]
+2026-12-15T07:54:20.3732046Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStatsSiftingAppender] - Attaching appender named [RocketmqStatsSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3732955Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqStatsSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3733827Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqCommercialSiftingAppender_inner]
+2026-12-15T07:54:20.3734888Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3736113Z broker-1   | 07:53:59,225 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3737222Z broker-1   | 07:53:59,226 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqCommercialSiftingAppender]
+2026-12-15T07:54:20.3738278Z broker-1   | 07:53:59,226 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3739592Z broker-1   | 07:53:59,226 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqCommercialSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqCommercialSiftingAppender]
+2026-12-15T07:54:20.3741062Z broker-1   | 07:53:59,226 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqCommercialSiftingAppender] - Attaching appender named [RocketmqCommercialSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3742170Z broker-1   | 07:53:59,226 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqCommercialSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3743047Z broker-1   | 07:53:59,226 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqPopSiftingAppender_inner]
+2026-12-15T07:54:20.3744097Z broker-1   | 07:53:59,226 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3745363Z broker-1   | 07:53:59,228 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3746556Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqPopSiftingAppender]
+2026-12-15T07:54:20.3747566Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3748875Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqPopSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqPopSiftingAppender]
+2026-12-15T07:54:20.3750259Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqPopSiftingAppender] - Attaching appender named [RocketmqPopSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3751181Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqPopSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3752036Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqColdCtrSiftingAppender]
+2026-12-15T07:54:20.3753084Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3754458Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3756085Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqBrokerMetricsSiftingAppender_inner]
+2026-12-15T07:54:20.3757628Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3759511Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3761361Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqBrokerMetricsSiftingAppender]
+2026-12-15T07:54:20.3763116Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3765010Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqBrokerMetricsSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqBrokerMetricsSiftingAppender]
+2026-12-15T07:54:20.3766767Z broker-1   | 07:53:59,229 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqBrokerMetricsSiftingAppender] - Attaching appender named [RocketmqBrokerMetricsSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3768006Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqBrokerMetricsSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3769322Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqAuthAuditSiftingAppender_inner]
+2026-12-15T07:54:20.3771182Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.SiftingAppender]
+2026-12-15T07:54:20.3773117Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.sift.MDCBasedDiscriminator] for [discriminator] property
+2026-12-15T07:54:20.3774869Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [RocketmqAuthAuditSiftingAppender]
+2026-12-15T07:54:20.3776647Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender]
+2026-12-15T07:54:20.3778734Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqAuthAuditSiftingAppender_inner] to org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqAuthAuditSiftingAppender]
+2026-12-15T07:54:20.3780928Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqAuthAuditSiftingAppender] - Attaching appender named [RocketmqAuthAuditSiftingAppender_inner] to AsyncAppender.
+2026-12-15T07:54:20.3782445Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.AsyncAppender[RocketmqAuthAuditSiftingAppender] - Setting discardingThreshold to 51
+2026-12-15T07:54:20.3783718Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [STDOUT]
+2026-12-15T07:54:20.3785252Z broker-1   | 07:53:59,230 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [org.apache.rocketmq.logging.ch.qos.logback.core.ConsoleAppender]
+2026-12-15T07:54:20.3787202Z broker-1   | 07:53:59,232 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [org.apache.rocketmq.logging.ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+2026-12-15T07:54:20.3788848Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqBroker] to INFO
+2026-12-15T07:54:20.3791290Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqBroker] to false
+2026-12-15T07:54:20.3792812Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqBrokerSiftingAppender] to Logger[RocketmqBroker]
+2026-12-15T07:54:20.3794170Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqProtection] to INFO
+2026-12-15T07:54:20.3795480Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqProtection] to false
+2026-12-15T07:54:20.3796907Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqProtectionSiftingAppender] to Logger[RocketmqProtection]
+2026-12-15T07:54:20.3798301Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqWaterMark] to INFO
+2026-12-15T07:54:20.3799632Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqWaterMark] to false
+2026-12-15T07:54:20.3801271Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqWaterMarkSiftingAppender] to Logger[RocketmqWaterMark]
+2026-12-15T07:54:20.3802741Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqCommon] to INFO
+2026-12-15T07:54:20.3804180Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqCommon] to false
+2026-12-15T07:54:20.3805590Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqBrokerSiftingAppender] to Logger[RocketmqCommon]
+2026-12-15T07:54:20.3806958Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqRocksDB] to INFO
+2026-12-15T07:54:20.3808231Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqRocksDB] to false
+2026-12-15T07:54:20.3809969Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqRocksDBSiftingAppender] to Logger[RocketmqRocksDB]
+2026-12-15T07:54:20.3811500Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqStore] to INFO
+2026-12-15T07:54:20.3812830Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqStore] to false
+2026-12-15T07:54:20.3814139Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqStoreSiftingAppender] to Logger[RocketmqStore]
+2026-12-15T07:54:20.3815087Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqStoreError] to INFO
+2026-12-15T07:54:20.3816276Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqStoreError] to false
+2026-12-15T07:54:20.3817846Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqStoreErrorSiftingAppender] to Logger[RocketmqStoreError]
+2026-12-15T07:54:20.3819316Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqTieredStore] to INFO
+2026-12-15T07:54:20.3820809Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqTieredStore] to false
+2026-12-15T07:54:20.3822373Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqTieredStoreSiftingAppender] to Logger[RocketmqTieredStore]
+2026-12-15T07:54:20.3823935Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqTransaction] to INFO
+2026-12-15T07:54:20.3825298Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqTransaction] to false
+2026-12-15T07:54:20.3826978Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqTransactionSiftingAppender] to Logger[RocketmqTransaction]
+2026-12-15T07:54:20.3828549Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqRebalanceLock] to INFO
+2026-12-15T07:54:20.3830127Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqRebalanceLock] to false
+2026-12-15T07:54:20.3831831Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqRebalanceLockSiftingAppender] to Logger[RocketmqRebalanceLock]
+2026-12-15T07:54:20.3833383Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqRemoting] to INFO
+2026-12-15T07:54:20.3834766Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqRemoting] to false
+2026-12-15T07:54:20.3836310Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqRemotingSiftingAppender] to Logger[RocketmqRemoting]
+2026-12-15T07:54:20.3837818Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqStats] to INFO
+2026-12-15T07:54:20.3839145Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqStats] to false
+2026-12-15T07:54:20.3840804Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqStatsSiftingAppender] to Logger[RocketmqStats]
+2026-12-15T07:54:20.3842239Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqCommercial] to INFO
+2026-12-15T07:54:20.3843545Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqCommercial] to false
+2026-12-15T07:54:20.3845036Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqCommercialSiftingAppender] to Logger[RocketmqCommercial]
+2026-12-15T07:54:20.3846558Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqConsole] to INFO
+2026-12-15T07:54:20.3847683Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqConsole] to false
+2026-12-15T07:54:20.3848744Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [STDOUT] to Logger[RocketmqConsole]
+2026-12-15T07:54:20.3849968Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqPop] to INFO
+2026-12-15T07:54:20.3850975Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqPop] to false
+2026-12-15T07:54:20.3852053Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqPopSiftingAppender] to Logger[RocketmqPop]
+2026-12-15T07:54:20.3853312Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqColdCtr] to false
+2026-12-15T07:54:20.3854475Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LevelModelHandler - RocketmqColdCtr level set to INFO
+2026-12-15T07:54:20.3855777Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqColdCtrSiftingAppender] to Logger[RocketmqColdCtr]
+2026-12-15T07:54:20.3857246Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqTraffic] to INFO
+2026-12-15T07:54:20.3858388Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqTraffic] to false
+2026-12-15T07:54:20.3859641Z broker-1   | 07:53:59,255 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqTrafficSiftingAppender] to Logger[RocketmqTraffic]
+2026-12-15T07:54:20.3860917Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [io.opentelemetry.exporter.logging.otlp.OtlpJsonLoggingMetricExporter] to INFO
+2026-12-15T07:54:20.3862112Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [io.opentelemetry.exporter.logging.otlp.OtlpJsonLoggingMetricExporter] to false
+2026-12-15T07:54:20.3863406Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqBrokerMetricsSiftingAppender] to Logger[io.opentelemetry.exporter.logging.otlp.OtlpJsonLoggingMetricExporter]
+2026-12-15T07:54:20.3864638Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [io.opentelemetry.exporter.logging.LoggingMetricExporter] to INFO
+2026-12-15T07:54:20.3865761Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [io.opentelemetry.exporter.logging.LoggingMetricExporter] to false
+2026-12-15T07:54:20.3867164Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqBrokerMetricsSiftingAppender] to Logger[io.opentelemetry.exporter.logging.LoggingMetricExporter]
+2026-12-15T07:54:20.3868326Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [RocketmqAuthAudit] to INFO
+2026-12-15T07:54:20.3869192Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [RocketmqAuthAudit] to false
+2026-12-15T07:54:20.3870291Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [RocketmqAuthAuditSiftingAppender] to Logger[RocketmqAuthAudit]
+2026-12-15T07:54:20.3871540Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+2026-12-15T07:54:20.3872498Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [DefaultSiftingAppender] to Logger[ROOT]
+2026-12-15T07:54:20.3873512Z broker-1   | 07:53:59,256 |-INFO in org.apache.rocketmq.logging.ch.qos.logback.core.model.processor.DefaultProcessor@44c8afef - End of configuration.
+2026-12-15T07:54:20.3874277Z broker-1   | 07:53:59,257 |-INFO in org.apache.rocketmq.common.logging.JoranConfiguratorExt@7b69c6ba - Registering current configuration as safe fallback point
+2026-12-15T07:54:20.3874739Z broker-1   | 
+2026-12-15T07:54:20.3875083Z broker-1   | The broker[commerceflow-local, 127.0.0.1:10911] boot success. serializeType=JSON and name server is namesrv:9876
+2026-12-15T07:54:20.4149715Z  commerceflow-mq-broker-1 copy commerceflow-mq-broker-1:/home/rocketmq/logs/rocketmqlogs/broker.log to .tools/ci/mq-broker.txt Copying
+2026-12-15T07:54:20.4172532Z  commerceflow-mq-broker-1 copy commerceflow-mq-broker-1:/home/rocketmq/logs/rocketmqlogs/broker.log to .tools/ci/mq-broker.txt Copied
+2026-12-15T07:54:20.4668901Z  commerceflow-mq-broker-1 copy commerceflow-mq-broker-1:/home/rocketmq/logs/rocketmqlogs/store.log to .tools/ci/mq-store.txt Copying
+2026-12-15T07:54:20.4678030Z  commerceflow-mq-broker-1 copy commerceflow-mq-broker-1:/home/rocketmq/logs/rocketmqlogs/store.log to .tools/ci/mq-store.txt Copied
+2026-12-15T07:54:20.4712069Z ==> .tools/ci/mq-broker.txt <==
+2026-12-15T07:54:20.4712710Z 2026-12-15 15:54:00 INFO main - Start service thread:StoreStatsService started:true lastThread:Thread[StoreStatsService,5,main]
+2026-12-15T07:54:20.4713465Z 2026-12-15 15:54:00 INFO main - Try to start service thread:DefaultAcceptSocketService started:false lastThread:null
+2026-12-15T07:54:20.4714068Z 2026-12-15 15:54:00 INFO main - Start service thread:DefaultAcceptSocketService started:true lastThread:Thread[DefaultAcceptSocketService,5,main]
+2026-12-15T07:54:20.4714662Z 2026-12-15 15:54:00 INFO main - Try to start service thread:GroupTransferService started:false lastThread:null
+2026-12-15T07:54:20.4715204Z 2026-12-15 15:54:00 INFO main - Start service thread:GroupTransferService started:true lastThread:Thread[GroupTransferService,5,main]
+2026-12-15T07:54:20.4715796Z 2026-12-15 15:54:00 INFO main - Try to start service thread:HAConnectionStateNotificationService started:false lastThread:null
+2026-12-15T07:54:20.4716469Z 2026-12-15 15:54:00 INFO main - Start service thread:HAConnectionStateNotificationService started:true lastThread:Thread[HAConnectionStateNotificationService,5,main]
+2026-12-15T07:54:20.4717175Z 2026-12-15 15:54:00 INFO main - Try to start service thread:org.apache.rocketmq.store.util.PerfCounter$Ticks started:false lastThread:null
+2026-12-15T07:54:20.4717936Z 2026-12-15 15:54:00 INFO main - Start service thread:org.apache.rocketmq.store.util.PerfCounter$Ticks started:true lastThread:Thread[org.apache.rocketmq.store.util.PerfCounter$Ticks,5,main]
+2026-12-15T07:54:20.4718621Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerEnqueueGetService started:false lastThread:null
+2026-12-15T07:54:20.4719311Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerEnqueueGetService started:true lastThread:Thread[TimerEnqueueGetService,5,main]
+2026-12-15T07:54:20.4720001Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerEnqueuePutService started:false lastThread:null
+2026-12-15T07:54:20.4720549Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerEnqueuePutService started:true lastThread:Thread[TimerEnqueuePutService,5,main]
+2026-12-15T07:54:20.4721092Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeueWarmService started:false lastThread:null
+2026-12-15T07:54:20.4721719Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeueWarmService started:true lastThread:Thread[TimerDequeueWarmService,5,main]
+2026-12-15T07:54:20.4722272Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeueGetService started:false lastThread:null
+2026-12-15T07:54:20.4722817Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeueGetService started:true lastThread:Thread[TimerDequeueGetService,5,main]
+2026-12-15T07:54:20.4723379Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeueGetMessageService started:false lastThread:null
+2026-12-15T07:54:20.4723984Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeueGetMessageService started:true lastThread:Thread[TimerDequeueGetMessageService,5,main]
+2026-12-15T07:54:20.4724594Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeueGetMessageService started:false lastThread:null
+2026-12-15T07:54:20.4725199Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeueGetMessageService started:true lastThread:Thread[TimerDequeueGetMessageService,5,main]
+2026-12-15T07:54:20.4725803Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeueGetMessageService started:false lastThread:null
+2026-12-15T07:54:20.4726451Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeueGetMessageService started:true lastThread:Thread[TimerDequeueGetMessageService,5,main]
+2026-12-15T07:54:20.4727042Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeuePutMessageService started:false lastThread:null
+2026-12-15T07:54:20.4727633Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeuePutMessageService started:true lastThread:Thread[TimerDequeuePutMessageService,5,main]
+2026-12-15T07:54:20.4728238Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeuePutMessageService started:false lastThread:null
+2026-12-15T07:54:20.4728883Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeuePutMessageService started:true lastThread:Thread[TimerDequeuePutMessageService,5,main]
+2026-12-15T07:54:20.4729526Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerDequeuePutMessageService started:false lastThread:null
+2026-12-15T07:54:20.4730355Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerDequeuePutMessageService started:true lastThread:Thread[TimerDequeuePutMessageService,5,main]
+2026-12-15T07:54:20.4731115Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TimerFlushService started:false lastThread:null
+2026-12-15T07:54:20.4731879Z 2026-12-15 15:54:00 INFO main - Start service thread:TimerFlushService started:true lastThread:Thread[TimerFlushService,5,main]
+2026-12-15T07:54:20.4732400Z 2026-12-15 15:54:00 INFO main - Try to start service thread:NettyEventExecutor started:false lastThread:null
+2026-12-15T07:54:20.4732906Z 2026-12-15 15:54:00 INFO main - Start service thread:NettyEventExecutor started:true lastThread:Thread[NettyEventExecutor,5,main]
+2026-12-15T07:54:20.4733409Z 2026-12-15 15:54:00 INFO main - Try to start service thread:NettyEventExecutor started:false lastThread:null
+2026-12-15T07:54:20.4733920Z 2026-12-15 15:54:00 INFO main - Start service thread:NettyEventExecutor started:true lastThread:Thread[NettyEventExecutor,5,main]
+2026-12-15T07:54:20.4734439Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopLongPollingService started:false lastThread:null
+2026-12-15T07:54:20.4735086Z 2026-12-15 15:54:00 INFO main - Start service thread:PopLongPollingService started:true lastThread:Thread[PopLongPollingService,5,main]
+2026-12-15T07:54:20.4735699Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopBufferMergeService started:false lastThread:null
+2026-12-15T07:54:20.4736267Z 2026-12-15 15:54:00 INFO main - Start service thread:PopBufferMergeService started:true lastThread:Thread[PopBufferMergeService,5,main]
+2026-12-15T07:54:20.4736807Z 2026-12-15 15:54:00 INFO main - Try to start service thread:QueueLockManager started:false lastThread:null
+2026-12-15T07:54:20.4737370Z 2026-12-15 15:54:00 INFO main - Start service thread:QueueLockManager started:true lastThread:Thread[QueueLockManager,5,main]
+2026-12-15T07:54:20.4737934Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_0 started:false lastThread:null
+2026-12-15T07:54:20.4738446Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_0 started:true lastThread:Thread[PopReviveService_0,5,main]
+2026-12-15T07:54:20.4739035Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_1 started:false lastThread:null
+2026-12-15T07:54:20.4739583Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_1 started:true lastThread:Thread[PopReviveService_1,5,main]
+2026-12-15T07:54:20.4740391Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_2 started:false lastThread:null
+2026-12-15T07:54:20.4740988Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_2 started:true lastThread:Thread[PopReviveService_2,5,main]
+2026-12-15T07:54:20.4741486Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_3 started:false lastThread:null
+2026-12-15T07:54:20.4742082Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_3 started:true lastThread:Thread[PopReviveService_3,5,main]
+2026-12-15T07:54:20.4742653Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_4 started:false lastThread:null
+2026-12-15T07:54:20.4743164Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_4 started:true lastThread:Thread[PopReviveService_4,5,main]
+2026-12-15T07:54:20.4743706Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_5 started:false lastThread:null
+2026-12-15T07:54:20.4744251Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_5 started:true lastThread:Thread[PopReviveService_5,5,main]
+2026-12-15T07:54:20.4744788Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_6 started:false lastThread:null
+2026-12-15T07:54:20.4745284Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_6 started:true lastThread:Thread[PopReviveService_6,5,main]
+2026-12-15T07:54:20.4745827Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopReviveService_7 started:false lastThread:null
+2026-12-15T07:54:20.4746378Z 2026-12-15 15:54:00 INFO main - Start service thread:PopReviveService_7 started:true lastThread:Thread[PopReviveService_7,5,main]
+2026-12-15T07:54:20.4746983Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PopLongPollingService started:false lastThread:null
+2026-12-15T07:54:20.4747547Z 2026-12-15 15:54:00 INFO main - Start service thread:PopLongPollingService started:true lastThread:Thread[PopLongPollingService,5,main]
+2026-12-15T07:54:20.4748157Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TopicQueueMappingCleanService started:false lastThread:null
+2026-12-15T07:54:20.4748812Z 2026-12-15 15:54:00 INFO main - Start service thread:TopicQueueMappingCleanService started:true lastThread:Thread[TopicQueueMappingCleanService,5,main]
+2026-12-15T07:54:20.4749418Z 2026-12-15 15:54:00 INFO main - Try to start service thread:FileWatchService started:false lastThread:null
+2026-12-15T07:54:20.4750146Z 2026-12-15 15:54:00 INFO TopicQueueMappingCleanService - Start topic queue mapping clean service thread!
+2026-12-15T07:54:20.4750756Z 2026-12-15 15:54:00 INFO main - Start service thread:FileWatchService started:true lastThread:Thread[FileWatchService,5,main]
+2026-12-15T07:54:20.4751269Z 2026-12-15 15:54:00 INFO main - Try to start service thread:PullRequestHoldService started:false lastThread:null
+2026-12-15T07:54:20.4751856Z 2026-12-15 15:54:00 INFO main - Start service thread:PullRequestHoldService started:true lastThread:Thread[PullRequestHoldService,5,main]
+2026-12-15T07:54:20.4752379Z 2026-12-15 15:54:00 INFO FileWatchService - FileWatchService service started
+2026-12-15T07:54:20.4752737Z 2026-12-15 15:54:00 INFO PullRequestHoldService - PullRequestHoldService service started
+2026-12-15T07:54:20.4753234Z 2026-12-15 15:54:00 INFO main - Try to start service thread:BroadcastOffsetManager started:false lastThread:null
+2026-12-15T07:54:20.4753857Z 2026-12-15 15:54:00 INFO main - Start service thread:BroadcastOffsetManager started:true lastThread:Thread[BroadcastOffsetManager,5,main]
+2026-12-15T07:54:20.4754472Z 2026-12-15 15:54:00 INFO main - Try to start service thread:ColdDataPullRequestHoldService started:false lastThread:null
+2026-12-15T07:54:20.4755120Z 2026-12-15 15:54:00 INFO main - Start service thread:ColdDataPullRequestHoldService started:true lastThread:Thread[ColdDataPullRequestHoldService,5,main]
+2026-12-15T07:54:20.4755709Z 2026-12-15 15:54:00 INFO main - Try to start service thread:ColdDataCgCtrService started:false lastThread:null
+2026-12-15T07:54:20.4756279Z 2026-12-15 15:54:00 INFO main - Start service thread:ColdDataCgCtrService started:true lastThread:Thread[ColdDataCgCtrService,5,main]
+2026-12-15T07:54:20.4756794Z 2026-12-15 15:54:00 INFO main - ScheduleServiceStatus changed to true
+2026-12-15T07:54:20.4757216Z 2026-12-15 15:54:00 INFO main - TransactionCheckService status changed to true
+2026-12-15T07:54:20.4757845Z 2026-12-15 15:54:00 INFO main - Try to start service thread:TransactionalMessageCheckService started:false lastThread:null
+2026-12-15T07:54:20.4758765Z 2026-12-15 15:54:00 INFO main - Start service thread:TransactionalMessageCheckService started:true lastThread:Thread[TransactionalMessageCheckService,5,main]
+2026-12-15T07:54:20.4759451Z 2026-12-15 15:54:00 INFO main - Set PopReviveService Status to true
+2026-12-15T07:54:20.4760242Z 2026-12-15 15:54:00 INFO main - The broker[commerceflow-local, 127.0.0.1:10911] boot success. serializeType=JSON and name server is namesrv:9876
+2026-12-15T07:54:20.4761169Z 2026-12-15 15:54:07 INFO AdminBrokerThread_1 - Broker receive request to update or create topic=CommerceFlowProbe, caller address=127.0.0.1:33568
+2026-12-15T07:54:20.4761884Z 2026-12-15 15:54:07 INFO AdminBrokerThread_1 - add: {}, update: {}, delete: {}
+2026-12-15T07:54:20.4762896Z 2026-12-15 15:54:07 INFO AdminBrokerThread_1 - create new topic [TopicConfig [topicName=CommerceFlowProbe, readQueueNums=1, writeQueueNums=1, perm=RW-, topicFilterType=SINGLE_TAG, topicSysFlag=0, order=false, attributes={}]]
+2026-12-15T07:54:20.4764054Z 2026-12-15 15:54:07 ERROR brokerOutApi_thread_1 - Failed to register current broker to name server. TargetHost=namesrv:9876
+2026-12-15T07:54:20.4764868Z org.apache.rocketmq.client.exception.MQBrokerException: CODE: 1  DESC: register broker failed BROKER: 127.0.0.1:10911
+2026-12-15T07:54:20.4765651Z For more information, please visit the url, https://rocketmq.apache.org/docs/bestPractice/06FAQ
+2026-12-15T07:54:20.4766290Z 	at org.apache.rocketmq.broker.out.BrokerOuterAPI.registerBroker(BrokerOuterAPI.java:591)
+2026-12-15T07:54:20.4766799Z 	at org.apache.rocketmq.broker.out.BrokerOuterAPI.access$200(BrokerOuterAPI.java:152)
+2026-12-15T07:54:20.4767371Z 	at org.apache.rocketmq.broker.out.BrokerOuterAPI$3.run0(BrokerOuterAPI.java:528)
+2026-12-15T07:54:20.4767958Z 	at org.apache.rocketmq.common.AbstractBrokerRunnable.run(AbstractBrokerRunnable.java:43)
+2026-12-15T07:54:20.4768477Z 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+2026-12-15T07:54:20.4768928Z 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+2026-12-15T07:54:20.4769290Z 	at java.lang.Thread.run(Thread.java:750)
+2026-12-15T07:54:20.4769958Z 2026-12-15 15:54:07 INFO AdminBrokerThread_1 - executionTime of create topic:CommerceFlowProbe is 95 ms
+2026-12-15T07:54:20.4770444Z 2026-12-15 15:54:10 INFO BrokerControllerScheduledThread1 - Dispatch task fall behind commit log 0bytes
+2026-12-15T07:54:20.4771004Z 2026-12-15 15:54:10 INFO brokerOutApi_thread_2 - Registering current broker to name server completed. TargetHost=namesrv:9876
+2026-12-15T07:54:20.4771584Z 2026-12-15 15:54:13 INFO AdminBrokerThread_2 - AdminBrokerProcessor#updateAndCreateSubscriptionGroup called by 127.0.0.1:33578
+2026-12-15T07:54:20.4772039Z 2026-12-15 15:54:13 INFO AdminBrokerThread_2 - add: {}, update: {}, delete: {}
+2026-12-15T07:54:20.4773738Z 2026-12-15 15:54:13 INFO AdminBrokerThread_2 - create new subscription group, SubscriptionGroupConfig{groupName=CommerceFlowProbeReaders, consumeEnable=true, consumeFromMinEnable=false, consumeBroadcastEnable=false, consumeMessageOrderly=false, retryQueueNums=1, retryMaxTimes=16, groupRetryPolicy=GroupRetryPolicy{type=CUSTOMIZED, exponentialRetryPolicy=null, customizedRetryPolicy=null}, brokerId=0, whichBrokerWhenConsumeSlowly=1, notifyConsumerIdsChangedEnable=true, groupSysFlag=0, consumeTimeoutMinute=15, subscriptionDataSet=null, attributes={}}
+2026-12-15T07:54:20.4776292Z 2026-12-15 15:54:13 INFO AdminBrokerThread_2 - executionTime of create subscriptionGroup:CommerceFlowProbeReaders is 11 ms
+2026-12-15T07:54:20.4776758Z 
+2026-12-15T07:54:20.4776870Z ==> .tools/ci/mq-store.txt <==
+2026-12-15T07:54:20.4777224Z 2026-12-15 15:53:59 WARN main - Load default HA Service: DefaultHAService
+2026-12-15T07:54:20.4777637Z 2026-12-15 15:53:59 INFO main - /home/rocketmq/store/commitlog mkdir OK
+2026-12-15T07:54:20.4778048Z 2026-12-15 15:53:59 INFO main - /home/rocketmq/store/consumequeue mkdir OK
+2026-12-15T07:54:20.4778548Z 2026-12-15 15:53:59 INFO main - /home/rocketmq/store/config mkdir OK
+2026-12-15T07:54:20.4779043Z 2026-12-15 15:53:59 INFO main - timer checkpoint file not exists, /home/rocketmq/store/config/timercheck
+2026-12-15T07:54:20.4779608Z 2026-12-15 15:53:59 INFO main - last shutdown normally, store path root dir: /home/rocketmq/store
+2026-12-15T07:54:20.4780189Z 2026-12-15 15:53:59 INFO main - load commit log OK
+2026-12-15T07:54:20.4780463Z 2026-12-15 15:53:59 INFO main - load SimpleCQ all over, OK
+2026-12-15T07:54:20.4780743Z 2026-12-15 15:53:59 INFO main - load BatchCQ all over, OK
+2026-12-15T07:54:20.4781371Z 2026-12-15 15:53:59 INFO main - compactionStore /home/rocketmq/store/compaction/compactionLog:/home/rocketmq/store/compaction/compactionCq load completed.
+2026-12-15T07:54:20.4781979Z 2026-12-15 15:53:59 INFO main - loop to scan all topicConfig with fixed delay 30000ms
+2026-12-15T07:54:20.4782363Z 2026-12-15 15:53:59 INFO main - store checkpoint file not exists, /home/rocketmq/store/checkpoint
+2026-12-15T07:54:20.4782727Z 2026-12-15 15:53:59 INFO main - message store recover mode: normal
+2026-12-15T07:54:20.4783125Z 2026-12-15 15:53:59 WARN main - The commitlog files are deleted, and delete the consume queue files
+2026-12-15T07:54:20.4783685Z 2026-12-15 15:53:59 INFO main - message store recover total cost: 0 ms, recoverConsumeQueue: 0 ms, recoverCommitLog: 0 ms, recoverOffsetTable: 0 ms
+2026-12-15T07:54:20.4784184Z 2026-12-15 15:53:59 INFO main - message store recover end, and the max phy offset = 0
+2026-12-15T07:54:20.4784510Z 2026-12-15 15:53:59 INFO main - load over, and the max phy offset = 0
+2026-12-15T07:54:20.4784818Z 2026-12-15 15:53:59 INFO main - Begin to recover timerLog offset:0 check:true
+2026-12-15T07:54:20.4785297Z 2026-12-15 15:53:59 INFO main - Timer recover ok currReadTimerMs:1796716499000 currQueueOffset:0 checkQueueOffset:0 processOffset:0
+2026-12-15T07:54:20.4785809Z 2026-12-15 15:54:00 INFO AllocateMappedFileService - AllocateMappedFileService service started
+2026-12-15T07:54:20.4786232Z 2026-12-15 15:54:00 INFO ReputMessageService - ReputMessageService service started
+2026-12-15T07:54:20.4786727Z 2026-12-15 15:54:00 INFO FlushConsumeQueueService - FlushConsumeQueueService service started
+2026-12-15T07:54:20.4787278Z 2026-12-15 15:54:00 INFO main - start commitLog successfully. storeRoot: /home/rocketmq/store
+2026-12-15T07:54:20.4787707Z 2026-12-15 15:54:00 INFO FlushRealTimeService - FlushRealTimeService service started
+2026-12-15T07:54:20.4788102Z 2026-12-15 15:54:00 INFO ColdDataCheckService - ColdDataCheckService service started
+2026-12-15T07:54:20.4788474Z 2026-12-15 15:54:00 INFO main - Default ConsumeQueueStore start!
+2026-12-15T07:54:20.4788798Z 2026-12-15 15:54:00 INFO StoreStatsService - StoreStatsService service started
+2026-12-15T07:54:20.4789188Z 2026-12-15 15:54:00 INFO DefaultAcceptSocketService - DefaultAcceptSocketService service started
+2026-12-15T07:54:20.4789633Z 2026-12-15 15:54:00 INFO GroupTransferService - GroupTransferService service started
+2026-12-15T07:54:20.4790464Z 2026-12-15 15:54:00 INFO HAConnectionStateNotificationService - HAConnectionStateNotificationService service started
+2026-12-15T07:54:20.4791002Z 2026-12-15 15:54:00 INFO main - /home/rocketmq/store/abort create OK
+2026-12-15T07:54:20.4791600Z 2026-12-15 15:54:00 INFO org.apache.rocketmq.store.util.PerfCounter$Ticks - org.apache.rocketmq.store.util.PerfCounter$Ticks get started
+2026-12-15T07:54:20.4792353Z 2026-12-15 15:54:00 INFO TimerEnqueueGetService - TimerEnqueueGetService service start
+2026-12-15T07:54:20.4792748Z 2026-12-15 15:54:00 INFO TimerEnqueuePutService - TimerEnqueuePutService service start
+2026-12-15T07:54:20.4793132Z 2026-12-15 15:54:00 INFO TimerDequeueWarmService - TimerDequeueWarmService service start
+2026-12-15T07:54:20.4793524Z 2026-12-15 15:54:00 INFO TimerDequeueGetService - TimerDequeueGetService service start
+2026-12-15T07:54:20.4793995Z 2026-12-15 15:54:00 INFO TimerDequeueGetMessageService - TimerDequeueGetMessageService service start
+2026-12-15T07:54:20.4794528Z 2026-12-15 15:54:00 INFO TimerDequeueGetMessageService - TimerDequeueGetMessageService service start
+2026-12-15T07:54:20.4794981Z 2026-12-15 15:54:00 INFO TimerDequeueGetMessageService - TimerDequeueGetMessageService service start
+2026-12-15T07:54:20.4795437Z 2026-12-15 15:54:00 INFO TimerDequeuePutMessageService - TimerDequeuePutMessageService service start
+2026-12-15T07:54:20.4795895Z 2026-12-15 15:54:00 INFO TimerDequeuePutMessageService - TimerDequeuePutMessageService service start
+2026-12-15T07:54:20.4796344Z 2026-12-15 15:54:00 INFO TimerDequeuePutMessageService - TimerDequeuePutMessageService service start
+2026-12-15T07:54:20.4796742Z 2026-12-15 15:54:00 INFO TimerFlushService - TimerFlushService service start
+2026-12-15T07:54:20.4797118Z 2026-12-15 15:54:00 INFO main - Timer start ok currReadTimerMs:[2026-12-08 07:54:59.0] queueOffset:[0]
+2026-12-15T07:54:20.4797995Z 2026-12-15 15:54:10 INFO TimerFlushService - [ASYNC_MASTER]Timer progress-check commitRead:[12-15 07:54:10] currRead:[12-15 07:54:10] currWrite:[12-15 07:54:10] readBehind:0 currReadOffset:0 offsetBehind:0 behindMaster:0 enqPutQueue:0 deqGetQueue:0 deqPutQueue:0 allCongestNum:0 enqExpiredStoreTime:01-01 00:00:00
+2026-12-15T07:54:20.4799348Z 2026-12-15 15:54:10 INFO FlushRealTimeService - PERF_COUNTER_FLUSH_DATA_TIME_MS[2026-12-15 07:54:10.802] num:21 cost:10002 tps:2.1096 min:0 max:1 tp50:0 tp80:0 tp90:0 tp99:1 tp999:1 0_1:21 2_5:0 6_10:0 11_50:0 51_100:0 101_500:0 501_999:0 1000_:0
+2026-12-15T07:54:20.5200467Z  Container commerceflow-mq-broker-1  Stopping
+2026-12-15T07:54:30.6241679Z  Container commerceflow-mq-broker-1  Stopped
+2026-12-15T07:54:30.6242218Z  Container commerceflow-mq-broker-1  Removing
+2026-12-15T07:54:30.6266204Z  Container commerceflow-mq-broker-1  Removed
+2026-12-15T07:54:30.6266991Z  Container commerceflow-mq-broker-init-1  Stopping
+2026-12-15T07:54:30.6267638Z  Container commerceflow-mq-namesrv-1  Stopping
+2026-12-15T07:54:30.6269494Z  Container commerceflow-mq-broker-init-1  Stopped
+2026-12-15T07:54:30.6270127Z  Container commerceflow-mq-broker-init-1  Removing
+2026-12-15T07:54:30.6305893Z  Container commerceflow-mq-broker-init-1  Removed
+2026-12-15T07:54:40.7282383Z  Container commerceflow-mq-namesrv-1  Stopped
+2026-12-15T07:54:40.7284278Z  Container commerceflow-mq-namesrv-1  Removing
+2026-12-15T07:54:40.7306441Z  Container commerceflow-mq-namesrv-1  Removed
+2026-12-15T07:54:40.7313022Z  Network commerceflow-mq_default  Removing
+2026-12-15T07:54:40.8248356Z  Network commerceflow-mq_default  Removed
+2026-12-15T07:54:40.8295077Z ##[group]Run for attempt in 1 2 3; do
+2026-12-15T07:54:40.8295324Z [36;1mfor attempt in 1 2 3; do[0m
+2026-12-15T07:54:40.8295537Z [36;1m  if bash ./mvnw -v; then exit 0; fi[0m
+2026-12-15T07:54:40.8295772Z [36;1m  if [ "$attempt" -lt 3 ]; then sleep 3; fi[0m
+2026-12-15T07:54:40.8296000Z [36;1mdone[0m
+2026-12-15T07:54:40.8296148Z [36;1mexit 1[0m
+2026-12-15T07:54:40.8324692Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T07:54:40.8324955Z env:
+2026-12-15T07:54:40.8325192Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:54:40.8325542Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:54:40.8325811Z ##[endgroup]
+2026-12-15T07:54:40.9975677Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip
+2026-12-15T07:54:44.1198780Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip
+2026-12-15T07:54:47.2441179Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip
+2026-12-15T07:54:47.2456504Z ##[error]Process completed with exit code 1.
+2026-12-15T07:54:47.2505951Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-15T07:54:47.2506239Z with:
+2026-12-15T07:54:47.2506394Z   name: integration-reports
+2026-12-15T07:54:47.2506887Z   path: backend/**/target/failsafe-reports/
+backend/**/target/surefire-reports/
+.tools/ci/*.txt
+
+2026-12-15T07:54:47.2507213Z   if-no-files-found: warn
+2026-12-15T07:54:47.2507382Z   retention-days: 7
+2026-12-15T07:54:47.2507543Z   compression-level: 6
+2026-12-15T07:54:47.2507706Z   overwrite: false
+2026-12-15T07:54:47.2507875Z   include-hidden-files: false
+2026-12-15T07:54:47.2508047Z env:
+2026-12-15T07:54:47.2508266Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:54:47.2508615Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:54:47.2508883Z ##[endgroup]
+2026-12-15T07:54:47.3755120Z (node:3919) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:54:47.3755756Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:54:47.4375054Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-15T07:54:47.4376578Z The least common ancestor is /home/runner/work/trade-java/trade-java. This will be the root directory of the artifact
+2026-12-15T07:54:47.4377643Z With the provided path, there will be 5 files uploaded
+2026-12-15T07:54:47.4380317Z Artifact name is valid!
+2026-12-15T07:54:47.4380615Z Root directory input is valid!
+2026-12-15T07:54:47.7141287Z Beginning upload of artifact content to blob storage
+2026-12-15T07:54:47.7341576Z (node:3919) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T07:54:47.7814224Z Uploaded bytes 9564
+2026-12-15T07:54:47.8026221Z Finished uploading artifact content to blob storage!
+2026-12-15T07:54:47.8026939Z SHA256 digest of uploaded artifact zip is b5372cba7f233ce3e0c4cb4a01a7a10bdfcc8a060bea65952217f0192dba5079
+2026-12-15T07:54:47.8030771Z Finalizing artifact upload
+2026-12-15T07:54:48.1299136Z Artifact integration-reports.zip successfully finalized. Artifact ID 16856178446
+2026-12-15T07:54:48.1299706Z Artifact integration-reports has been successfully uploaded! Final size is 9564 bytes. Artifact ID is 16856178446
+2026-12-15T07:54:48.1302876Z Artifact download URL: https://github.com/JoeyXXia/trade-java/actions/runs/49491958768/artifacts/16856178446
+2026-12-15T07:54:48.1432960Z Post job cleanup.
+2026-12-15T07:54:48.2414834Z (node:3932) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:54:48.2415445Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:54:48.2551367Z Post job cleanup.
+2026-12-15T07:54:48.3194182Z [command]/usr/bin/git version
+2026-12-15T07:54:48.3220387Z git version 2.56.1
+2026-12-15T07:54:48.3243536Z Temporarily overriding HOME='/home/runner/work/_temp/5842f7dd-050b-4ee6-b6b8-fdc11ca84aaa' before making global git config changes
+2026-12-15T07:54:48.3244537Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T07:54:48.3246046Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/trade-java/trade-java
+2026-12-15T07:54:48.3278310Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T07:54:48.3300658Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T07:54:48.3459692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T07:54:48.3484775Z http.https://github.com/.extraheader
+2026-12-15T07:54:48.3497176Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T07:54:48.3522150Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T07:54:48.3767181Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T07:54:48.3806257Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T07:54:48.4163455Z Cleaning up orphan processes
+2026-12-15T07:54:48.4433573Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
