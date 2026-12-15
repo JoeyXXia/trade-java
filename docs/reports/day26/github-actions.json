@@ -1,0 +1,82 @@
+{
+  "runId": 49497531831,
+  "attempt": 1,
+  "sourceCommit": "3046c2a5cb6b28cc21c2a8a12a13f004fb415ec1",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/49497531831",
+  "status": "completed",
+  "conclusion": "success",
+  "updatedAt": "2026-12-15T08:44:58Z",
+  "jobs": [
+    {
+      "id": 152379279129,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-152379279129.txt"
+    },
+    {
+      "id": 152379850918,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-152379850918.txt"
+    }
+  ],
+  "rounds": [
+    {
+      "tradeIT": 128,
+      "providerIT": 8,
+      "ordinaryTrade": 5,
+      "ordinaryProvider": 2,
+      "duration": "07:44 min",
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "tradeIT": 128,
+      "providerIT": 8,
+      "ordinaryTrade": 5,
+      "ordinaryProvider": 2,
+      "duration": "07:27 min",
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "verified": {
+    "trade128Rounds": 2,
+    "provider8Rounds": 2,
+    "scan6Rounds": 2,
+    "closure8Rounds": 2,
+    "buildSuccess": 2,
+    "markers": {
+      "BUSINESS": 2,
+      "CLAIM": 2,
+      "RESTART": 2,
+      "CRASH": 2,
+      "BOUNDARY": 2,
+      "AUDIT": 2,
+      "TIMEZONE": 2
+    }
+  },
+  "timezoneLegacyDeltaSeconds": [
+    -28799,
+    -28799
+  ],
+  "checks": {
+    "ordinaryTrade": 5,
+    "ordinaryProvider": 2,
+    "frontendTestFiles": 9,
+    "frontendTests": 27,
+    "frontendBuild": "success",
+    "npmAuditHighGate": "success",
+    "moderateVulnerabilities": 4
+  },
+  "limits": [
+    "Two rounds repeat the same 128 Trade tests (7 new Day26 tests), not 256 new tests",
+    "This run verifies source 3046c2a; a later report-only closure commit is distinct",
+    "Local pre-timezone full run is separately recorded, not final-source full verification",
+    "Two coordinators are logical instances, not two deployed JVMs; Error injection is not a JVM kill; late local finish is not a paused TCP RPC"
+  ]
+}

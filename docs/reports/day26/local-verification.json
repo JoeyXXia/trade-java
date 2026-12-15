@@ -1,0 +1,67 @@
+{
+  "firstTargeted": {
+    "meaning": "Pre-startup-validation and pre-timezone snapshot",
+    "failures": 0,
+    "errors": 0,
+    "finished": "2026-12-15T16:04:31+08:00",
+    "skips": 0,
+    "log": "targeted.txt",
+    "tests": 22,
+    "duration": "03:34 min"
+  },
+  "limits": [
+    "No post-timezone local full run claimed; final full is verified by remote Actions49497531831 source3046c2a",
+    "Two logical coordinators with real separate SQL transactions, not two deployed JVMs",
+    "Old local business finish injected after real provider close, not paused/cancelled TCP",
+    "Error injection is not actual JVM kill",
+    "COMPLETED is scan completion, not guaranteed business completion",
+    "Task-level lease does not replace business idempotency or Outbox row fencing",
+    "No new fairness, strict full-call deadline, capacity or HA measurement"
+  ],
+  "finalTargeted": {
+    "failures": 0,
+    "legacyTimezoneDeltaSeconds": -28799,
+    "log": "timezone-final.txt",
+    "finished": "2026-12-15T16:25:51+08:00",
+    "ordinaryTrade": 5,
+    "duration": "03:35 min",
+    "errors": 0,
+    "tests": 23,
+    "ordinaryProvider": 2,
+    "skips": 0
+  },
+  "preTimezoneFull": {
+    "failures": 0,
+    "log": "full-integration.txt",
+    "providerIT": 8,
+    "meaning": "Pre-timezone working tree, not an already-published source commit; excludes added Scan sixth test",
+    "tradeIT": 127,
+    "duration": "13:34 min",
+    "ordinaryTrade": 5,
+    "errors": 0,
+    "finished": "2026-12-15T16:21:45+08:00",
+    "ordinaryProvider": 2,
+    "skips": 0
+  },
+  "sourceCommit": "3046c2a5cb6b28cc21c2a8a12a13f004fb415ec1",
+  "finalSourceRemoteFull": {
+    "runId": 49497531831,
+    "attempt": 1,
+    "headSha": "3046c2a5cb6b28cc21c2a8a12a13f004fb415ec1",
+    "rounds": 2,
+    "tradeITPerRound": 128,
+    "providerITPerRound": 8,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "durations": ["07:44 min", "07:27 min"],
+    "evidence": "github-actions.json",
+    "log": "github-job-152379850918.txt"
+  },
+  "gitBlobs": {
+    "targeted.txt": "6b5acc8715391d8d7484ebb1ba3ea85c414bfaa0",
+    "full-integration.txt": "31973b3c8f91ae438fe25aca451c5dc65afce149",
+    "timezone-final.txt": "d3aeeabae974d81c3372c1a0e9c3931686e1543b",
+    "base-ci-failure.txt": "29937e6ba2484bb413f00d28876bd75e95c89c7d"
+  }
+}
