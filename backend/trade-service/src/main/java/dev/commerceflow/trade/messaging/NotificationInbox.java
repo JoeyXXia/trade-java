@@ -11,6 +11,9 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 
 /** Durable local notification only; no email/SMS and no external effects in this transaction. */
 public final class NotificationInbox {
+    public static final class VersionGap extends IllegalStateException {
+        public VersionGap(){super("Preceding aggregate version not processed");}
+    }
     public static final String CONSUMER = "order-notifications-v1";
     private final JdbcTemplate jdbc;
     private final ObjectMapper json;
@@ -19,6 +22,7 @@ public final class NotificationInbox {
         this.jdbc=jdbc; this.json=json; this.tx=new TransactionTemplate(manager);
         jdbc.queryForList("SELECT consumer,event_id,payload_hash FROM notification_inbox LIMIT 0");
         jdbc.queryForList("SELECT order_id,buyer_id,kind FROM order_notification LIMIT 0");
+        jdbc.queryForList("SELECT last_version FROM notification_progress LIMIT 0");
     }
     public void accept(String key, byte[] body) throws Exception {
         if (TransactionSynchronizationManager.isActualTransactionActive())
@@ -44,11 +48,16 @@ public final class NotificationInbox {
                     + "ON DUPLICATE KEY UPDATE event_id=event_id",CONSUMER,key,hash);
             String saved=jdbc.queryForObject("SELECT payload_hash FROM notification_inbox WHERE consumer=? AND event_id=? FOR UPDATE",String.class,CONSUMER,key);
             if(!hash.equals(saved)) throw new IllegalArgumentException("Event identity reused with different body");
+            jdbc.update("INSERT INTO notification_progress(consumer,order_id,last_version) VALUES (?,?,0) ON DUPLICATE KEY UPDATE order_id=order_id",CONSUMER,order);
+            long previous=jdbc.queryForObject("SELECT last_version FROM notification_progress WHERE consumer=? AND order_id=? FOR UPDATE",Long.class,CONSUMER,order);
+            long version=e.path("version").longValue();
+            if(version>previous && version-previous>1) throw new VersionGap();
             if(e.path("eventType").textValue().equals("ORDER_PAID")) {
                 Long buyer=jdbc.queryForObject("SELECT buyer_id FROM trade_order WHERE id=?",Long.class,order);
                 jdbc.update("INSERT INTO order_notification(order_id,buyer_id,kind) VALUES (?,?,'PAYMENT_RECEIVED') "
                         + "ON DUPLICATE KEY UPDATE order_id=order_id",order,buyer);
             }
+            jdbc.update("UPDATE notification_progress SET last_version=GREATEST(last_version,?) WHERE consumer=? AND order_id=?",version,CONSUMER,order);
         });
     }
 }
