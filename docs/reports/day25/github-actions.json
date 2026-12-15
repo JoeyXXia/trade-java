@@ -1,0 +1,84 @@
+{
+  "run": {
+    "id": 49488452883,
+    "url": "https://github.com/JoeyXXia/trade-java/actions/runs/49488452883",
+    "head_sha": "29026b44811d229bff53a27e180aa795c5792243",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "updated_at": "2026-12-15T07:49:58Z"
+  },
+  "jobs": [
+    {
+      "id": 152348911941,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 152349514556,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "counts": {
+    "trade121": 2,
+    "provider8": 2,
+    "recovery8": 2,
+    "inbox7": 2,
+    "retainedGate": 2,
+    "success": 2,
+    "ORDER": 2,
+    "POISON": 2,
+    "T09": 2,
+    "MIGRATION": 2,
+    "CRASH": 2,
+    "AUDIT": 2,
+    "AUTH": 2
+  },
+  "durations": [
+    "09:16 min",
+    "08:45 min"
+  ],
+  "meaning": "Each of two final-source rounds has Trade121/provider8 IT, zero failures/errors/skips. Repeated rounds are not 242 new Trade cases. Both include retainedRedeliveryCannotBypassDead=true.",
+  "checks": {
+    "ordinaryAndHttp": "success",
+    "frontendBuildAndHighAuditGate": "success",
+    "moderateAuditFindings": 4,
+    "newBrowserE2E": false
+  },
+  "preFix": {
+    "commit": "1ec9d71ab12dd6ed0ba9a829f0580eb8cb25a041",
+    "run": 49487082755,
+    "status": "completed",
+    "conclusion": "success",
+    "meaning": "Pre-handoff-fix snapshot only; not counted as final-source validation."
+  },
+  "evidence": [
+    "2026-12-15T07:32:46.3681645Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.34 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-15T07:35:41.7486182Z DAY25 CRASH realSqlCommitted=true markLost=true realLeaseExpired=true recovered=true notification=1",
+    "2026-12-15T07:35:42.1312832Z DAY25 AUDIT failedAuditRollsBack=true replayBudget3Enforced=true",
+    "2026-12-15T07:35:44.3009745Z DAY25 ORDER gapRetained=true originalIdentityRecovered=true watermark=2 staleVersionNoRegression=true closedOrderUnchanged=true",
+    "2026-12-15T07:35:50.4583543Z DAY25 POISON attempts=3 dead=true laterAutomaticAttempts=0 metadataOnly=true",
+    "2026-12-15T07:35:57.1830424Z DAY25 T09 realBroker=true failedSqlRetainedBeforeOffset=true retainedRedeliveryCannotBypassDead=true deadLetterReplayed=true originalBodyAndId=true audit=1 notifications=1",
+    "2026-12-15T07:36:06.9411081Z DAY25 MIGRATION legacyInboxPreserved=true mappedWatermark=6 noHistoricalContinuityClaim=true",
+    "2026-12-15T07:36:07.1819777Z DAY25 AUTH buyerDenied=true adminMetadataAllowed=true unusableBodyCannotReplay=true",
+    "2026-12-15T07:36:08.0180677Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 81.15 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT",
+    "2026-12-15T07:41:06.7659616Z [INFO] Tests run: 121, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-15T07:41:06.7711113Z [INFO] BUILD SUCCESS",
+    "2026-12-15T07:41:06.7711631Z [INFO] Total time:  09:16 min",
+    "2026-12-15T07:41:30.4865981Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.79 s -- in dev.commerceflow.payment.ProviderIntentsIT",
+    "2026-12-15T07:44:23.4651770Z DAY25 CRASH realSqlCommitted=true markLost=true realLeaseExpired=true recovered=true notification=1",
+    "2026-12-15T07:44:23.6006073Z DAY25 AUDIT failedAuditRollsBack=true replayBudget3Enforced=true",
+    "2026-12-15T07:44:25.7743018Z DAY25 ORDER gapRetained=true originalIdentityRecovered=true watermark=2 staleVersionNoRegression=true closedOrderUnchanged=true",
+    "2026-12-15T07:44:31.9163468Z DAY25 POISON attempts=3 dead=true laterAutomaticAttempts=0 metadataOnly=true",
+    "2026-12-15T07:44:38.3872564Z DAY25 T09 realBroker=true failedSqlRetainedBeforeOffset=true retainedRedeliveryCannotBypassDead=true deadLetterReplayed=true originalBodyAndId=true audit=1 notifications=1",
+    "2026-12-15T07:44:48.6037292Z DAY25 MIGRATION legacyInboxPreserved=true mappedWatermark=6 noHistoricalContinuityClaim=true",
+    "2026-12-15T07:44:48.8500262Z DAY25 AUTH buyerDenied=true adminMetadataAllowed=true unusableBodyCannotReplay=true",
+    "2026-12-15T07:44:49.4180812Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 81.62 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT",
+    "2026-12-15T07:49:53.1231937Z [INFO] Tests run: 121, Failures: 0, Errors: 0, Skipped: 0",
+    "2026-12-15T07:49:53.1292918Z [INFO] BUILD SUCCESS",
+    "2026-12-15T07:49:53.1310681Z [INFO] Total time:  08:45 min"
+  ]
+}

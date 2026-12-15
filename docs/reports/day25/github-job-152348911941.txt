@@ -1,0 +1,578 @@
+﻿2026-12-15T07:29:42.8846069Z Current runner version: '2.338.2'
+2026-12-15T07:29:42.8863155Z ##[group]Runner Image Provisioner
+2026-12-15T07:29:42.8863812Z Hosted Compute Agent
+2026-12-15T07:29:42.8864224Z Version: 20261111.635
+2026-12-15T07:29:42.8864698Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T07:29:42.8865232Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T07:29:42.8865734Z Worker ID: {c3863655-5709-49cf-a633-6e768e26275c}
+2026-12-15T07:29:42.8866240Z Region: us-west-2
+2026-12-15T07:29:42.8866625Z Cloud: AWS
+2026-12-15T07:29:42.8866994Z ##[endgroup]
+2026-12-15T07:29:42.8867966Z ##[group]Operating System
+2026-12-15T07:29:42.8868376Z Ubuntu
+2026-12-15T07:29:42.8868952Z 24.04.5
+2026-12-15T07:29:42.8869371Z LTS
+2026-12-15T07:29:42.8869897Z ##[endgroup]
+2026-12-15T07:29:42.8870305Z ##[group]Runner Image
+2026-12-15T07:29:42.8870735Z Image: ubuntu-24.04
+2026-12-15T07:29:42.8871144Z Version: 20261129.29.1
+2026-12-15T07:29:42.8872015Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T07:29:42.8873087Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T07:29:42.8873764Z ##[endgroup]
+2026-12-15T07:29:42.8874539Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T07:29:42.8876165Z Contents: read
+2026-12-15T07:29:42.8876610Z Metadata: read
+2026-12-15T07:29:42.8876995Z ##[endgroup]
+2026-12-15T07:29:42.8878497Z Secret source: Actions
+2026-12-15T07:29:42.8879470Z Cache mode: write
+2026-12-15T07:29:42.8879962Z Prepare workflow directory
+2026-12-15T07:29:42.9103120Z Prepare all required actions
+2026-12-15T07:29:42.9153396Z Getting action download info
+2026-12-15T07:29:43.3967708Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T07:29:44.3373720Z Download action repository 'actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-15T07:29:44.7443882Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T07:29:44.9155995Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T07:29:45.1755462Z Complete job name: checks
+2026-12-15T07:29:45.2372906Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-15T07:29:45.2373447Z with:
+2026-12-15T07:29:45.2373771Z   repository: JoeyXXia/trade-java
+2026-12-15T07:29:45.2375813Z   token: ***
+2026-12-15T07:29:45.2376077Z   ssh-strict: true
+2026-12-15T07:29:45.2376338Z   ssh-user: git
+2026-12-15T07:29:45.2376612Z   persist-credentials: true
+2026-12-15T07:29:45.2376900Z   clean: true
+2026-12-15T07:29:45.2377283Z   sparse-checkout-cone-mode: true
+2026-12-15T07:29:45.2377601Z   fetch-depth: 1
+2026-12-15T07:29:45.2378044Z   fetch-tags: false
+2026-12-15T07:29:45.2378382Z   show-progress: true
+2026-12-15T07:29:45.2378688Z   lfs: false
+2026-12-15T07:29:45.2379184Z   submodules: false
+2026-12-15T07:29:45.2379518Z   set-safe-directory: true
+2026-12-15T07:29:45.2379964Z   allow-unsafe-pr-checkout: false
+2026-12-15T07:29:45.2380850Z ##[endgroup]
+2026-12-15T07:29:47.3321095Z Syncing repository: JoeyXXia/trade-java
+2026-12-15T07:29:47.3322950Z ##[group]Getting Git version info
+2026-12-15T07:29:47.3323357Z Working directory is '/home/runner/work/trade-java/trade-java'
+2026-12-15T07:29:47.3324110Z [command]/usr/bin/git version
+2026-12-15T07:29:47.5087876Z git version 2.56.1
+2026-12-15T07:29:47.5101994Z ##[endgroup]
+2026-12-15T07:29:47.5113305Z Temporarily overriding HOME='/home/runner/work/_temp/942018f6-41ae-44b1-b776-3894c3635e9b' before making global git config changes
+2026-12-15T07:29:47.5114242Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T07:29:47.5117378Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/trade-java/trade-java
+2026-12-15T07:29:47.5517330Z Deleting the contents of '/home/runner/work/trade-java/trade-java'
+2026-12-15T07:29:47.5520168Z ##[group]Initializing the repository
+2026-12-15T07:29:47.5523597Z [command]/usr/bin/git init /home/runner/work/trade-java/trade-java
+2026-12-15T07:29:47.6330487Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T07:29:47.6331175Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T07:29:47.6331696Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T07:29:47.6332165Z hint: call:
+2026-12-15T07:29:47.6332362Z hint:
+2026-12-15T07:29:47.6332701Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T07:29:47.6332989Z hint:
+2026-12-15T07:29:47.6333285Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T07:29:47.6333702Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T07:29:47.6334044Z hint:
+2026-12-15T07:29:47.6334271Z hint: 	git branch -m <name>
+2026-12-15T07:29:47.6334517Z hint:
+2026-12-15T07:29:47.6334849Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T07:29:47.6347330Z Initialized empty Git repository in /home/runner/work/trade-java/trade-java/.git/
+2026-12-15T07:29:47.6356664Z [command]/usr/bin/git remote add origin https://github.com/JoeyXXia/trade-java
+2026-12-15T07:29:47.6403490Z ##[endgroup]
+2026-12-15T07:29:47.6404113Z ##[group]Disabling automatic garbage collection
+2026-12-15T07:29:47.6406523Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T07:29:47.6434570Z ##[endgroup]
+2026-12-15T07:29:47.6434968Z ##[group]Setting up auth
+2026-12-15T07:29:47.6440808Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T07:29:47.6469722Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T07:29:47.8770240Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T07:29:47.8796258Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T07:29:47.8944238Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T07:29:47.8966660Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T07:29:47.9114698Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T07:29:47.9139755Z ##[endgroup]
+2026-12-15T07:29:47.9140397Z ##[group]Fetching the repository
+2026-12-15T07:29:47.9151064Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +29026b44811d229bff53a27e180aa795c5792243:refs/remotes/origin/main
+2026-12-15T07:29:48.5166561Z From https://github.com/JoeyXXia/trade-java
+2026-12-15T07:29:48.5167020Z  * [new ref]         29026b44811d229bff53a27e180aa795c5792243 -> origin/main
+2026-12-15T07:29:48.5171146Z ##[endgroup]
+2026-12-15T07:29:48.5171748Z ##[group]Determining the checkout info
+2026-12-15T07:29:48.5173294Z ##[endgroup]
+2026-12-15T07:29:48.5178709Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T07:29:48.5240632Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T07:29:48.5251141Z ##[group]Checking out the ref
+2026-12-15T07:29:48.5254995Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-15T07:29:48.5637654Z Switched to a new branch 'main'
+2026-12-15T07:29:48.5640907Z branch 'main' set up to track 'origin/main'.
+2026-12-15T07:29:48.5647120Z ##[endgroup]
+2026-12-15T07:29:48.5683367Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T07:29:48.5701031Z 29026b44811d229bff53a27e180aa795c5792243
+2026-12-15T07:29:48.5922888Z ##[group]Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+2026-12-15T07:29:48.5923243Z with:
+2026-12-15T07:29:48.5923493Z   distribution: temurin
+2026-12-15T07:29:48.5923724Z   java-version: 21
+2026-12-15T07:29:48.5923950Z   java-package: jdk
+2026-12-15T07:29:48.5924207Z   check-latest: false
+2026-12-15T07:29:48.5924427Z   server-id: github
+2026-12-15T07:29:48.5924672Z   server-username: GITHUB_ACTOR
+2026-12-15T07:29:48.5924969Z   server-password: GITHUB_TOKEN
+2026-12-15T07:29:48.5925243Z   overwrite-settings: true
+2026-12-15T07:29:48.5925486Z   job-status: success
+2026-12-15T07:29:48.5927314Z   token: ***
+2026-12-15T07:29:48.5927541Z ##[endgroup]
+2026-12-15T07:29:48.7232362Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-15T07:29:48.7237583Z ##[group]Installed distributions
+2026-12-15T07:29:48.7598494Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-15T07:29:48.7606455Z (node:2093) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:29:48.7607480Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:29:48.7607999Z Setting Java 21.0.13+2 as the default
+2026-12-15T07:29:48.7608414Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-15T07:29:48.7659147Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-15T07:29:48.7659596Z 
+2026-12-15T07:29:48.7659792Z Java configuration:
+2026-12-15T07:29:48.7660063Z   Distribution: temurin
+2026-12-15T07:29:48.7660391Z   Version: 21.0.13+2
+2026-12-15T07:29:48.7660789Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:29:48.7661105Z 
+2026-12-15T07:29:48.7661526Z ##[endgroup]
+2026-12-15T07:29:48.7676128Z Creating settings.xml with server-id: github
+2026-12-15T07:29:48.7702470Z Writing to /home/runner/.m2/settings.xml
+2026-12-15T07:29:48.7871621Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-15T07:29:48.7872206Z with:
+2026-12-15T07:29:48.7872549Z   node-version-file: web/.node-version
+2026-12-15T07:29:48.7872970Z   cache: npm
+2026-12-15T07:29:48.7873312Z   cache-dependency-path: web/package-lock.json
+2026-12-15T07:29:48.7873704Z   always-auth: false
+2026-12-15T07:29:48.7874044Z   check-latest: false
+2026-12-15T07:29:48.7877288Z   token: ***
+2026-12-15T07:29:48.7877629Z env:
+2026-12-15T07:29:48.7878097Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:29:48.7879225Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:29:48.7880203Z ##[endgroup]
+2026-12-15T07:29:48.8937449Z Node version file is not JSON file
+2026-12-15T07:29:48.8938279Z Resolved web/.node-version as 22.14.0
+2026-12-15T07:29:48.9274961Z Attempting to download 22.14.0...
+2026-12-15T07:29:48.9405881Z (node:2107) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:29:48.9406782Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:29:49.7025385Z Acquiring 22.14.0 - x64 from https://github.com/actions/node-versions/releases/download/22.14.0-13265982013/node-22.14.0-linux-x64.tar.gz
+2026-12-15T07:29:50.2860992Z Extracting ...
+2026-12-15T07:29:50.2939697Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7be531a3-1ceb-421d-a3ce-178f4f8b80e5 -f /home/runner/work/_temp/d7a003d4-5201-4b85-84e2-2c2aaf28704a
+2026-12-15T07:29:51.2616834Z Adding to the cache ...
+2026-12-15T07:29:52.2284400Z ##[group]Environment details
+2026-12-15T07:29:52.6413941Z node: v22.14.0
+2026-12-15T07:29:52.6414256Z npm: 10.9.2
+2026-12-15T07:29:52.6414568Z yarn: 1.22.22
+2026-12-15T07:29:52.6415085Z ##[endgroup]
+2026-12-15T07:29:52.6426761Z [command]/opt/hostedtoolcache/node/22.14.0/x64/bin/npm config get cache
+2026-12-15T07:29:52.7081844Z /home/runner/.npm
+2026-12-15T07:29:52.9826707Z Cache hit for: node-cache-Linux-x64-npm-639ca83c42a5937e5f20f58fec452bad3dc132241c2e789fd607d513fd682fb9
+2026-12-15T07:29:52.9900943Z (node:2107) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T07:29:54.3105156Z Received 0 of 33155117 (0.0%), 0.0 MBs/sec
+2026-12-15T07:29:55.1542721Z Received 33155117 of 33155117 (100.0%), 17.1 MBs/sec
+2026-12-15T07:29:55.1543218Z Cache Size: ~32 MB (33155117 B)
+2026-12-15T07:29:55.1565096Z [command]/usr/bin/tar -xf /home/runner/work/_temp/84057a68-21b1-4892-be62-6ae090b88c6b/cache.tzst -P -C /home/runner/work/trade-java/trade-java --use-compress-program unzstd
+2026-12-15T07:29:55.1934216Z Cache restored successfully
+2026-12-15T07:29:55.1955319Z Cache restored from key: node-cache-Linux-x64-npm-639ca83c42a5937e5f20f58fec452bad3dc132241c2e789fd607d513fd682fb9
+2026-12-15T07:29:55.2102780Z ##[group]Run docker compose --env-file deploy/versions.env -f deploy/compose.yml config --quiet
+2026-12-15T07:29:55.2103519Z [36;1mdocker compose --env-file deploy/versions.env -f deploy/compose.yml config --quiet[0m
+2026-12-15T07:29:55.2104069Z [36;1mdocker compose --env-file deploy/versions.env -f deploy/provider/compose.yml config --quiet[0m
+2026-12-15T07:29:55.2104639Z [36;1mdocker compose --env-file deploy/versions.env -f deploy/mq/compose.yml config --quiet[0m
+2026-12-15T07:29:55.6750033Z shell: /usr/bin/bash -e {0}
+2026-12-15T07:29:55.6750277Z env:
+2026-12-15T07:29:55.6750532Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:29:55.6750908Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:29:55.6751227Z   MYSQL_ROOT_PASSWORD: ci-config-validation-only
+2026-12-15T07:29:55.6751484Z   TRADE_MIGRATION_PASSWORD: ci-config-validation-only
+2026-12-15T07:29:55.6751831Z   TRADE_APP_PASSWORD: ci-config-validation-only
+2026-12-15T07:29:55.6752068Z   REDIS_PASSWORD: ci-config-validation-only
+2026-12-15T07:29:55.6752340Z   PROVIDER_MYSQL_ROOT_PASSWORD: ci-config-validation-only
+2026-12-15T07:29:55.6752613Z   PROVIDER_MIGRATION_PASSWORD: ci-config-validation-only
+2026-12-15T07:29:55.6752881Z   PROVIDER_APP_PASSWORD: ci-config-validation-only
+2026-12-15T07:29:55.6753095Z ##[endgroup]
+2026-12-15T07:30:00.4564893Z ##[group]Run for attempt in 1 2 3; do
+2026-12-15T07:30:00.4565178Z [36;1mfor attempt in 1 2 3; do[0m
+2026-12-15T07:30:00.4565394Z [36;1m  if bash ./mvnw -v; then exit 0; fi[0m
+2026-12-15T07:30:00.4565630Z [36;1m  if [ "$attempt" -lt 3 ]; then sleep 3; fi[0m
+2026-12-15T07:30:00.4565838Z [36;1mdone[0m
+2026-12-15T07:30:00.4565992Z [36;1mexit 1[0m
+2026-12-15T07:30:00.4596422Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T07:30:00.4596695Z env:
+2026-12-15T07:30:00.4596947Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:00.4597316Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:00.4597615Z ##[endgroup]
+2026-12-15T07:30:03.0704773Z Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+2026-12-15T07:30:03.0705606Z Maven home: /home/runner/.m2/wrapper/dists/apache-maven-3.9.11/a2d47e15
+2026-12-15T07:30:03.0706319Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-15T07:30:03.0706806Z Default locale: en, platform encoding: UTF-8
+2026-12-15T07:30:03.0707294Z OS name: "linux", version: "7.0.0-1018-aws", arch: "amd64", family: "unix"
+2026-12-15T07:30:03.0916849Z ##[group]Run bash ./mvnw -B -ntp verify
+2026-12-15T07:30:03.0917110Z [36;1mbash ./mvnw -B -ntp verify[0m
+2026-12-15T07:30:03.0945676Z shell: /usr/bin/bash -e {0}
+2026-12-15T07:30:03.0945880Z env:
+2026-12-15T07:30:03.0946110Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:03.0946471Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:03.0946757Z ##[endgroup]
+2026-12-15T07:30:04.4587265Z [INFO] Scanning for projects...
+2026-12-15T07:30:07.2619545Z [INFO] ------------------------------------------------------------------------
+2026-12-15T07:30:07.2619914Z [INFO] Reactor Build Order:
+2026-12-15T07:30:07.2620101Z [INFO] 
+2026-12-15T07:30:07.2620390Z [INFO] commerceflow                                                       [pom]
+2026-12-15T07:30:07.2620754Z [INFO] contracts                                                          [jar]
+2026-12-15T07:30:07.2621204Z [INFO] payment-simulator                                                  [jar]
+2026-12-15T07:30:07.2621567Z [INFO] trade-service                                                      [jar]
+2026-12-15T07:30:07.2680096Z [INFO] 
+2026-12-15T07:30:07.2696748Z [INFO] -------------------< dev.commerceflow:commerceflow >--------------------
+2026-12-15T07:30:07.2697696Z [INFO] Building commerceflow 0.1.0-SNAPSHOT                               [1/4]
+2026-12-15T07:30:07.2698328Z [INFO]   from pom.xml
+2026-12-15T07:30:07.2699206Z [INFO] --------------------------------[ pom ]---------------------------------
+2026-12-15T07:30:07.3929037Z [INFO] 
+2026-12-15T07:30:07.3930011Z [INFO] --- enforcer:3.6.2:enforce (toolchain) @ commerceflow ---
+2026-12-15T07:30:08.0939920Z [INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+2026-12-15T07:30:08.0940837Z [INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+2026-12-15T07:30:08.0941299Z [INFO] 
+2026-12-15T07:30:08.0941762Z [INFO] ---------------------< dev.commerceflow:contracts >---------------------
+2026-12-15T07:30:08.0942463Z [INFO] Building contracts 0.1.0-SNAPSHOT                                  [2/4]
+2026-12-15T07:30:08.0942836Z [INFO]   from backend/contracts/pom.xml
+2026-12-15T07:30:08.0943161Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-15T07:30:08.4472415Z [INFO] 
+2026-12-15T07:30:08.4520251Z [INFO] --- enforcer:3.6.2:enforce (toolchain) @ contracts ---
+2026-12-15T07:30:08.4530225Z [INFO] 
+2026-12-15T07:30:08.4530924Z [INFO] --- resources:3.3.1:resources (default-resources) @ contracts ---
+2026-12-15T07:30:08.9363608Z [INFO] skip non existing resourceDirectory /home/runner/work/trade-java/trade-java/backend/contracts/src/main/resources
+2026-12-15T07:30:08.9364417Z [INFO] skip non existing resourceDirectory /home/runner/work/trade-java/trade-java/backend/contracts/src/main/resources
+2026-12-15T07:30:08.9364814Z [INFO] 
+2026-12-15T07:30:08.9365309Z [INFO] --- compiler:3.14.1:compile (default-compile) @ contracts ---
+2026-12-15T07:30:09.5520787Z [INFO] No sources to compile
+2026-12-15T07:30:09.5529086Z [INFO] 
+2026-12-15T07:30:09.5529663Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ contracts ---
+2026-12-15T07:30:09.5554163Z [INFO] skip non existing resourceDirectory /home/runner/work/trade-java/trade-java/backend/contracts/src/test/resources
+2026-12-15T07:30:09.5554797Z [INFO] 
+2026-12-15T07:30:09.5555258Z [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ contracts ---
+2026-12-15T07:30:09.5577201Z [INFO] No sources to compile
+2026-12-15T07:30:09.5577697Z [INFO] 
+2026-12-15T07:30:09.5578219Z [INFO] --- surefire:3.5.6:test (default-test) @ contracts ---
+2026-12-15T07:30:10.0596912Z [INFO] No tests to run.
+2026-12-15T07:30:10.0650001Z [INFO] 
+2026-12-15T07:30:10.0650703Z [INFO] --- jar:3.4.2:jar (default-jar) @ contracts ---
+2026-12-15T07:30:10.9110655Z [WARNING] JAR will be empty - no content was marked for inclusion!
+2026-12-15T07:30:10.9205042Z [INFO] Building jar: /home/runner/work/trade-java/trade-java/backend/contracts/target/contracts-0.1.0-SNAPSHOT.jar
+2026-12-15T07:30:10.9661166Z [INFO] 
+2026-12-15T07:30:10.9662075Z [INFO] -----------------< dev.commerceflow:payment-simulator >-----------------
+2026-12-15T07:30:10.9663156Z [INFO] Building payment-simulator 0.1.0-SNAPSHOT                          [3/4]
+2026-12-15T07:30:10.9664051Z [INFO]   from backend/payment-simulator/pom.xml
+2026-12-15T07:30:10.9664700Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-15T07:30:13.8257968Z [INFO] 
+2026-12-15T07:30:13.8258523Z [INFO] --- enforcer:3.6.2:enforce (toolchain) @ payment-simulator ---
+2026-12-15T07:30:13.8274023Z [INFO] 
+2026-12-15T07:30:13.8274577Z [INFO] --- resources:3.3.1:resources (default-resources) @ payment-simulator ---
+2026-12-15T07:30:13.8313631Z [INFO] Copying 2 resources from src/main/resources to target/classes
+2026-12-15T07:30:13.8399944Z [INFO] Copying 2 resources from src/main/resources to target/classes
+2026-12-15T07:30:13.8429862Z [INFO] 
+2026-12-15T07:30:13.8430382Z [INFO] --- compiler:3.14.1:compile (default-compile) @ payment-simulator ---
+2026-12-15T07:30:13.8507239Z [INFO] Recompiling the module because of changed source code.
+2026-12-15T07:30:13.8557195Z [INFO] Compiling 9 source files with javac [debug parameters release 21] to target/classes
+2026-12-15T07:30:15.1230660Z [INFO] 
+2026-12-15T07:30:15.1244777Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ payment-simulator ---
+2026-12-15T07:30:15.1268066Z [INFO] skip non existing resourceDirectory /home/runner/work/trade-java/trade-java/backend/payment-simulator/src/test/resources
+2026-12-15T07:30:15.1279315Z [INFO] 
+2026-12-15T07:30:15.1290334Z [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ payment-simulator ---
+2026-12-15T07:30:15.1291138Z [INFO] Recompiling the module because of changed dependency.
+2026-12-15T07:30:15.1291911Z [INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+2026-12-15T07:30:15.7570352Z [INFO] 
+2026-12-15T07:30:15.7571037Z [INFO] --- surefire:3.5.6:test (default-test) @ payment-simulator ---
+2026-12-15T07:30:15.7707029Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-15T07:30:15.9149311Z [INFO] 
+2026-12-15T07:30:15.9149818Z [INFO] -------------------------------------------------------
+2026-12-15T07:30:15.9150182Z [INFO]  T E S T S
+2026-12-15T07:30:15.9150495Z [INFO] -------------------------------------------------------
+2026-12-15T07:30:16.4499140Z [INFO] Running dev.commerceflow.payment.HealthEndpointTest
+2026-12-15T07:30:16.6264618Z 07:30:16.534 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.commerceflow.payment.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-15T07:30:16.7271616Z 07:30:16.641 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.commerceflow.payment.PaymentSimulatorApplication for test class dev.commerceflow.payment.HealthEndpointTest
+2026-12-15T07:30:17.0241237Z 
+2026-12-15T07:30:17.0262457Z   .   ____          _            __ _ _
+2026-12-15T07:30:17.0270299Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-15T07:30:17.0270766Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-15T07:30:17.0271174Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-15T07:30:17.0271512Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-15T07:30:17.0271843Z  =========|_|==============|___/=/_/_/_/
+2026-12-15T07:30:17.0272053Z 
+2026-12-15T07:30:17.0272283Z  :: Spring Boot ::               (v3.5.16)
+2026-12-15T07:30:17.0272488Z 
+2026-12-15T07:30:17.1281917Z 2026-12-15T07:30:17.047Z  INFO 2636 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : Starting HealthEndpointTest using Java 21.0.13.1 with PID 2636 (started by runner in /home/runner/work/trade-java/trade-java/backend/payment-simulator)
+2026-12-15T07:30:17.1310492Z 2026-12-15T07:30:17.047Z  INFO 2636 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T07:30:17.9290989Z 2026-12-15T07:30:17.878Z  INFO 2636 --- [payment-simulator] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-15T07:30:17.9300466Z 2026-12-15T07:30:17.888Z  INFO 2636 --- [payment-simulator] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T07:30:17.9317787Z 2026-12-15T07:30:17.889Z  INFO 2636 --- [payment-simulator] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-15T07:30:17.9350305Z 2026-12-15T07:30:17.912Z  INFO 2636 --- [payment-simulator] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-15T07:30:17.9360402Z 2026-12-15T07:30:17.913Z  INFO 2636 --- [payment-simulator] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 856 ms
+2026-12-15T07:30:18.4291710Z 2026-12-15T07:30:18.372Z  INFO 2636 --- [payment-simulator] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-15T07:30:18.6292928Z 2026-12-15T07:30:18.555Z  INFO 2636 --- [payment-simulator] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 34273 (http) with context path '/'
+2026-12-15T07:30:18.6294963Z 2026-12-15T07:30:18.568Z  INFO 2636 --- [payment-simulator] [           main] d.c.payment.HealthEndpointTest           : Started HealthEndpointTest in 1.807 seconds (process running for 2.597)
+2026-12-15T07:30:18.8299204Z Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+2026-12-15T07:30:18.9701085Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-15T07:30:19.0300538Z WARNING: A Java agent has been loaded dynamically (/home/runner/work/trade-java/trade-java/.tools/m2/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+2026-12-15T07:30:19.0302196Z WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+2026-12-15T07:30:19.0306613Z WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+2026-12-15T07:30:19.0307801Z WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T07:30:19.3331700Z 2026-12-15T07:30:19.287Z  INFO 2636 --- [payment-simulator] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T07:30:19.3340850Z 2026-12-15T07:30:19.287Z  INFO 2636 --- [payment-simulator] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T07:30:19.3371593Z 2026-12-15T07:30:19.288Z  INFO 2636 --- [payment-simulator] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-15T07:30:19.4896197Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.027 s -- in dev.commerceflow.payment.HealthEndpointTest
+2026-12-15T07:30:19.8462629Z [INFO] 
+2026-12-15T07:30:19.8462871Z [INFO] Results:
+2026-12-15T07:30:19.8463046Z [INFO] 
+2026-12-15T07:30:19.8465777Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-15T07:30:19.8466065Z [INFO] 
+2026-12-15T07:30:19.8485470Z [INFO] 
+2026-12-15T07:30:19.8486132Z [INFO] --- jar:3.4.2:jar (default-jar) @ payment-simulator ---
+2026-12-15T07:30:19.8584251Z [INFO] Building jar: /home/runner/work/trade-java/trade-java/backend/payment-simulator/target/payment-simulator-0.1.0-SNAPSHOT.jar
+2026-12-15T07:30:19.8665956Z [INFO] 
+2026-12-15T07:30:19.8666402Z [INFO] --- spring-boot:3.5.16:repackage (repackage) @ payment-simulator ---
+2026-12-15T07:30:20.7865982Z [INFO] Replacing main artifact /home/runner/work/trade-java/trade-java/backend/payment-simulator/target/payment-simulator-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+2026-12-15T07:30:20.7903323Z [INFO] The original artifact has been renamed to /home/runner/work/trade-java/trade-java/backend/payment-simulator/target/payment-simulator-0.1.0-SNAPSHOT.jar.original
+2026-12-15T07:30:20.7919739Z [INFO] 
+2026-12-15T07:30:20.7939965Z [INFO] -------------------< dev.commerceflow:trade-service >-------------------
+2026-12-15T07:30:20.7940645Z [INFO] Building trade-service 0.1.0-SNAPSHOT                              [4/4]
+2026-12-15T07:30:20.7941198Z [INFO]   from backend/trade-service/pom.xml
+2026-12-15T07:30:20.7941957Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-15T07:30:23.8444919Z [WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+2026-12-15T07:30:24.4380437Z [INFO] 
+2026-12-15T07:30:24.4380952Z [INFO] --- enforcer:3.6.2:enforce (toolchain) @ trade-service ---
+2026-12-15T07:30:24.4381336Z [INFO] 
+2026-12-15T07:30:24.4381701Z [INFO] --- resources:3.3.1:resources (default-resources) @ trade-service ---
+2026-12-15T07:30:24.4400458Z [INFO] Copying 4 resources from src/main/resources to target/classes
+2026-12-15T07:30:24.4415024Z [INFO] Copying 17 resources from src/main/resources to target/classes
+2026-12-15T07:30:24.4424104Z [INFO] 
+2026-12-15T07:30:24.4424593Z [INFO] --- compiler:3.14.1:compile (default-compile) @ trade-service ---
+2026-12-15T07:30:24.4479931Z [INFO] Recompiling the module because of changed source code.
+2026-12-15T07:30:24.4499898Z [INFO] Compiling 67 source files with javac [debug parameters release 21] to target/classes
+2026-12-15T07:30:25.2366604Z [INFO] 
+2026-12-15T07:30:25.2372563Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ trade-service ---
+2026-12-15T07:30:25.2396467Z [INFO] skip non existing resourceDirectory /home/runner/work/trade-java/trade-java/backend/trade-service/src/test/resources
+2026-12-15T07:30:25.2397352Z [INFO] 
+2026-12-15T07:30:25.2397980Z [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ trade-service ---
+2026-12-15T07:30:25.2445196Z [INFO] Recompiling the module because of changed dependency.
+2026-12-15T07:30:25.2446915Z [INFO] Compiling 25 source files with javac [debug parameters release 21] to target/test-classes
+2026-12-15T07:30:26.8500544Z [INFO] 
+2026-12-15T07:30:26.8510013Z [INFO] --- surefire:3.5.6:test (default-test) @ trade-service ---
+2026-12-15T07:30:26.8563714Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-15T07:30:26.8617069Z [INFO] 
+2026-12-15T07:30:26.8619994Z [INFO] -------------------------------------------------------
+2026-12-15T07:30:26.8649576Z [INFO]  T E S T S
+2026-12-15T07:30:26.8655342Z [INFO] -------------------------------------------------------
+2026-12-15T07:30:27.3299329Z [INFO] Running dev.commerceflow.trade.HealthEndpointTest
+2026-12-15T07:30:27.4818475Z 07:30:27.419 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.commerceflow.trade.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-15T07:30:27.5832712Z 07:30:27.492 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.HealthEndpointTest
+2026-12-15T07:30:27.7849549Z 
+2026-12-15T07:30:27.7882456Z   .   ____          _            __ _ _
+2026-12-15T07:30:27.7909895Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-15T07:30:27.7939779Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-15T07:30:27.7940392Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-15T07:30:27.7969653Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-15T07:30:27.7999656Z  =========|_|==============|___/=/_/_/_/
+2026-12-15T07:30:27.8010581Z 
+2026-12-15T07:30:27.8029647Z  :: Spring Boot ::               (v3.5.16)
+2026-12-15T07:30:27.8059233Z 
+2026-12-15T07:30:27.8077634Z 2026-12-15T07:30:27.778Z  INFO [trace=] 2735 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : Starting HealthEndpointTest using Java 21.0.13.1 with PID 2735 (started by runner in /home/runner/work/trade-java/trade-java/backend/trade-service)
+2026-12-15T07:30:27.8090280Z 2026-12-15T07:30:27.779Z  INFO [trace=] 2735 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T07:30:28.8941110Z 2026-12-15T07:30:28.855Z  INFO [trace=] 2735 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-15T07:30:28.8957181Z 2026-12-15T07:30:28.864Z  INFO [trace=] 2735 --- [trade-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T07:30:28.8958618Z 2026-12-15T07:30:28.864Z  INFO [trace=] 2735 --- [trade-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-15T07:30:28.9931660Z 2026-12-15T07:30:28.894Z  INFO [trace=] 2735 --- [trade-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-15T07:30:28.9933465Z 2026-12-15T07:30:28.895Z  INFO [trace=] 2735 --- [trade-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1101 ms
+2026-12-15T07:30:29.0933610Z 2026-12-15T07:30:29.054Z  INFO [trace=] 2735 --- [trade-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-15T07:30:29.2971178Z 2026-12-15T07:30:29.242Z  INFO [trace=] 2735 --- [trade-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-15T07:30:29.7990897Z 2026-12-15T07:30:29.751Z  INFO [trace=] 2735 --- [trade-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 44051 (http) with context path '/'
+2026-12-15T07:30:29.8020565Z 2026-12-15T07:30:29.768Z  INFO [trace=] 2735 --- [trade-service] [           main] d.commerceflow.trade.HealthEndpointTest  : Started HealthEndpointTest in 2.198 seconds (process running for 2.892)
+2026-12-15T07:30:29.8956382Z Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+2026-12-15T07:30:30.0759695Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-15T07:30:30.0954380Z WARNING: A Java agent has been loaded dynamically (/home/runner/work/trade-java/trade-java/.tools/m2/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+2026-12-15T07:30:30.0955776Z WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+2026-12-15T07:30:30.0956819Z WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+2026-12-15T07:30:30.0958113Z WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T07:30:30.3962208Z 2026-12-15T07:30:30.369Z  INFO [trace=] 2735 --- [trade-service] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T07:30:30.3988043Z 2026-12-15T07:30:30.369Z  INFO [trace=] 2735 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T07:30:30.3989573Z 2026-12-15T07:30:30.371Z  INFO [trace=] 2735 --- [trade-service] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-15T07:30:30.5899347Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.251 s -- in dev.commerceflow.trade.HealthEndpointTest
+2026-12-15T07:30:30.5902224Z [INFO] Running dev.commerceflow.trade.identity.TraceFilterTest
+2026-12-15T07:30:30.6061978Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+2026-12-15T07:30:30.6089883Z [INFO] Running dev.commerceflow.trade.payments.PaymentProtocolTest
+2026-12-15T07:30:30.6176621Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+2026-12-15T07:30:30.9764393Z [INFO] 
+2026-12-15T07:30:30.9765889Z [INFO] Results:
+2026-12-15T07:30:30.9766119Z [INFO] 
+2026-12-15T07:30:30.9766488Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-15T07:30:30.9766850Z [INFO] 
+2026-12-15T07:30:30.9770185Z [INFO] 
+2026-12-15T07:30:30.9770578Z [INFO] --- jar:3.4.2:jar (default-jar) @ trade-service ---
+2026-12-15T07:30:30.9960463Z [INFO] Building jar: /home/runner/work/trade-java/trade-java/backend/trade-service/target/trade-service-0.1.0-SNAPSHOT.jar
+2026-12-15T07:30:31.0199408Z [INFO] 
+2026-12-15T07:30:31.0199928Z [INFO] --- spring-boot:3.5.16:repackage (repackage) @ trade-service ---
+2026-12-15T07:30:31.2071409Z [INFO] Replacing main artifact /home/runner/work/trade-java/trade-java/backend/trade-service/target/trade-service-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+2026-12-15T07:30:31.2085101Z [INFO] The original artifact has been renamed to /home/runner/work/trade-java/trade-java/backend/trade-service/target/trade-service-0.1.0-SNAPSHOT.jar.original
+2026-12-15T07:30:31.2086501Z [INFO] ------------------------------------------------------------------------
+2026-12-15T07:30:31.2088229Z [INFO] Reactor Summary for commerceflow 0.1.0-SNAPSHOT:
+2026-12-15T07:30:31.2088713Z [INFO] 
+2026-12-15T07:30:31.2089419Z [INFO] commerceflow ....................................... SUCCESS [  0.826 s]
+2026-12-15T07:30:31.2090112Z [INFO] contracts .......................................... SUCCESS [  2.872 s]
+2026-12-15T07:30:31.2090829Z [INFO] payment-simulator .................................. SUCCESS [  9.820 s]
+2026-12-15T07:30:31.2091551Z [INFO] trade-service ...................................... SUCCESS [ 10.420 s]
+2026-12-15T07:30:31.2092253Z [INFO] ------------------------------------------------------------------------
+2026-12-15T07:30:31.2092761Z [INFO] BUILD SUCCESS
+2026-12-15T07:30:31.2093255Z [INFO] ------------------------------------------------------------------------
+2026-12-15T07:30:31.2093730Z [INFO] Total time:  26.767 s
+2026-12-15T07:30:31.2105621Z [INFO] Finished at: 2026-12-15T07:30:31Z
+2026-12-15T07:30:31.2106319Z [INFO] ------------------------------------------------------------------------
+2026-12-15T07:30:31.2472505Z ##[group]Run npm ci
+2026-12-15T07:30:31.2472702Z [36;1mnpm ci[0m
+2026-12-15T07:30:31.2472856Z [36;1mnpm test[0m
+2026-12-15T07:30:31.2473009Z [36;1mnpm run build[0m
+2026-12-15T07:30:31.2473196Z [36;1mnpm audit --audit-level=high[0m
+2026-12-15T07:30:31.2501943Z shell: /usr/bin/bash -e {0}
+2026-12-15T07:30:31.2502146Z env:
+2026-12-15T07:30:31.2502474Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:31.2502849Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:31.2503148Z ##[endgroup]
+2026-12-15T07:30:32.4818271Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-15T07:30:33.8827150Z 
+2026-12-15T07:30:33.8828179Z added 204 packages, and audited 205 packages in 3s
+2026-12-15T07:30:33.8829834Z 
+2026-12-15T07:30:33.8830170Z 44 packages are looking for funding
+2026-12-15T07:30:33.8830609Z   run `npm fund` for details
+2026-12-15T07:30:33.8866118Z 
+2026-12-15T07:30:33.8866679Z 4 moderate severity vulnerabilities
+2026-12-15T07:30:33.8866966Z 
+2026-12-15T07:30:33.8867118Z To address all issues, run:
+2026-12-15T07:30:33.8867453Z   npm audit fix
+2026-12-15T07:30:33.8867934Z 
+2026-12-15T07:30:33.8868062Z Run `npm audit` for details.
+2026-12-15T07:30:33.9796237Z 
+2026-12-15T07:30:33.9796617Z > commerceflow-web@0.1.0 test
+2026-12-15T07:30:33.9797006Z > vitest run
+2026-12-15T07:30:33.9797132Z 
+2026-12-15T07:30:34.2561034Z 
+2026-12-15T07:30:34.2562786Z [1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/trade-java/trade-java/web[39m
+2026-12-15T07:30:34.2563252Z 
+2026-12-15T07:30:35.2444108Z  [32m✓[39m src/stores/session.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 179[2mms[22m[39m
+2026-12-15T07:30:35.3209147Z  [32m✓[39m src/views/CheckoutPage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 105[2mms[22m[39m
+2026-12-15T07:30:36.0044311Z  [32m✓[39m src/views/ProductPage.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+2026-12-15T07:30:36.1770391Z  [32m✓[39m src/views/OrderTimeline.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+2026-12-15T07:30:36.2287981Z  [32m✓[39m src/views/PaymentPage.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+2026-12-15T07:30:37.6450271Z  [32m✓[39m src/router.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 668[2mms[22m[39m
+2026-12-15T07:30:37.6476235Z    [33m[2m✓[22m[39m sends anonymous routes to login and buyers away from admin routes [33m 666[2mms[22m[39m
+2026-12-15T07:30:37.6550340Z  [32m✓[39m src/views/CatalogAdminPage.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 94[2mms[22m[39m
+2026-12-15T07:30:37.7131390Z  [32m✓[39m src/views/LoginPage.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 67[2mms[22m[39m
+2026-12-15T07:30:38.0587153Z  [32m✓[39m src/catalog.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-12-15T07:30:38.0626446Z 
+2026-12-15T07:30:38.0627576Z [2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+2026-12-15T07:30:38.1715418Z [2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+2026-12-15T07:30:38.1715968Z [2m   Start at [22m 07:30:34
+2026-12-15T07:30:38.1716693Z [2m   Duration [22m 3.80s[2m (transform 548ms, setup 0ms, import 3.99s, tests 1.37s, environment 4.05s)[22m
+2026-12-15T07:30:38.1717117Z 
+2026-12-15T07:30:38.1717126Z 
+2026-12-15T07:30:38.1717296Z > commerceflow-web@0.1.0 build
+2026-12-15T07:30:38.1717615Z > vue-tsc -b && vite build
+2026-12-15T07:30:38.1717795Z 
+2026-12-15T07:30:40.6565089Z [36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+2026-12-15T07:30:40.7332811Z transforming...
+2026-12-15T07:30:44.3565932Z [32m✓[39m 1655 modules transformed.
+2026-12-15T07:30:44.4751875Z rendering chunks...
+2026-12-15T07:30:44.5584215Z computing gzip size...
+2026-12-15T07:30:44.5661374Z [2mdist/[22m[32mindex.html                                    [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:  0.28 kB[22m
+2026-12-15T07:30:44.5662519Z [2mdist/[22m[2massets/[22m[35mCheckoutPage-Cnbxeg5b.css              [39m[1m[2m  0.53 kB[22m[1m[22m[2m │ gzip:  0.28 kB[22m
+2026-12-15T07:30:44.5663624Z [2mdist/[22m[2massets/[22m[35mindex-GzK1yy7v.css                     [39m[1m[2m365.78 kB[22m[1m[22m[2m │ gzip: 49.32 kB[22m
+2026-12-15T07:30:44.5664743Z [2mdist/[22m[2massets/[22m[36m_plugin-vue_export-helper-DlAUqK2U.js  [39m[1m[2m  0.09 kB[22m[1m[22m[2m │ gzip:  0.10 kB[22m
+2026-12-15T07:30:44.5665826Z [2mdist/[22m[2massets/[22m[36mForbiddenPage-y6ceoV7o.js              [39m[1m[2m  0.60 kB[22m[1m[22m[2m │ gzip:  0.49 kB[22m
+2026-12-15T07:30:44.5666835Z [2mdist/[22m[2massets/[22m[36mOrderDesk-BgXiUFeI.js                  [39m[1m[2m  0.69 kB[22m[1m[22m[2m │ gzip:  0.50 kB[22m
+2026-12-15T07:30:44.5668120Z [2mdist/[22m[2massets/[22m[36mWorkspacePage-DP3Tkxaj.js              [39m[1m[2m  0.96 kB[22m[1m[22m[2m │ gzip:  0.65 kB[22m
+2026-12-15T07:30:44.5669327Z [2mdist/[22m[2massets/[22m[36mHomePage-C3YuIEzF.js                   [39m[1m[2m  1.30 kB[22m[1m[22m[2m │ gzip:  0.94 kB[22m
+2026-12-15T07:30:44.5670165Z [2mdist/[22m[2massets/[22m[36mcatalog-Cz_YSAaL.js                    [39m[1m[2m  1.65 kB[22m[1m[22m[2m │ gzip:  0.72 kB[22m
+2026-12-15T07:30:44.5671053Z [2mdist/[22m[2massets/[22m[36mPaymentPage-2pqvb_2x.js                [39m[1m[2m  1.97 kB[22m[1m[22m[2m │ gzip:  1.20 kB[22m
+2026-12-15T07:30:44.5671958Z [2mdist/[22m[2massets/[22m[36mCatalogPage-DrbDi2u0.js                [39m[1m[2m  2.16 kB[22m[1m[22m[2m │ gzip:  1.24 kB[22m
+2026-12-15T07:30:44.5672874Z [2mdist/[22m[2massets/[22m[36mindex-DlqMRTrQ.js                      [39m[1m[2m  2.23 kB[22m[1m[22m[2m │ gzip:  1.06 kB[22m
+2026-12-15T07:30:44.5674095Z [2mdist/[22m[2massets/[22m[36mProductPage-BIaer84t.js                [39m[1m[2m  2.86 kB[22m[1m[22m[2m │ gzip:  1.54 kB[22m
+2026-12-15T07:30:44.5675003Z [2mdist/[22m[2massets/[22m[36mAccountPage-Ct4kYVVi.js                [39m[1m[2m  2.86 kB[22m[1m[22m[2m │ gzip:  1.42 kB[22m
+2026-12-15T07:30:44.5675875Z [2mdist/[22m[2massets/[22m[36mOrderTimeline-q3Fz7epQ.js              [39m[1m[2m  3.85 kB[22m[1m[22m[2m │ gzip:  1.93 kB[22m
+2026-12-15T07:30:44.5676744Z [2mdist/[22m[2massets/[22m[36mCheckoutPage-DrKFB8gi.js               [39m[1m[2m  5.82 kB[22m[1m[22m[2m │ gzip:  2.74 kB[22m
+2026-12-15T07:30:44.5677792Z [2mdist/[22m[2massets/[22m[36mCatalogAdminPage-DdSXRCRb.js           [39m[1m[2m  6.93 kB[22m[1m[22m[2m │ gzip:  2.52 kB[22m
+2026-12-15T07:30:44.5678737Z [2mdist/[22m[2massets/[22m[36mLoginPage-Cfbk5-Rw.js                  [39m[1m[2m 52.98 kB[22m[1m[22m[2m │ gzip: 18.99 kB[22m
+2026-12-15T07:30:44.5679858Z [2mdist/[22m[2massets/[22m[36mindex-CTHIioSm.js                      [39m[1m[2m181.87 kB[22m[1m[22m[2m │ gzip: 70.50 kB[22m
+2026-12-15T07:30:44.5680483Z [32m✓ built in 3.88s[39m
+2026-12-15T07:30:44.8972632Z # npm audit report
+2026-12-15T07:30:44.8972901Z 
+2026-12-15T07:30:44.8973013Z glob  <=14.0.5
+2026-12-15T07:30:44.8973272Z Severity: moderate
+2026-12-15T07:30:44.8974038Z Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+2026-12-15T07:30:44.8975266Z Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces - https://github.com/advisories/GHSA-c6wh-w8c3-cv3g
+2026-12-15T07:30:44.8975947Z Depends on vulnerable versions of minimatch
+2026-12-15T07:30:44.8976332Z fix available via `npm audit fix`
+2026-12-15T07:30:44.8976628Z node_modules/glob
+2026-12-15T07:30:44.8976876Z   js-beautify  >=1.14.9
+2026-12-15T07:30:44.8977216Z   Depends on vulnerable versions of editorconfig
+2026-12-15T07:30:44.8977929Z   Depends on vulnerable versions of glob
+2026-12-15T07:30:44.8978290Z   node_modules/js-beautify
+2026-12-15T07:30:44.8978451Z 
+2026-12-15T07:30:44.8978564Z minimatch  7.0.0 - 11.0.7
+2026-12-15T07:30:44.8979628Z Severity: moderate
+2026-12-15T07:30:44.8980404Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+2026-12-15T07:30:44.8981509Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+2026-12-15T07:30:44.8982052Z fix available via `npm audit fix`
+2026-12-15T07:30:44.8982412Z node_modules/minimatch
+2026-12-15T07:30:44.8982654Z   editorconfig  1.0.3 - 3.0.2
+2026-12-15T07:30:44.8982942Z   Depends on vulnerable versions of minimatch
+2026-12-15T07:30:44.8983238Z   node_modules/editorconfig
+2026-12-15T07:30:44.8983426Z 
+2026-12-15T07:30:44.8983603Z 4 moderate severity vulnerabilities
+2026-12-15T07:30:44.8983821Z 
+2026-12-15T07:30:44.8983934Z To address all issues, run:
+2026-12-15T07:30:44.8984200Z   npm audit fix
+2026-12-15T07:30:44.9072928Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-15T07:30:44.9073256Z with:
+2026-12-15T07:30:44.9073411Z   name: unit-reports
+2026-12-15T07:30:44.9073610Z   path: backend/**/target/surefire-reports/
+2026-12-15T07:30:44.9073861Z   if-no-files-found: warn
+2026-12-15T07:30:44.9074035Z   retention-days: 7
+2026-12-15T07:30:44.9074200Z   compression-level: 6
+2026-12-15T07:30:44.9074375Z   overwrite: false
+2026-12-15T07:30:44.9074539Z   include-hidden-files: false
+2026-12-15T07:30:44.9074714Z env:
+2026-12-15T07:30:44.9075080Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:44.9075479Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T07:30:44.9075766Z ##[endgroup]
+2026-12-15T07:30:45.0268615Z (node:3028) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:30:45.0269620Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:30:45.0641552Z With the provided path, there will be 8 files uploaded
+2026-12-15T07:30:45.0645377Z Artifact name is valid!
+2026-12-15T07:30:45.0646179Z Root directory input is valid!
+2026-12-15T07:30:45.6101997Z Beginning upload of artifact content to blob storage
+2026-12-15T07:30:45.6338467Z (node:3028) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T07:30:46.0318178Z Uploaded bytes 23636
+2026-12-15T07:30:46.1212661Z Finished uploading artifact content to blob storage!
+2026-12-15T07:30:46.1213442Z SHA256 digest of uploaded artifact zip is 9dba24d1f3ec141d840832c82af7743fe48c56e22869655e4190081c016bf7ba
+2026-12-15T07:30:46.1214011Z Finalizing artifact upload
+2026-12-15T07:30:46.5097647Z Artifact unit-reports.zip successfully finalized. Artifact ID 16855045651
+2026-12-15T07:30:46.5098289Z Artifact unit-reports has been successfully uploaded! Final size is 23636 bytes. Artifact ID is 16855045651
+2026-12-15T07:30:46.5103899Z Artifact download URL: https://github.com/JoeyXXia/trade-java/actions/runs/49488452883/artifacts/16855045651
+2026-12-15T07:30:46.5244811Z Post job cleanup.
+2026-12-15T07:30:46.6160102Z (node:3040) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:30:46.6160674Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:30:46.6163124Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-639ca83c42a5937e5f20f58fec452bad3dc132241c2e789fd607d513fd682fb9, not saving cache.
+2026-12-15T07:30:46.6244476Z Post job cleanup.
+2026-12-15T07:30:46.7211157Z (node:3048) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T07:30:46.7211984Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T07:30:46.7350516Z Post job cleanup.
+2026-12-15T07:30:46.8067672Z [command]/usr/bin/git version
+2026-12-15T07:30:46.8101917Z git version 2.56.1
+2026-12-15T07:30:46.8133230Z Temporarily overriding HOME='/home/runner/work/_temp/b8b4d865-4b5a-4b95-87c6-4d59faa5ead7' before making global git config changes
+2026-12-15T07:30:46.8134234Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T07:30:46.8137579Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/trade-java/trade-java
+2026-12-15T07:30:46.8166559Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T07:30:46.8190997Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T07:30:46.8363822Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T07:30:46.8390087Z http.https://github.com/.extraheader
+2026-12-15T07:30:46.8398308Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T07:30:46.8423319Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T07:30:46.8581811Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T07:30:46.8602521Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T07:30:46.8864492Z Cleaning up orphan processes
+2026-12-15T07:30:46.9138065Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

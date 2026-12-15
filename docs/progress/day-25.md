@@ -1,4 +1,6 @@
-# Day25：版本、有限重试与受控重放（进行中）
+# Day25：版本、有限重试与受控重放
+
+最新状态（2026-12-15）：Day25工程与必要验收完成。最终源码29026b4的本机相关15项及远程完整两轮Trade121/provider8项IT均通过；早先本机完整121项是移交边界修正前快照，明确分开记录，不冒称修正后本机全量。Day26未开始，个人学习复现仍独立待完成。
 
 2026-12-15上海，基线a8d92ad。远端main实际一致，Docker返回linux；Day24结项Actions49289149996 completed/success，没有同Day在途业务改动。已读planning三份计划、Day1约束、Day24代码/报告、Inbox/消费者/显式调度及真实fixture。原.gitignore、手册、PDF和其他项目保持独立，不做Day26。
 
@@ -30,7 +32,7 @@ V17显式建版本进度、SQL恢复账本与重放审计；历史水位仅从�
 
 在该编译快照后，另为V17恢复状态补充token/lease形状CHECK，并为重试前原正文加入存储hash校验；完整 `-Pintegration verify` 已启动full-integration.txt，最终以该完整结果为准，不提前标工程完成。管理员权限为真实Spring方法授权验收，尚无新增管理HTTP全链路或浏览器验收。失败/中止结果如出现继续保留，不以重试或跳过伪造绿灯。
 
-## 本机最终完整验收（2026-12-15）
+## 本机完整验收（移交边界修正前，2026-12-15）
 
 最终源码 `./mvnw.cmd -B -ntp -Pintegration verify` 于15:19:07上海BUILD SUCCESS，12分51秒。Trade121项IT（原113+本日Recovery8）、provider8项IT，均0失败/错误/跳过；普通Trade5/provider2项也通过。锁定MySQL、Redis、provider独立JAR、RocketMQ NameServer/Broker均真实参与。MySqlMigrationIT6项通过受限迁移账号V17升级，NotificationInbox7项与Recovery8项在该完整构建再次通过，包含最终CHECK和正文hash校验路径。
 
@@ -47,3 +49,15 @@ V17显式建版本进度、SQL恢复账本与重放审计；历史水位仅从�
 扩展真实Broker T09用例：先耗尽重试到DEAD，排除故障，再显式seek到原Broker offset强制重读；应保持DEAD、Inbox/通知0，再经原审计请求重放才通知1。显式seek是投递重现注入，不假称真实丢失网络ACK。handoff-fix.txt运行全部15项相关真实测试中。此前本机完整121项和两次定向是修正前快照，禁止把它们冒称已验证新增保护；修正后由相关定向及新的远程全量两轮核验，是否再跑本机完整以实际命令记录为准。
 
 handoff-fix.txt于15:27:58上海BUILD SUCCESS，2分52秒，15项真实相关IT及普通7项全部0失败/错误/跳过。T09实际出现retainedRedeliveryCannotBypassDead=true，DEAD强制重读无副作用，审计后原样重放才通知1；仍真实执行版本缺口、预算、升级、租约、审计和方法权限用例。本机没有重复运行修正后的完整121项，不混用修正前完整结果；接下来新提交的远程全量两轮是最终必要验收。
+
+## 最终源码远程完整验收与结项
+
+边界修正[29026b4](https://github.com/JoeyXXia/trade-java/commit/29026b4)已正常推送。最终[Actions49488452883](https://github.com/JoeyXXia/trade-java/actions/runs/49488452883) raw API核对head_sha=29026b44811d229bff53a27e180aa795c5792243，attempt1、completed/success，15:49:58上海更新；checks152348911941与integration152349514556成功。原始jobs日志及[github-actions.json](../reports/day25/github-actions.json)已归档。
+
+两轮真实Linux Docker完整集成每轮Trade121项（原113+Recovery8）、provider8项IT，均0失败/错误/跳过、BUILD SUCCESS，9分16秒/8分45秒；这是测试构建用时，不是性能或242个新增Trade用例。每轮NotificationInbox7/Recovery8均通过，ORDER、POISON、T09、MIGRATION、CRASH、AUDIT、AUTH七组事实各出现两次，新增retainedRedeliveryCannotBypassDead=true也两次，避免误用缺保护的旧提交。既有真实支付/关单、库存、退款履约和Outbox测试均包含在完整回归内。
+
+checks含普通/HTTP、前端测试/构建/high审计门槛成功；实际审计仍有4项中危，不是零漏洞。本机没有新增前端或浏览器验收。修正前Actions49487082755也已completed/success，但只属于1ec9d71旧快照，不能拼入最终源码的两轮数量。本轮未观察到JUnit失败；逻辑复查发现的移交漏洞及后续实质修正仍完整保留，不能因旧测试绿色就省略边界验证。
+
+Day25工程与必要验收完成。已实现的是通知版本水位、每原投递的SQL有限恢复/死信、管理员查看和审计原样重放，以及持久移交后Broker重读的执行权分流；不是RocketMQ原生DLQ、按eventId全局重试限流、通用订单状态投影或新增ORDER_CLOSED事件。原Outbox仍沿Day23无限退避，未知结果可能耗尽恢复预算，必要时人工核对；无全局顺序/新生产HA或容量、严格全程截止/扫描公平性证明。旧券EXPIRED、池超时/释放失败和审计中危等限制不被CI抹掉，个人学习复现、v0.2/v0.3、手册/PDF均独立保留。
+
+仅补录结项文档后正常提交推送，不移动标签或强推；该补录SHA不是上述run的验证SHA。下一轮先核对新CI/在途工作再选Day26，本轮不开始Day26。
