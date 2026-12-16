@@ -1,0 +1,23 @@
+{
+  "id": 49500960384,
+  "headSha": "09bac40d0111d2f740884e10b348df17b57ec5a0",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/49500960384",
+  "jobs": [
+    {
+      "id": 152391006736,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 152391679293,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "meaning": "Prior Day26 closure CI, not Day27 source verification"
+}

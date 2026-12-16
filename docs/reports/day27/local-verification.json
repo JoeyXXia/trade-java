@@ -1,0 +1,73 @@
+{
+  "sourceBase": "09bac40d0111d2f740884e10b348df17b57ec5a0",
+  "setup": [
+    ". ./scripts/env.ps1",
+    "$env:MAVEN_USER_HOME=Join-Path (Get-Location) '.tools/maven-user'"
+  ],
+  "sourceBlobs": {
+    "BrokerFaultProxy.java": "65672d81bc3bfe50f436137c639117b7cba13ab6",
+    "BrokerFailureWindowsIT.java": "760152f329306c7f8ba2358d6d881a24b373b3ba",
+    "OutboxRelayIT.java": "d24db40c0ee7674d8c6f5247091d2bfd84345cf8"
+  },
+  "initialTargeted": {
+    "command": "./mvnw.cmd -B -ntp -Pintegration -Dit.test=BrokerFailureWindowsIT,OutboxRelayIT,NotificationInboxIT,NotificationRecoveryIT -Dfailsafe.failIfNoSpecifiedTests=false verify",
+    "log": "targeted.txt",
+    "meaning": "Before fixture refinements and before pre-shutdown offset proof",
+    "tradeIT": 23,
+    "ordinaryTrade": 5,
+    "ordinaryProvider": 2,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duration": "04:46 min",
+    "finished": "2026-12-16T15:04:34+08:00"
+  },
+  "preShutdownProofTargeted": {
+    "log": "targeted-final.txt",
+    "tradeIT": 4,
+    "duration": "01:26 min",
+    "finished": "2026-12-16T15:06:49+08:00",
+    "meaning": "Includes atomic order/event fixture and old connection drain; does not include later pre-shutdown query",
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "preShutdownProofFull": {
+    "command": "./mvnw.cmd -B -ntp -Pintegration verify",
+    "log": "full-integration.txt",
+    "meaning": "Pre-additional-assertion working tree, not a published source SHA; excludes later independent Broker query before shutdown",
+    "brokerFailureWindowsITBlob": "a59379a42607b705343686df7518d345b3911617",
+    "tradeIT": 132,
+    "providerIT": 8,
+    "ordinaryTrade": 5,
+    "ordinaryProvider": 2,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duration": "14:25 min",
+    "finished": "2026-12-16T15:21:30+08:00"
+  },
+  "finalTargeted": {
+    "command": "./mvnw.cmd -B -ntp -Pintegration -Dit.test=BrokerFailureWindowsIT -Dfailsafe.failIfNoSpecifiedTests=false verify",
+    "log": "response-proof.txt",
+    "tradeIT": 4,
+    "ordinaryTrade": 5,
+    "ordinaryProvider": 2,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duration": "01:26 min",
+    "finished": "2026-12-16T15:23:20+08:00",
+    "droppedOnewayCommitFrames": 2,
+    "brokerOffsetAdvancedBeforeShutdown": true
+  },
+  "limits": [
+    "Final-source local full run not performed; final-source remote full verification pending",
+    "Error injection is not JVM kill",
+    "T09 production commit request is oneway; lost success response is an explicit synchronous OffsetStore API comparison",
+    "Dropped frames are real loopback TCP remoting frames; no Broker response is fabricated",
+    "Restart replay uses no forced seek; probes query READ_FROM_STORE and never assign or poll",
+    "Synthetic notification event fixture is not full payment HTTP flow",
+    "No Broker disk crash/restart or multi-owner rebalance coverage; historical limits remain"
+  ]
+}
