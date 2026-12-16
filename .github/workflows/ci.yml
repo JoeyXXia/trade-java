@@ -38,6 +38,8 @@ jobs:
           docker compose --env-file deploy/versions.env -f deploy/mq/compose.yml config --quiet
       - name: Bootstrap pinned Maven with bounded retries
         shell: bash
+        env:
+          MVNW_VERBOSE: 'true'
         run: |
           for attempt in 1 2 3; do
             if bash ./mvnw -v; then exit 0; fi
@@ -106,6 +108,8 @@ jobs:
           timeout 5 bash -c '</dev/tcp/127.0.0.1/10911'
       - name: Bootstrap pinned Maven with bounded retries
         shell: bash
+        env:
+          MVNW_VERBOSE: 'true'
         run: |
           for attempt in 1 2 3; do
             if bash ./mvnw -v; then exit 0; fi
