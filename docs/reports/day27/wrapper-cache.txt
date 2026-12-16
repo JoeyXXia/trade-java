@@ -1,0 +1,5 @@
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: H:\codex\��Ŀ\java-trade\.tools\maven-user\wrapper\dists\apache-maven-3.9.11\4f0e183c191a2b23ef4fb3e21f47fb4dfb288b14a2a90a846bd28e12986b5ace
+Java version: 21.0.13, vendor: Eclipse Adoptium, runtime: H:\codex\��Ŀ\java-trade\.tools\jdk-21.0.13+9
+Default locale: zh_CN, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"

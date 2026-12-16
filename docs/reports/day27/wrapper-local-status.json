@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "meaning": "Windows Wrapper download produced no version output before explicit cancellation; not claimed as successful download or checksum validation",
+  "status": "cancelled",
+  "command": "./mvnw.cmd -v"
+}

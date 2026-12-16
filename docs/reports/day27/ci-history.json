@@ -1,0 +1,61 @@
+{
+  "initial": {
+    "sourceCommit": "0fd16daa795b5cd204b71cb13c72da047194fd37",
+    "runId": 49743539634,
+    "attempts": [
+      {
+        "attempt": 1,
+        "checks": 153237624049,
+        "integration": 153237907502,
+        "conclusion": "failure",
+        "integrationConclusion": "skipped",
+        "phase": "Maven distribution download, 3 wget failures; unit/frontend not executed",
+        "log": "github-attempt1-checks-153237624049.txt"
+      },
+      {
+        "attempt": 2,
+        "checks": 153239231829,
+        "integration": 153239477341,
+        "conclusion": "failure",
+        "integrationConclusion": "skipped",
+        "phase": "Maven distribution download, 3 wget failures; unit/frontend not executed",
+        "log": "github-attempt2-checks-153239231829.txt"
+      }
+    ]
+  },
+  "diagnostic": {
+    "sourceCommit": "1fcae724c26629e924dccc9af9888955dc3a4f30",
+    "runId": 49744398358,
+    "attempt": 1,
+    "checks": 153240438284,
+    "integration": 153240719560,
+    "conclusion": "failure",
+    "integrationConclusion": "skipped",
+    "observedHttpStatus": 429,
+    "observedHttpStatusCount": 3,
+    "log": "github-diagnostic-checks-153240438284.txt"
+  },
+  "retryAuth": {
+    "connectorActionsWrite": "403 Resource not accessible by integration",
+    "existingGitAuthOfficialApi": "201 rerun-failed-jobs",
+    "credentialsPrintedOrSaved": false
+  },
+  "remediation": {
+    "sourceCommit": "5a3fb73358f6706b4650dbc4ab8fe6e6a053febd",
+    "url": "https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.zip",
+    "sameVersion": "3.9.11",
+    "sameSha256": "0d7125e8c91097b36edb990ea5934e6c68b4440eef4ea96510a0f6815e7eeadb",
+    "dependencyRepositoryChanged": false,
+    "centralAliasRotation": false,
+    "runId": 49744972003,
+    "finalResult": "completed/success; details in github-actions.json",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "localDistribution": {
+    "freshArchiveDownload": "cancelled; not claimed successful",
+    "existingProjectZipSha256": "0d7125e8c91097b36edb990ea5934e6c68b4440eef4ea96510a0f6815e7eeadb",
+    "cacheWarmup": "Existing matching zip expanded into project cache; no system install or cache upload",
+    "wrapperVersionRunLog": "wrapper-cache.txt"
+  }
+}

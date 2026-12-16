@@ -62,12 +62,29 @@
     "brokerOffsetAdvancedBeforeShutdown": true
   },
   "limits": [
-    "Final-source local full run not performed; final-source remote full verification pending",
+    "Final-source local full not performed; final source verified by Actions49744972003 two complete real-engine rounds",
     "Error injection is not JVM kill",
     "T09 production commit request is oneway; lost success response is an explicit synchronous OffsetStore API comparison",
     "Dropped frames are real loopback TCP remoting frames; no Broker response is fabricated",
     "Restart replay uses no forced seek; probes query READ_FROM_STORE and never assign or poll",
     "Synthetic notification event fixture is not full payment HTTP flow",
     "No Broker disk crash/restart or multi-owner rebalance coverage; historical limits remain"
-  ]
+  ],
+  "sourceCommit": "5a3fb73358f6706b4650dbc4ab8fe6e6a053febd",
+  "finalSourceRemoteFull": {
+    "runId": 49744972003,
+    "attempt": 1,
+    "headSha": "5a3fb73358f6706b4650dbc4ab8fe6e6a053febd",
+    "rounds": 2,
+    "tradeITPerRound": 132,
+    "providerITPerRound": 8,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "durations": [
+      "10:04 min",
+      "09:16 min"
+    ],
+    "evidence": "github-actions.json"
+  }
 }

@@ -1,0 +1,6 @@
+{
+  "localArchiveDownload": "cancelled-without-success-claim",
+  "cacheSource": ".tools/maven.zip",
+  "sha256": "0d7125e8c91097b36edb990ea5934e6c68b4440eef4ea96510a0f6815e7eeadb",
+  "meaning": "Existing zip measured against unchanged pinned SHA256, expanded into project wrapper cache; fresh archive URL download is verified by CI only"
+}

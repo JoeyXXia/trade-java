@@ -1,0 +1,91 @@
+{
+  "runId": 49744972003,
+  "attempt": 1,
+  "sourceCommit": "5a3fb73358f6706b4650dbc4ab8fe6e6a053febd",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/49744972003",
+  "updatedAt": "2026-12-16T07:56:17Z",
+  "jobs": [
+    {
+      "id": 153242291537,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-153242291537.txt"
+    },
+    {
+      "id": 153242930858,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-153242930858.txt"
+    }
+  ],
+  "rounds": [
+    {
+      "tradeIT": 132,
+      "providerIT": 8,
+      "ordinaryTrade": 5,
+      "ordinaryProvider": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "duration": "10:04 min",
+      "droppedOnewayCommitFrames": 2,
+      "responseBeforeShutdownConfirmed": true
+    },
+    {
+      "tradeIT": 132,
+      "providerIT": 8,
+      "ordinaryTrade": 5,
+      "ordinaryProvider": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "duration": "09:16 min",
+      "droppedOnewayCommitFrames": 2,
+      "responseBeforeShutdownConfirmed": true
+    }
+  ],
+  "verified": {
+    "trade132Rounds": 2,
+    "provider8Rounds": 2,
+    "newWindows4Rounds": 2,
+    "inbox7Rounds": 2,
+    "recovery8Rounds": 2,
+    "responseBeforeShutdownRounds": 2,
+    "deadRedeliveryGuardRounds": 2,
+    "buildSuccess": 2,
+    "markers": {
+      "T08_BEFORE": 2,
+      "T08_AFTER": 2,
+      "T09_REQUEST": 2,
+      "T09_RESPONSE": 2
+    }
+  },
+  "checks": {
+    "frontendTestFiles": 9,
+    "frontendTests": 27,
+    "frontendBuild": "success",
+    "npmAuditHighGate": "success",
+    "moderateVulnerabilities": 4
+  },
+  "distribution": {
+    "url": "https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.zip",
+    "version": "3.9.11",
+    "unchangedSha256": "0d7125e8c91097b36edb990ea5934e6c68b4440eef4ea96510a0f6815e7eeadb",
+    "freshHttp200InChecks": true,
+    "checksBootstrap": "success",
+    "integrationBootstrap": "success"
+  },
+  "priorFailures": "ci-history.json",
+  "limits": [
+    "Two rounds repeat the same 132 Trade tests, including 4 new Day27 cases; not 264 new tests",
+    "Final-source local full was not rerun; pre-shutdown-proof local full is a different snapshot",
+    "Production offset commit is oneway; lost success response is a synchronous OffsetStore API comparison",
+    "Error injection is not actual JVM kill; no Broker disk restart or multiple deployed queue owners tested",
+    "Local fresh archive download was cancelled; existing matching zip cache reuse is separately recorded",
+    "Later report-only closure commit is distinct from this CI source SHA"
+  ]
+}
