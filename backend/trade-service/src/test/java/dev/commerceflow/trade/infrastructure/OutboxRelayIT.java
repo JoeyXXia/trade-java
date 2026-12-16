@@ -21,22 +21,30 @@ class OutboxRelayIT {
     static GenericContainer<?> namesrv, broker;
     static RocketMqTransport transport;
     static String address;
+    static BrokerFaultProxy faultProxy;
     static final String TOPIC = "Day23Outbox";
     static final String GROUP = "Day23Readers";
     static class FixedBroker extends GenericContainer<FixedBroker> {
         FixedBroker(int port) { super(TestImages.locked("ROCKETMQ_IMAGE", "apache/rocketmq")); addFixedExposedPort(port, port); }
+        FixedBroker(int port,int mapped) { super(TestImages.locked("ROCKETMQ_IMAGE", "apache/rocketmq")); addFixedExposedPort(mapped, port); }
     }
     @BeforeAll static void start() throws Exception {
+        start(false);
+    }
+    // Only Day27 opts into a loopback TCP fault proxy; other classes retain the original route.
+    static void start(boolean faults) throws Exception {
         db = new OutboxDatabaseFixture(); network = Network.newNetwork();
         int port;
         do { try (var socket = new ServerSocket(0)) { port = socket.getLocalPort(); } } while (port >= 65535);
+        int mapped=port;
+        if(faults){faultProxy=new BrokerFaultProxy(mapped);port=faultProxy.port();}
         namesrv = new GenericContainer<>(TestImages.locked("ROCKETMQ_IMAGE", "apache/rocketmq"))
                 .withNetwork(network).withNetworkAliases("namesrv")
                 .withEnv("JAVA_OPT_EXT", "-Xms64m -Xmx128m -Xmn64m")
                 .withCommand("sh", "mqnamesrv").withExposedPorts(9876)
                 .waitingFor(Wait.forListeningPort()).withStartupTimeout(Duration.ofSeconds(90));
         namesrv.start();
-        broker = new FixedBroker(port).withNetwork(network)
+        broker = new FixedBroker(port,mapped).withNetwork(network)
                 .withEnv("JAVA_OPT_EXT", "-Xms128m -Xmx256m -Xmn64m")
                 .withCopyToContainer(Transferable.of("brokerClusterName=Day23\nbrokerName=day23-broker\nbrokerId=0\n"
                         + "brokerIP1=127.0.0.1\nlistenPort=" + port + "\nautoCreateTopicEnable=false\n"
@@ -69,6 +77,7 @@ class OutboxRelayIT {
         if (namesrv != null) namesrv.close();
         if (network != null) network.close();
         if (db != null) db.close();
+        if (faultProxy != null) { var proxy=faultProxy;faultProxy=null;proxy.close(); }
     }
     @BeforeEach void reset() { db.reset(); }
 
