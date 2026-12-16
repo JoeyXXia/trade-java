@@ -1,0 +1,52 @@
+{
+  "sourceBase": "96010eb3e51a8e8514b7b6c7d040c69204cada67",
+  "setup": [
+    ". ./scripts/env.ps1",
+    "$env:MAVEN_USER_HOME=Join-Path (Get-Location) '.tools/maven-user'"
+  ],
+  "targeted": {
+    "command": "./mvnw.cmd -B -ntp -Pintegration -Dit.test=OrderCreationIT,RefundFlowIT#providerSuccessWithDiscardedHttpResponseRecoversByQuery,ReturnFlowIT#timelineShowsCommittedRefundAndReturnWithOwnerIsolation -Dfailsafe.failIfNoSpecifiedTests=false verify",
+    "tradeIT": 9,
+    "ordinaryTrade": 5,
+    "ordinaryProvider": 2,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duration": "02:26 min",
+    "finished": "2026-12-16T16:11:06+08:00",
+    "log": "targeted.txt"
+  },
+  "full": {
+    "command": "./mvnw.cmd -B -ntp -Pintegration verify",
+    "tradeIT": 134,
+    "providerIT": 8,
+    "ordinaryTrade": 5,
+    "ordinaryProvider": 2,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duration": "14:38 min",
+    "finished": "2026-12-16T16:27:07+08:00",
+    "log": "full-integration.txt",
+    "caseEvidence": "core-evidence.json"
+  },
+  "stock500": {
+    "submittedRequests": 500,
+    "capacity": 125,
+    "reserved": 112,
+    "insufficient": 29,
+    "poolTimeout": 359,
+    "releaseRequests": 500,
+    "releaseResult": "RELEASED=500, idempotent calls included; all 112 unique orders released",
+    "notCapacityCertification": true
+  },
+  "limits": [
+    "No production data repair or cross-provider database join",
+    "ReadOnly transaction configuration is not a SELECT-only credential proof",
+    "Audit zero on empty database is not acceptance; tests require observed orders",
+    "SQL audit is a limited local ledger check, not complete event history or all business rule proof",
+    "POOL_TIMEOUT is a failed request, not masked by green JUnit; historical pool/release limitations retained",
+    "No new browser recording, full new-machine restore, production capacity or personal learning claim",
+    "v0.4 is not created until final-source remote checks succeed; tags v0.2/v0.3 remain unchanged"
+  ]
+}

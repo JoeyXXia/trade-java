@@ -1,0 +1,157 @@
+{
+  "scope": "Whitelisted local full IT-only XML facts; mixed ordinary Test reports excluded; no system properties/credentials/XML artifacts uploaded",
+  "sourceBase": "96010eb3e51a8e8514b7b6c7d040c69204cada67",
+  "sourceBlobs": {
+    "scripts/sql/day28-trade-audit.sql": "df11ac1432cda2f33c2cbf5f93c6f55280578048",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/CoreAudit.java": "f5d575567a9a262d1c809cbf6fe21aef1eaabf33",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/OrderCreationIT.java": "4089d129cfcf056dd0add5cbe3e5a352e7457b80",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/RefundFlowIT.java": "ef5fbc0ecd3a690d8254a608c422b15083360ac4",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/ReturnFlowIT.java": "866a6aaeb0cea87ca5dab75dfd2bad9721c89096"
+  },
+  "localFull": {
+    "failures": 0,
+    "ordinaryTrade": 5,
+    "tradeIT": 134,
+    "finished": "2026-12-16T16:27:07+08:00",
+    "ordinaryProvider": 2,
+    "providerIT": 8,
+    "skips": 0,
+    "errors": 0,
+    "log": "full-integration.txt",
+    "duration": "14:38 min"
+  },
+  "coreCases": {
+    "T01": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.AuthorizationIT",
+        "name": "persistedOrderOwnerControlsAccessNotCallerSuppliedUserId",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.RefundFlowIT",
+        "name": "wrongOwnerUnpaidAndProviderPartialRefundAreRejected",
+        "passed": true
+      }
+    ],
+    "T02": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.OrderCreationIT",
+        "name": "sameKeyConcurrentCanonicalRequestsCreateOneOrderAndChangedRequestConflicts",
+        "passed": true
+      }
+    ],
+    "T03": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.InventoryReservationsIT",
+        "name": "contentionGradientsReconcileCommittedFacts(int)[1]",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.InventoryReservationsIT",
+        "name": "contentionGradientsReconcileCommittedFacts(int)[2]",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.InventoryReservationsIT",
+        "name": "contentionGradientsReconcileCommittedFacts(int)[3]",
+        "passed": true
+      }
+    ],
+    "T04": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.OrderCreationIT",
+        "name": "secondSkuInsufficientRollsBackOrderCouponPriceInventoryAndKey",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.OrderCreationIT",
+        "name": "outboxFailureRollsBackAllPreviouslyWrittenFacts",
+        "passed": true
+      }
+    ],
+    "T05": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.PaymentFlowIT",
+        "name": "forgeryWrongAmountCurrencyAndUnsupportedLateEventHaveNoEffect",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.PaymentFlowIT",
+        "name": "finalWriteFailureRollsBackThenSameEventRecovers",
+        "passed": true
+      }
+    ],
+    "T06": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.OrderClosureIT",
+        "name": "paymentAndClosureRaceConvergesToProviderWinner",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.OrderClosureIT",
+        "name": "unknownProviderFailureKeepsClosingAndHoldsUntilRetry",
+        "passed": true
+      }
+    ],
+    "T07": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.RefundFlowIT",
+        "name": "concurrentFullRefundOnceKeepsPaidAndUsedAndReleasesOnlyReservedStock",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.ReturnFlowIT",
+        "name": "concurrentReturnRestoresPhysicalExactlyOnceAndKeepsReservedZero",
+        "passed": true
+      }
+    ],
+    "T08": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT",
+        "name": "committedOutboxBeforeWireSendRecoversWithOneDelivery",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT",
+        "name": "sendAcceptedBeforeMarkDuplicatesButConsumerEffectRemainsOne",
+        "passed": true
+      }
+    ],
+    "T09": [
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT",
+        "name": "productionOnewayCommitRequestDroppedOnTcpReplaysAfterRestart",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT",
+        "name": "synchronousOffsetResponseDroppedLeavesClientUnknownButBrokerAdvanced",
+        "passed": true
+      },
+      {
+        "suite": "dev.commerceflow.trade.infrastructure.NotificationRecoveryIT",
+        "name": "realBrokerDeadLetterReplayKeepsIdentityAndSingleBusinessEffect",
+        "passed": true
+      }
+    ]
+  },
+  "stockRegressionStdout": [
+    "DAY10 concurrency=100 capacity=25 elapsedMs=1578.762 p50Ms=1064.151 p95Ms=1523.432 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+    "DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+    "DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+    "DAY10 concurrency=200 capacity=50 elapsedMs=2706.310 p50Ms=1806.098 p95Ms=2611.514 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+    "DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+    "DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+    "DAY10 concurrency=500 capacity=125 elapsedMs=3253.634 p50Ms=3032.654 p95Ms=3041.591 outcomes={INSUFFICIENT_STOCK=29, POOL_TIMEOUT=359, RESERVED=112}",
+    "DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+    "DAY10 concurrency=500 releaseRequests=500 uniqueOrders=112 allOrdersReleased=true balancesReconciled=true"
+  ],
+  "stockLimit": "Regression observations, not standalone HTTP load or capacity certification; POOL_TIMEOUT is a failed request",
+  "auditFacts": [
+    "DAY28 AUDIT stage=created checks=10 violations=0 nonEmpty=true readOnlySnapshot=true",
+    "DAY28 AUDIT stage=restored checks=10 violations=0 nonEmpty=true readOnlySnapshot=true",
+    "DAY28 NEGATIVE stock=1 subtotal=1 lines=1 restoredZero=true isolatedDatabase=true",
+    "DAY28 AUDIT stage=refund_recovered checks=10 violations=0 nonEmpty=true readOnlySnapshot=true",
+    "DAY28 AUDIT stage=returned checks=10 violations=0 nonEmpty=true readOnlySnapshot=true"
+  ]
+}

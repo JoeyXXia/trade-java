@@ -1,0 +1,22 @@
+{
+  "id": 49748875326,
+  "headSha": "96010eb3e51a8e8514b7b6c7d040c69204cada67",
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 153255111254,
+      "name": "checks",
+      "conclusion": "failure"
+    },
+    {
+      "id": 153255639042,
+      "name": "integration",
+      "conclusion": "skipped"
+    }
+  ],
+  "failure": "Parent POM resolution from Central HTTP429; integration skipped; not a business assertion failure",
+  "log": "base-ci-failure.txt",
+  "priorNecessarySource": "Day27 5a3fb73 already has two successful real full rounds"
+}

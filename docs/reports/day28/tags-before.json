@@ -1,0 +1,12 @@
+{
+  "v02": {
+    "tagObject": "f3ba960d6bf33d429173a84f54df9044034213bb",
+    "commit": "8fab2bde86b0ce7e1b151e4cf60711ed2e4fbe84"
+  },
+  "v03": {
+    "tagObject": "4f9a348ae7e25d1ed98a963d834c402c00384f71",
+    "commit": "b27f29695d4801cff45988ad501fa75618ff2370"
+  },
+  "v04RemoteBefore": "absent",
+  "mainBefore": "96010eb3e51a8e8514b7b6c7d040c69204cada67"
+}
