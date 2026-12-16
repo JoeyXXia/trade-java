@@ -60,4 +60,23 @@ class OrderCreationIT {
  @Test void secondSkuInsufficientRollsBackOrderCouponPriceInventoryAndKey()throws Exception{long coupon=claim(buyer,campaignId(2));String key=UUID.randomUUID().toString();var before=facts();evidence("stock-before",before);var tooMany=new Request(List.of(new Item(Long.toString(a),2),new Item(Long.toString(b),11)),Long.toString(coupon));expect(order(buyer,key,Map.of("pricing",tooMany,"receiver","fixture","address","fixture")),409);var after=facts();evidence("stock-after-rejected",after);assertThat(after).isEqualTo(before);assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM trade_order WHERE buyer_id=?",Long.class,buyer.id())).isZero();assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM price_snapshot WHERE buyer_id=?",Long.class,buyer.id())).isZero();assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_reservation WHERE buyer_id=?",Long.class,buyer.id())).isZero();assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM order_request WHERE buyer_id=?",Long.class,buyer.id())).isZero();assertThat(jdbc.queryForObject("SELECT state FROM coupon_claim WHERE id=?",String.class,coupon)).isEqualTo("AVAILABLE");assertThat(jdbc.queryForObject("SELECT reserved FROM inventory_stock WHERE sku_id=?",Long.class,a)).isZero();expect(order(buyer,key,body(coupon)),201);evidence("stock-after-successful-retry",facts());}
  @Test void outboxFailureRollsBackAllPreviouslyWrittenFacts()throws Exception{long coupon=claim(buyer,campaignId(2));var before=facts();evidence("outbox-before",before);long fence=jdbc.queryForObject("SELECT COALESCE(MAX(id),0) FROM trade_order",Long.class);jdbc.execute("ALTER TABLE trade_outbox ADD CONSTRAINT fixture_outbox_failure CHECK(order_id<="+fence+")");try{expect(order(buyer,UUID.randomUUID().toString(),body(coupon)),503);}finally{jdbc.execute("ALTER TABLE trade_outbox DROP CHECK fixture_outbox_failure");}var after=facts();evidence("outbox-after-rejected",after);assertThat(after).isEqualTo(before);assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM trade_order WHERE buyer_id=?",Long.class,buyer.id())).isZero();assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM price_snapshot WHERE buyer_id=?",Long.class,buyer.id())).isZero();assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM inventory_reservation WHERE buyer_id=?",Long.class,buyer.id())).isZero();assertThat(jdbc.queryForObject("SELECT state FROM coupon_claim WHERE id=?",String.class,coupon)).isEqualTo("AVAILABLE");assertThat(jdbc.queryForObject("SELECT reserved FROM inventory_stock WHERE sku_id=?",Long.class,a)).isZero();}
  @Test void responseRetryUsesOriginalSnapshotEvenAfterCatalogChanges()throws Exception{String key=UUID.randomUUID().toString();var first=expect(order(buyer,key,body(null)),201);jdbc.update("UPDATE catalog_sku SET price_cents=9000 WHERE id=?",a);var replay=expect(order(buyer,key,body(null)),200);assertThat(replay).isEqualTo(first);assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM order_request WHERE buyer_id=?",Long.class,buyer.id())).isOne();assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM trade_outbox WHERE order_id=?",Long.class,first.path("id").asText())).isOne();}
+ @Test void coreAuditAcceptsRealOrderWithoutChangingFacts()throws Exception{
+  long coupon=claim(buyer,campaignId(2));expect(order(buyer,UUID.randomUUID().toString(),body(coupon)),201);
+  var before=facts();CoreAudit.assertZero(jdbc,manager,"created");assertThat(facts()).isEqualTo(before);
+ }
+ @Test void coreAuditDetectsBalanceAndAmountDriftThenRestores()throws Exception{
+  long id=Long.parseLong(expect(order(buyer,UUID.randomUUID().toString(),body(null)),201).path("id").asText());
+  try{
+   jdbc.update("UPDATE inventory_stock SET reserved=reserved+1 WHERE sku_id=?",a);
+   jdbc.update("UPDATE price_snapshot_line SET quantity=quantity+1 WHERE order_id=? AND sku_id=?",id,a);
+   var counts=CoreAudit.inspect(jdbc,manager);
+   assertThat(counts.get("stock_reserved")).isEqualTo(1);assertThat(counts.get("snapshot_subtotal")).isEqualTo(1);
+   assertThat(counts.get("order_line_quantities")).isEqualTo(1);
+  }finally{
+   jdbc.update("UPDATE price_snapshot_line SET quantity=quantity-1 WHERE order_id=? AND sku_id=?",id,a);
+   jdbc.update("UPDATE inventory_stock SET reserved=reserved-1 WHERE sku_id=?",a);
+  }
+  CoreAudit.assertZero(jdbc,manager,"restored");
+  System.out.println("DAY28 NEGATIVE stock=1 subtotal=1 lines=1 restoredZero=true isolatedDatabase=true");
+ }
 }
