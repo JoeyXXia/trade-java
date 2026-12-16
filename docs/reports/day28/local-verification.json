@@ -47,6 +47,25 @@
     "SQL audit is a limited local ledger check, not complete event history or all business rule proof",
     "POOL_TIMEOUT is a failed request, not masked by green JUnit; historical pool/release limitations retained",
     "No new browser recording, full new-machine restore, production capacity or personal learning claim",
-    "v0.4 is not created until final-source remote checks succeed; tags v0.2/v0.3 remain unchanged"
-  ]
+    "v0.4 created only after final-source remote checks succeeded; remote target verified; v0.2/v0.3 unchanged"
+  ],
+  "sourceCommit": "9ab815329dee6e37f22d877d90efc8407c47812a",
+  "finalSourceRemoteFull": {
+    "runId": 49754054583,
+    "attempt": 1,
+    "headSha": "9ab815329dee6e37f22d877d90efc8407c47812a",
+    "rounds": 2,
+    "tradeITPerRound": 134,
+    "providerITPerRound": 8,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "durations": [
+      "11:31 min",
+      "10:50 min"
+    ],
+    "evidence": "github-actions.json"
+  },
+  "engineeringTag": "v0.4",
+  "engineeringTagTarget": "9ab815329dee6e37f22d877d90efc8407c47812a"
 }

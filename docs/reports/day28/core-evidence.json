@@ -153,5 +153,7 @@
     "DAY28 NEGATIVE stock=1 subtotal=1 lines=1 restoredZero=true isolatedDatabase=true",
     "DAY28 AUDIT stage=refund_recovered checks=10 violations=0 nonEmpty=true readOnlySnapshot=true",
     "DAY28 AUDIT stage=returned checks=10 violations=0 nonEmpty=true readOnlySnapshot=true"
-  ]
+  ],
+  "measuredFilesMatchCiHead": "9ab815329dee6e37f22d877d90efc8407c47812a",
+  "remoteEvidence": "github-actions.json (separate remote run; coreCases remain local XML facts)"
 }

@@ -1,0 +1,109 @@
+{
+  "runId": 49754054583,
+  "attempt": 1,
+  "sourceCommit": "9ab815329dee6e37f22d877d90efc8407c47812a",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/49754054583",
+  "updatedAt": "2026-12-16T08:56:51Z",
+  "jobs": [
+    {
+      "id": 153272301364,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-153272301364.txt"
+    },
+    {
+      "id": 153273242044,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-153273242044.txt"
+    }
+  ],
+  "rounds": [
+    {
+      "tradeIT": 134,
+      "providerIT": 8,
+      "ordinaryTrade": 5,
+      "ordinaryProvider": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "duration": "11:31 min"
+    },
+    {
+      "tradeIT": 134,
+      "providerIT": 8,
+      "ordinaryTrade": 5,
+      "ordinaryProvider": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "duration": "10:50 min"
+    }
+  ],
+  "verified": {
+    "trade134Rounds": 2,
+    "provider8Rounds": 2,
+    "ordinaryTrade5Rounds": 2,
+    "ordinaryProvider2Rounds": 2,
+    "negativeRestoredRounds": 2,
+    "buildSuccess": 2,
+    "suiteRounds": {
+      "AuthorizationIT": 2,
+      "OrderCreationIT": 2,
+      "InventoryReservationsIT": 2,
+      "PaymentFlowIT": 2,
+      "OrderClosureIT": 2,
+      "RefundFlowIT": 2,
+      "ReturnFlowIT": 2,
+      "BrokerFailureWindowsIT": 2,
+      "NotificationInboxIT": 2,
+      "NotificationRecoveryIT": 2,
+      "OutboxRelayIT": 2,
+      "OutboxStoreIT": 2
+    },
+    "auditRounds": {
+      "created": 2,
+      "restored": 2,
+      "refund_recovered": 2,
+      "returned": 2
+    }
+  },
+  "checks": {
+    "frontendTestFiles": 9,
+    "frontendTests": 27,
+    "frontendBuild": "success",
+    "npmAuditHighGate": "success",
+    "moderateVulnerabilities": 4
+  },
+  "stockRegressionStdout": [
+    "2026-12-16T08:44:30.7374908Z DAY10 concurrency=100 capacity=25 elapsedMs=578.429 p50Ms=383.538 p95Ms=554.866 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+    "2026-12-16T08:44:31.0580480Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+    "2026-12-16T08:44:32.3395686Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+    "2026-12-16T08:44:32.6395905Z DAY10 concurrency=200 capacity=50 elapsedMs=1141.105 p50Ms=758.010 p95Ms=1096.022 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+    "2026-12-16T08:44:33.2658409Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+    "2026-12-16T08:44:33.2659101Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+    "2026-12-16T08:44:36.4509127Z DAY10 concurrency=500 capacity=125 elapsedMs=2724.797 p50Ms=1747.013 p95Ms=2631.701 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}",
+    "2026-12-16T08:44:37.8523516Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+    "2026-12-16T08:44:37.8639892Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true",
+    "2026-12-16T08:55:21.0065693Z DAY10 concurrency=100 capacity=25 elapsedMs=603.447 p50Ms=404.269 p95Ms=578.038 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+    "2026-12-16T08:55:21.2330524Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+    "2026-12-16T08:55:21.2331396Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+    "2026-12-16T08:55:22.8121304Z DAY10 concurrency=200 capacity=50 elapsedMs=1172.463 p50Ms=798.742 p95Ms=1133.983 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+    "2026-12-16T08:55:23.4125320Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+    "2026-12-16T08:55:23.4283361Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+    "2026-12-16T08:55:26.7159241Z DAY10 concurrency=500 capacity=125 elapsedMs=2860.080 p50Ms=1892.513 p95Ms=2757.355 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}",
+    "2026-12-16T08:55:28.1178291Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+    "2026-12-16T08:55:28.1179203Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true"
+  ],
+  "limits": [
+    "Two rounds repeat the same 134 Trade tests (2 new Day28 tests), not 268 new tests",
+    "Local 500 gradient still has 359 POOL_TIMEOUT failures; hosted runner outcomes do not erase this capacity limit",
+    "SQL audit is limited to local Trade checks, not cross-provider consistency or full message history proof",
+    "T03 is business/transaction regression, not standalone HTTP throughput certification",
+    "This validates source 9ab8153; later final report commit and tag-triggered CI runs are distinct"
+  ]
+}

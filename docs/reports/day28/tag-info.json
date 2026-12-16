@@ -1,0 +1,14 @@
+{
+  "tag": "v0.4",
+  "targetCommit": "9ab815329dee6e37f22d877d90efc8407c47812a",
+  "tagObject": "5be735ac614956738c152f264bc574dff7f1c1ad",
+  "created": "2026-12-16T17:00:41+08:00",
+  "remoteTargetVerified": true,
+  "validatedMainRun": 49754054583,
+  "validatedRunAttempt": 1,
+  "oldTagsUnchanged": true,
+  "v02TagObject": "f3ba960d6bf33d429173a84f54df9044034213bb",
+  "v03TagObject": "4f9a348ae7e25d1ed98a963d834c402c00384f71",
+  "scope": "Engineering snapshot only; personal learning and capacity certification remain separate",
+  "remoteHistoricalTagsMatchBeforeRecord": true
+}
