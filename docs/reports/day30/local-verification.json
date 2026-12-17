@@ -1,0 +1,62 @@
+{
+  "source": "e61dc015c60400cd6222705d6bfa2979006208ac",
+  "dockerOs": "linux",
+  "mysql": "8.4.13 pinned digest",
+  "targeted": {
+    "ordinaryContracts": 5,
+    "inventoryIT": 6,
+    "failure": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 38.82,
+    "finished": "2026-12-17T16:00:57+08:00",
+    "log": "targeted.txt"
+  },
+  "full": {
+    "tradeIT": 135,
+    "inventoryIT": 6,
+    "providerIT": 8,
+    "ordinary": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": "14:46",
+    "finished": "2026-12-17T16:18:40+08:00",
+    "log": "full-integration.txt"
+  },
+  "deployment": {
+    "initialFailure": "standalone Maven CLI could not resolve contracts SNAPSHOT",
+    "fix": "install current reactor contracts into local project Maven cache before Flyway",
+    "migrate": "success",
+    "validate": "success",
+    "log": "deployment.txt"
+  },
+  "acceptanceChange": "User confirmed actual Trade remote cutover with Day31 saga on 2026-12-17",
+  "sourceBlobs": {
+    ".github/workflows/ci.yml": "2bc7801d1c4afcabfa39c68d0eaddcaf784c651a",
+    "backend/inventory-service/pom.xml": "7f3b281b001ba69c3e83017c14393d7c15f98ac6",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/InventoryApplication.java": "64a76a7f5d813841a0d866a7d1cc44c7e66cf5e4",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/InventoryCommandController.java": "ac81738ab1d3d36d20fa1715d718db30e9e77ae3",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/InventoryCommands.java": "cf736a92bdbc0136840496be02b2255c7c89b64c",
+    "backend/inventory-service/src/main/resources/application.yml": "7d0fdab6ac788575bc4ea992bac74b25229d688f",
+    "backend/inventory-service/src/main/resources/db/inventory/V1__inventory.sql": "0e0f4f58d1bc63bfaf17fac91cacc0d2c8e7e179",
+    "backend/inventory-service/src/test/java/dev/commerceflow/inventory/InventoryServiceIT.java": "d003ec1692d7a7ba4721c6834e0ec90c66768966",
+    "deploy/inventory/.gitignore": "4c49bd78f1d08f2bc09fa0bd8191ed38b7dce5e3",
+    "deploy/inventory/10-inventory-users.sh": "e2ce1a514b85baaa2a35263db226a6668b6358e7",
+    "deploy/inventory/compose.yml": "13da70e39034a5c974e94fe2a19917939068f663",
+    "pom.xml": "8a15239655fa1f280c91174e552d741c69e4417e",
+    "scripts/init-inventory-env.ps1": "1f4c04a4491c2af36a34a14fdac0e68c49f6bda9",
+    "scripts/migrate-inventory.ps1": "7b0f913304e4b26aa4aa7038ff4f3564748789c6"
+  },
+  "stockRegressionStdout": [
+    "DAY10 concurrency=100 capacity=25 elapsedMs=1472.962 p50Ms=989.503 p95Ms=1411.488 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+    "DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+    "DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+    "DAY10 concurrency=200 capacity=50 elapsedMs=2670.021 p50Ms=1776.029 p95Ms=2576.015 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+    "DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+    "DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+    "DAY10 concurrency=500 capacity=125 elapsedMs=3198.806 p50Ms=3019.942 p95Ms=3025.190 outcomes={INSUFFICIENT_STOCK=29, POOL_TIMEOUT=361, RESERVED=110}",
+    "DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+    "DAY10 concurrency=500 releaseRequests=500 uniqueOrders=110 allOrdersReleased=true balancesReconciled=true"
+  ]
+}

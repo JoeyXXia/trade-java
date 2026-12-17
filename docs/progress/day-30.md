@@ -1,5 +1,7 @@
 # Day30 库存服务拆分进度
 
+按确认后的 Day30 范围，工程与必要验收完成。
+
 2026-12-17。基线为 Day29 结项 ed264ea，GitHub Actions 50002106929 第 1 次运行完整通过。核对项目总计划、每日计划、协作手册、Day1 约束、Day29 报告及库存和支付调用代码，适用目录未发现 AGENTS.md。现有订单、关单、支付确认、退款、发货和退货都经本地库存接口共享 Trade 事务。经用户确认，Day30 验收独立进程、库存库与账号、远程命令和迁移演练，实际订单流切换与 Day31 Saga 一起验收。
 
 |审查组|最小范围|
@@ -23,5 +25,19 @@
 - 独立 Compose 配置和 PowerShell 脚本解析通过。实际 Compose 启动后首次执行 Flyway CLI 因本机缺少 contracts 构件而失败。迁移脚本补充安装当前工作区 contracts 到项目本机 Maven 缓存，再运行原命令。复测 `migrate`、`validate` 均通过，临时卷和本次生成的本机配置已清理。Flyway 对 MySQL 8.4 仍报告现有兼容性提醒。
 
 [本机容器日志](../reports/day30/targeted.txt) · [部署复测](../reports/day30/deployment.txt) · [首次 CLI 失败](../reports/day30/deployment-initial-failure.txt) · [基线 CI](../reports/day30/baseline.json)
+
+本机 `./mvnw.cmd -B -ntp -Pintegration verify` 全量真实引擎回归在北京时间 16:18:40 通过，耗时 14:46。Trade 135、支付模拟器 8、库存 6 项集成测试及 12 项普通测试均为零失败、零错误、零跳过。库存 500 并发事务回归实测 110 次预占成功、29 次库存不足、361 次连接池超时。500 次释放请求累计包含重复，110 个唯一预占均已释放、余额对平。本机连接池限制和历史失败保留。 [完整本机日志](../reports/day30/full-integration.txt) · [结果索引](../reports/day30/local-verification.json)
+
+## GitHub 验收
+
+三组提交 01776e9、2e44c37、e61dc01 已推送。GitHub API 核对源码 `e61dc015c60400cd6222705d6bfa2979006208ac`，Actions 50006814992 第 1 次运行于北京时间 16:29:57 成功。本机源码比对覆盖 14 个构建、部署、实现和验收文件。当前结项文档更新有自己的 CI。 [GitHub Actions](https://github.com/JoeyXXia/trade-java/actions/runs/50006814992) · [远程证据索引](../reports/day30/github-actions.json)
+
+|检查|实测结果|
+|---|---|
+|checks 154146239255|包含库存的 Compose 配置、12 项普通测试、前端 9 文件 27 项测试、构建与 npm audit high 门槛通过，仍有 4 项中危|
+|integration 154147016276，第 1 轮|Trade 135、支付模拟器 8、独立库存 6 项集成测试及 12 项普通测试，耗时 10:18|
+|integration 154147016276，第 2 轮|同一批测试再次执行，耗时 09:34。两轮均为零失败、零错误、零跳过|
+
+两轮远程日志均核对到库存账号反例、真实 HTTP 重放、回滚和迁移演练。托管运行器的 500 并发库存回归每轮 125 次预占、375 次库存不足，125 个唯一预占释放并对账。对照本机 361 次池超时，系统容量仍受运行环境和连接池约束。此前 Day28 本机 359 次池超时、Day10/20 历史释放失败、审计中危等限制仍见原报告。
 
 现有 Trade 订单流保持 Day29 本地事务。付款确认持有的数据库行锁覆盖后续本地写入，远程响应只表示库存服务自己的事务结果。Day31 处理下单、关单、退款和履约所依赖的可恢复编排和有序补偿，再验收原库到新库的单写入方切换。

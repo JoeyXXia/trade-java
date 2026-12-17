@@ -1,0 +1,105 @@
+{
+  "runId": 50006814992,
+  "attempt": 1,
+  "sourceCommit": "e61dc015c60400cd6222705d6bfa2979006208ac",
+  "branch": "main",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/50006814992",
+  "updatedAt": "2026-12-17T08:29:57Z",
+  "jobs": [
+    {
+      "id": 154146239255,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-154146239255.txt"
+    },
+    {
+      "id": 154147016276,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-154147016276.txt"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "tradeIT": 135,
+      "providerIT": 8,
+      "inventoryIT": 6,
+      "unit": {
+        "contracts": 5,
+        "trade": 5,
+        "paymentSimulator": 2
+      },
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": "10:18 min",
+      "inventoryMarkers": [
+        "2026-12-17T08:11:11.5234958Z DAY30 ROLLBACK status=500 noCommand=true noHold=true noStockMutation=true sameIdRecovery=true",
+        "2026-12-17T08:11:11.7085206Z DAY30 IMPORT tradeSchema=18 inventorySchema=1 copiedTables=4 existingReserveNoDuplicate=true targetRelease=true sourceUnchanged=true",
+        "2026-12-17T08:11:11.8327874Z DAY30 PERMISSIONS tradeOwnWrite=true tradeToInventoryDenied=1142 inventoryToTradeDenied=1142 inventoryDdlDenied=1142",
+        "2026-12-17T08:11:12.0102623Z DAY30 HTTP packageProcess=true reserveAndReleaseReplayStable=true lookupStable=true auditRows=4"
+      ],
+      "stockRegressionStdout": [
+        "2026-12-17T08:19:01.1309190Z DAY10 concurrency=100 capacity=25 elapsedMs=594.750 p50Ms=378.851 p95Ms=568.076 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+        "2026-12-17T08:19:01.3287382Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+        "2026-12-17T08:19:01.3288586Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-17T08:19:02.8366154Z DAY10 concurrency=200 capacity=50 elapsedMs=1124.988 p50Ms=711.946 p95Ms=1068.373 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+        "2026-12-17T08:19:03.4189533Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+        "2026-12-17T08:19:03.4190423Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-17T08:19:06.5379440Z DAY10 concurrency=500 capacity=125 elapsedMs=2690.558 p50Ms=1722.744 p95Ms=2587.906 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}",
+        "2026-12-17T08:19:07.9139894Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+        "2026-12-17T08:19:07.9141107Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true"
+      ]
+    },
+    {
+      "round": 2,
+      "tradeIT": 135,
+      "providerIT": 8,
+      "inventoryIT": 6,
+      "unit": {
+        "contracts": 5,
+        "trade": 5,
+        "paymentSimulator": 2
+      },
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": "09:34 min",
+      "inventoryMarkers": [
+        "2026-12-17T08:21:02.4182617Z DAY30 ROLLBACK status=500 noCommand=true noHold=true noStockMutation=true sameIdRecovery=true",
+        "2026-12-17T08:21:02.6262396Z DAY30 IMPORT tradeSchema=18 inventorySchema=1 copiedTables=4 existingReserveNoDuplicate=true targetRelease=true sourceUnchanged=true",
+        "2026-12-17T08:21:02.7595293Z DAY30 PERMISSIONS tradeOwnWrite=true tradeToInventoryDenied=1142 inventoryToTradeDenied=1142 inventoryDdlDenied=1142",
+        "2026-12-17T08:21:02.9327333Z DAY30 HTTP packageProcess=true reserveAndReleaseReplayStable=true lookupStable=true auditRows=4"
+      ],
+      "stockRegressionStdout": [
+        "2026-12-17T08:28:36.4215107Z DAY10 concurrency=100 capacity=25 elapsedMs=693.213 p50Ms=460.917 p95Ms=663.792 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+        "2026-12-17T08:28:36.7195703Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+        "2026-12-17T08:28:36.7196758Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-17T08:28:38.2231572Z DAY10 concurrency=200 capacity=50 elapsedMs=1132.826 p50Ms=721.831 p95Ms=1087.591 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+        "2026-12-17T08:28:38.8200186Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+        "2026-12-17T08:28:38.8201525Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-17T08:28:42.1286522Z DAY10 concurrency=500 capacity=125 elapsedMs=2765.262 p50Ms=1718.223 p95Ms=2662.373 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}",
+        "2026-12-17T08:28:43.3297094Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+        "2026-12-17T08:28:43.3800819Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true"
+      ]
+    }
+  ],
+  "checks": {
+    "compose": "success",
+    "unit": {
+      "contracts": 5,
+      "paymentSimulator": 2,
+      "trade": 5
+    },
+    "frontendTestFiles": 9,
+    "frontendTests": 27,
+    "frontendBuild": "success",
+    "npmAuditHighGate": "success",
+    "moderateVulnerabilities": 4
+  }
+}
