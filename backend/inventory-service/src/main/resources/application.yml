@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: ${INVENTORY_DB_URL}
+    username: ${INVENTORY_DB_USER:inventory_app}
+    password: ${INVENTORY_DB_PASSWORD}
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: never
+server:
+  address: 127.0.0.1
+  port: 8082
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+inventory:
+  command-token: ${INVENTORY_COMMAND_TOKEN}
