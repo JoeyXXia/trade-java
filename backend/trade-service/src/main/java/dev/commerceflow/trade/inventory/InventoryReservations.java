@@ -47,6 +47,14 @@ public class InventoryReservations {
         }
         return store.reservation(orderId);
     }
+    @Transactional(propagation = Propagation.MANDATORY)
+    public boolean lockReservedHold(long orderId, long buyerId) {
+        var states = jdbc.queryForList(
+                "SELECT state FROM inventory_reservation WHERE order_id=? AND buyer_id=? FOR UPDATE",
+                String.class, orderId, buyerId);
+        return !states.isEmpty() && "RESERVED".equals(states.getFirst());
+    }
+
     @Transactional(propagation=Propagation.MANDATORY)
     public Reservation release(long orderId,String inputReason) {
         if(orderId<=0)throw new Invalid();String reason=reason(inputReason);

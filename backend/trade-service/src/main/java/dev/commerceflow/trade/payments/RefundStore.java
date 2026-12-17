@@ -5,12 +5,12 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
-import dev.commerceflow.trade.inventory.InventoryReservations;
+import dev.commerceflow.trade.inventory.OrderInventory;
 import static dev.commerceflow.trade.payments.PaymentTypes.*;
 @Service @Profile("database & payments")
 public class RefundStore {
- private final JdbcTemplate jdbc;private final ObjectMapper json;private final InventoryReservations inventory;
- public RefundStore(JdbcTemplate jdbc,ObjectMapper json,InventoryReservations inventory){this.jdbc=jdbc;this.json=json;this.inventory=inventory;jdbc.queryForList("SELECT order_id FROM trade_refund LIMIT 0");}
+ private final JdbcTemplate jdbc;private final ObjectMapper json;private final OrderInventory inventory;
+ public RefundStore(JdbcTemplate jdbc,ObjectMapper json,OrderInventory inventory){this.jdbc=jdbc;this.json=json;this.inventory=inventory;jdbc.queryForList("SELECT order_id FROM trade_refund LIMIT 0");}
  public record View(String orderId,String refundId,String state,String paymentId,String amountCents){}
  private void lock(long order,long buyer){jdbc.queryForList("SELECT id FROM app_user WHERE id=? FOR UPDATE",Long.class,buyer);if(jdbc.queryForList("SELECT id FROM trade_order WHERE id=? AND buyer_id=? FOR UPDATE",Long.class,order,buyer).isEmpty())throw new dev.commerceflow.trade.catalog.CatalogTypes.Missing();}
  @Transactional public View prepare(long order,long buyer){lock(order,buyer);if(!"PAID".equals(jdbc.queryForObject("SELECT state FROM trade_order WHERE id=?",String.class,order)))throw new Conflict("REFUND_ORDER_NOT_PAID");var paid=jdbc.queryForMap("SELECT payment_id,amount_cents FROM trade_payment WHERE order_id=? FOR UPDATE",order);

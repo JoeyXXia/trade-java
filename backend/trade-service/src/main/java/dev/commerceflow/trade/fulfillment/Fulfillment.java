@@ -4,12 +4,12 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
-import dev.commerceflow.trade.inventory.InventoryReservations;
+import dev.commerceflow.trade.inventory.OrderInventory;
 import static dev.commerceflow.trade.payments.PaymentTypes.*;
 @Service @Profile("database")
 public class Fulfillment {
- private final JdbcTemplate jdbc;private final InventoryReservations inventory;private final com.fasterxml.jackson.databind.ObjectMapper json;
- public Fulfillment(JdbcTemplate jdbc,InventoryReservations inventory,com.fasterxml.jackson.databind.ObjectMapper json){this.jdbc=jdbc;this.inventory=inventory;this.json=json;jdbc.queryForList("SELECT order_id FROM order_fulfillment LIMIT 0");}
+ private final JdbcTemplate jdbc;private final OrderInventory inventory;private final com.fasterxml.jackson.databind.ObjectMapper json;
+ public Fulfillment(JdbcTemplate jdbc,OrderInventory inventory,com.fasterxml.jackson.databind.ObjectMapper json){this.jdbc=jdbc;this.inventory=inventory;this.json=json;jdbc.queryForList("SELECT order_id FROM order_fulfillment LIMIT 0");}
  public record Input(String eventId){}
  public record View(String orderId,String state,String trackingId){}
  @Transactional public View get(long order,long buyer){if(jdbc.queryForList("SELECT id FROM trade_order WHERE id=? AND buyer_id=?",Long.class,order,buyer).isEmpty())throw new dev.commerceflow.trade.catalog.CatalogTypes.Missing();return view(order);}

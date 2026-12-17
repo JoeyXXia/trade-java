@@ -4,12 +4,12 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
-import dev.commerceflow.trade.inventory.InventoryReservations;
+import dev.commerceflow.trade.inventory.OrderInventory;
 import static dev.commerceflow.trade.payments.PaymentTypes.*;
 @Service @Profile("database")
 public class ReturnReceipts {
- private final JdbcTemplate jdbc;private final InventoryReservations inventory;private final com.fasterxml.jackson.databind.ObjectMapper json;
- public ReturnReceipts(JdbcTemplate jdbc,InventoryReservations inventory,com.fasterxml.jackson.databind.ObjectMapper json){this.jdbc=jdbc;this.inventory=inventory;this.json=json;}
+ private final JdbcTemplate jdbc;private final OrderInventory inventory;private final com.fasterxml.jackson.databind.ObjectMapper json;
+ public ReturnReceipts(JdbcTemplate jdbc,OrderInventory inventory,com.fasterxml.jackson.databind.ObjectMapper json){this.jdbc=jdbc;this.inventory=inventory;this.json=json;}
  @Transactional public Map<String,Object> receive(long order,long actor,String event){if(event==null||!event.matches("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"))throw new Invalid();var owners=jdbc.queryForList("SELECT buyer_id FROM trade_order WHERE id=?",Long.class,order);if(owners.isEmpty())throw new dev.commerceflow.trade.catalog.CatalogTypes.Missing();jdbc.queryForList("SELECT id FROM app_user WHERE id=? FOR UPDATE",Long.class,owners.getFirst());jdbc.queryForList("SELECT id FROM trade_order WHERE id=? FOR UPDATE",Long.class,order);
   var shipping=jdbc.queryForList("SELECT state FROM order_fulfillment WHERE order_id=? FOR UPDATE",String.class,order);var rows=jdbc.queryForList("SELECT state,return_state FROM trade_refund WHERE order_id=? FOR UPDATE",order);if(shipping.isEmpty()||!Set.of("SHIPPED","DELIVERED").contains(shipping.getFirst())||rows.isEmpty()||!rows.getFirst().get("state").equals("SUCCEEDED"))throw new Conflict("RETURN_NOT_READY");
   var used=jdbc.queryForList("SELECT order_id FROM return_receipt WHERE event_id=? FOR UPDATE",Long.class,event);if(!used.isEmpty()&&used.getFirst()!=order)throw new Conflict("RETURN_EVENT_CONFLICT");if(rows.getFirst().get("return_state").equals("RECEIVED"))return Map.of("orderId",Long.toString(order),"returnState","RECEIVED");if(!rows.getFirst().get("return_state").equals("PENDING"))throw new Conflict("RETURN_NOT_READY");
