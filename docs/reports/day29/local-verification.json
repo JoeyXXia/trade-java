@@ -1,0 +1,40 @@
+{
+  "dockerOs": "linux",
+  "mysql": "8.4",
+  "targetedLog": "targeted.txt",
+  "targetedFinished": "2026-12-17T15:06:44+08:00",
+  "elapsedSeconds": 300,
+  "integration": {
+    "OrderCreationIT": 8,
+    "PaymentFlowIT": 6,
+    "OrderClosureIT": 8,
+    "RefundFlowIT": 5,
+    "FulfillmentIT": 7,
+    "ReturnFlowIT": 4
+  },
+  "unit": {
+    "contracts": 5,
+    "trade": 5,
+    "paymentSimulator": 2
+  },
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "newPortCheck": "missingTransactionRejected=true stockAndOrderFactsUnchanged=true",
+  "verifiedSourceBlobs": {
+    "backend/contracts/pom.xml": "e31ab0b2a3c4934857930afa511f61b8fbaa04ca",
+    "backend/contracts/README.md": "7bc50d4930544db8687ff532e7b931578174d498",
+    "backend/contracts/src/main/java/dev/commerceflow/contracts/inventory/v1/InventoryV1.java": "bddd0a0b33631236fd6e46e001012cfa4a2a8f2e",
+    "backend/contracts/src/test/java/dev/commerceflow/contracts/inventory/v1/InventoryV1ContractTest.java": "242d28c25cb2f3fc58bf8707ad939f959a64df74",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/fulfillment/Fulfillment.java": "d92ee382e07660087fb4ee44ac6b96eb3cfd4dc9",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/fulfillment/ReturnReceipts.java": "b50e57ec25723b316aa9aad410f243a550a4c592",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/inventory/InventoryReservations.java": "b431c8355f114edc6f8470722be8d1e052048fc1",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/inventory/LocalOrderInventory.java": "bc785f205756ffb9e3c5ad8365229f868dfe4275",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/inventory/OrderInventory.java": "074340e7b405d8ff54c72279b3320d88060d661b",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/orders/OrderService.java": "897536e17ad2e13c24d0631e73daceb378273330",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/payments/ClosureStore.java": "4e4d5689b33d1071f3ba81289fa59a367d0ef6bc",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/payments/PaymentSettlement.java": "75faa5a410b9ecdc2d91cfd6f7dd8becc7bde5a3",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/payments/RefundStore.java": "77b058101d2c5d029823393a10cb4277baf36cef",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/OrderCreationIT.java": "5bbe65bec26f3599ea460187906fe57513c431f4"
+  }
+}
