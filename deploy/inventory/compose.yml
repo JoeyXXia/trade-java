@@ -1,0 +1,23 @@
+name: commerceflow-inventory
+services:
+  inventory-mysql:
+    image: ${MYSQL_IMAGE:?Load deploy/versions.env}
+    environment:
+      MYSQL_DATABASE: commerceflow_inventory
+      MYSQL_ROOT_PASSWORD: ${INVENTORY_MYSQL_ROOT_PASSWORD:?Initialize inventory environment}
+      INVENTORY_MIGRATION_PASSWORD: ${INVENTORY_MIGRATION_PASSWORD:?Missing migration password}
+      INVENTORY_APP_PASSWORD: ${INVENTORY_APP_PASSWORD:?Missing app password}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_as_cs"]
+    ports:
+      - "127.0.0.1:${INVENTORY_MYSQL_PORT:-13308}:3306"
+    volumes:
+      - inventory-data:/var/lib/mysql
+      - ./10-inventory-users.sh:/docker-entrypoint-initdb.d/10-inventory-users.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql --protocol=TCP -h127.0.0.1 -uroot -Nse 'SELECT 1' | grep -qx 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  inventory-data:
