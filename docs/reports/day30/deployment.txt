@@ -1,0 +1,201 @@
+Created ignored inventory configuration.
+ Volume commerceflow-inventory-day30-verify_inventory-data Creating 
+ Volume commerceflow-inventory-day30-verify_inventory-data Creating 
+ Network commerceflow-inventory-day30-verify_default Creating 
+ Network commerceflow-inventory-day30-verify_default Creating 
+ Volume commerceflow-inventory-day30-verify_inventory-data Created 
+ Volume commerceflow-inventory-day30-verify_inventory-data Created 
+ Network commerceflow-inventory-day30-verify_default Created 
+ Network commerceflow-inventory-day30-verify_default Created 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Creating 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Created 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Starting 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Started 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Waiting 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Healthy 
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] commerceflow                                                       [pom]
+[INFO] contracts                                                          [jar]
+[INFO] 
+[INFO] -------------------< dev.commerceflow:commerceflow >--------------------
+[INFO] Building commerceflow 0.1.0-SNAPSHOT                               [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ commerceflow ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ commerceflow ---
+[INFO] Installing H:\codex\��Ŀ\java-trade\pom.xml to H:\codex\��Ŀ\java-trade\.tools\m2\dev\commerceflow\commerceflow\0.1.0-SNAPSHOT\commerceflow-0.1.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ---------------------< dev.commerceflow:contracts >---------------------
+[INFO] Building contracts 0.1.0-SNAPSHOT                                  [2/2]
+[INFO]   from backend\contracts\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ contracts ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ contracts ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ contracts ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ contracts ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.451 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ contracts ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ contracts ---
+[INFO] Installing H:\codex\��Ŀ\java-trade\backend\contracts\pom.xml to H:\codex\��Ŀ\java-trade\.tools\m2\dev\commerceflow\contracts\0.1.0-SNAPSHOT\contracts-0.1.0-SNAPSHOT.pom
+[INFO] Installing H:\codex\��Ŀ\java-trade\backend\contracts\target\contracts-0.1.0-SNAPSHOT.jar to H:\codex\��Ŀ\java-trade\.tools\m2\dev\commerceflow\contracts\0.1.0-SNAPSHOT\contracts-0.1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for commerceflow 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] commerceflow ....................................... SUCCESS [  7.499 s]
+[INFO] contracts .......................................... SUCCESS [  2.662 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.748 s
+[INFO] Finished at: 2026-12-17T16:03:14+08:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< dev.commerceflow:inventory-service >-----------------
+[INFO] Building inventory-service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- flyway:11.7.2:migrate (default-cli) @ inventory-service ---
+[INFO] Database: jdbc:mysql://127.0.0.1:13308/commerceflow_inventory?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+[WARNING] Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+[INFO] Schema history table `commerceflow_inventory`.`flyway_schema_history` does not exist yet
+[INFO] Successfully validated 1 migration (execution time 00:00.029s)
+[INFO] Creating Schema History table `commerceflow_inventory`.`flyway_schema_history` ...
+[INFO] Current version of schema `commerceflow_inventory`: << Empty Schema >>
+[INFO] Migrating schema `commerceflow_inventory` to version "1 - inventory"
+[INFO] Successfully applied 1 migration to schema `commerceflow_inventory`, now at version v1 (execution time 00:00.221s)
+[WARNING] Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.468 s
+[INFO] Finished at: 2026-12-17T16:03:20+08:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] commerceflow                                                       [pom]
+[INFO] contracts                                                          [jar]
+[INFO] 
+[INFO] -------------------< dev.commerceflow:commerceflow >--------------------
+[INFO] Building commerceflow 0.1.0-SNAPSHOT                               [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ commerceflow ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ commerceflow ---
+[INFO] Installing H:\codex\��Ŀ\java-trade\pom.xml to H:\codex\��Ŀ\java-trade\.tools\m2\dev\commerceflow\commerceflow\0.1.0-SNAPSHOT\commerceflow-0.1.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ---------------------< dev.commerceflow:contracts >---------------------
+[INFO] Building contracts 0.1.0-SNAPSHOT                                  [2/2]
+[INFO]   from backend\contracts\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (toolchain) @ contracts ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ contracts ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ contracts ---
+[INFO] skip non existing resourceDirectory H:\codex\��Ŀ\java-trade\backend\contracts\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ contracts ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ contracts ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.524 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ contracts ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ contracts ---
+[INFO] Installing H:\codex\��Ŀ\java-trade\backend\contracts\pom.xml to H:\codex\��Ŀ\java-trade\.tools\m2\dev\commerceflow\contracts\0.1.0-SNAPSHOT\contracts-0.1.0-SNAPSHOT.pom
+[INFO] Installing H:\codex\��Ŀ\java-trade\backend\contracts\target\contracts-0.1.0-SNAPSHOT.jar to H:\codex\��Ŀ\java-trade\.tools\m2\dev\commerceflow\contracts\0.1.0-SNAPSHOT\contracts-0.1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for commerceflow 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] commerceflow ....................................... SUCCESS [  0.628 s]
+[INFO] contracts .......................................... SUCCESS [  2.836 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.057 s
+[INFO] Finished at: 2026-12-17T16:03:27+08:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< dev.commerceflow:inventory-service >-----------------
+[INFO] Building inventory-service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- flyway:11.7.2:validate (default-cli) @ inventory-service ---
+[INFO] Database: jdbc:mysql://127.0.0.1:13308/commerceflow_inventory?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=5000 (MySQL 8.4)
+[WARNING] Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+[INFO] Successfully validated 1 migration (execution time 00:00.045s)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.579 s
+[INFO] Finished at: 2026-12-17T16:03:32+08:00
+[INFO] ------------------------------------------------------------------------
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Stopping 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Stopped 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Removing 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Removed 
+ Volume commerceflow-inventory-day30-verify_inventory-data Removing 
+ Network commerceflow-inventory-day30-verify_default Removing 
+ Volume commerceflow-inventory-day30-verify_inventory-data Removed 
+ Network commerceflow-inventory-day30-verify_default Removed 

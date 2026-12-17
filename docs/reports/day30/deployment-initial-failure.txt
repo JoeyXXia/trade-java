@@ -1,0 +1,46 @@
+Created ignored inventory configuration.
+ Network commerceflow-inventory-day30-verify_default Creating 
+ Volume commerceflow-inventory-day30-verify_inventory-data Creating 
+ Network commerceflow-inventory-day30-verify_default Creating 
+ Volume commerceflow-inventory-day30-verify_inventory-data Creating 
+ Volume commerceflow-inventory-day30-verify_inventory-data Created 
+ Volume commerceflow-inventory-day30-verify_inventory-data Created 
+ Network commerceflow-inventory-day30-verify_default Created 
+ Network commerceflow-inventory-day30-verify_default Created 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Creating 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Created 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Starting 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Started 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Waiting 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Healthy 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< dev.commerceflow:inventory-service >-----------------
+[INFO] Building inventory-service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The POM for dev.commerceflow:contracts:jar:0.1.0-SNAPSHOT is missing, no dependency information available
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.510 s
+[INFO] Finished at: 2026-12-17T16:02:20+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal on project inventory-service: Could not resolve dependencies for project dev.commerceflow:inventory-service:jar:0.1.0-SNAPSHOT
+[ERROR] dependency: dev.commerceflow:contracts:jar:0.1.0-SNAPSHOT (compile)
+[ERROR] 	Could not find artifact dev.commerceflow:contracts:jar:0.1.0-SNAPSHOT
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Stopping 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Stopped 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Removing 
+ Container commerceflow-inventory-day30-verify-inventory-mysql-1 Removed 
+ Volume commerceflow-inventory-day30-verify_inventory-data Removing 
+ Network commerceflow-inventory-day30-verify_default Removing 
+ Volume commerceflow-inventory-day30-verify_inventory-data Removed 
+ Network commerceflow-inventory-day30-verify_default Removed 
