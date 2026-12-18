@@ -9,6 +9,17 @@ import CheckoutPage from './CheckoutPage.vue'
 beforeEach(() => sessionStorage.clear())
 async function setup() { const pinia = createPinia(); const session = useSession(pinia); session.user = { id: '1', loginName: 'buyer', role: 'BUYER' }; const router = makeRouter(pinia, createMemoryHistory()); await router.push('/checkout?sku=2'); await router.isReady(); return { session, options: { global: { plugins: [pinia, router] } } } }
 const result = { id: '41', state: 'PENDING_PAYMENT', price: { currency: 'CNY', payableCents: '9007199254741993' } }
+it('accepts a reservation-pending receipt and clears the submitted intent', async () => {
+  const { session, options } = await setup()
+  vi.spyOn(session, 'api').mockResolvedValueOnce({ ...result, state: 'RESERVING' })
+  const wrapper = mount(CheckoutPage, options)
+  await wrapper.get('[aria-label="收件人"]').setValue('Buyer')
+  await wrapper.get('[aria-label="收货地址"]').setValue('Address')
+  await wrapper.get('form').trigger('submit'); await flushPromises()
+  expect(wrapper.get('[role=status]').text()).toContain('库存预占中')
+  expect(sessionStorage.getItem('cf.order.pending.1')).toBeNull()
+  wrapper.unmount()
+})
 it('preserves exact request and key across an unknown response and component remount', async () => {
   const { session, options } = await setup(); const api = vi.spyOn(session, 'api').mockRejectedValueOnce(new ApiError(0, 'NETWORK_ERROR', 'network')).mockResolvedValueOnce(result)
   let wrapper = mount(CheckoutPage, options); await wrapper.get('[aria-label="收件人"]').setValue('Buyer'); await wrapper.get('[aria-label="收货地址"]').setValue('Address'); await wrapper.get('form').trigger('submit'); await flushPromises()

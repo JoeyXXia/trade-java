@@ -1,10 +1,23 @@
 import { record } from './api'
 import { cents } from './catalog'
 export interface Checkout { pricing: { items: { skuId: string; quantity: number }[]; couponClaimId: string | null }; receiver: string; address: string }
-export interface Receipt { id: string; payableCents: string; state: string }
+export const orderStateLabels = {
+  RESERVING: '库存预占中',
+  RESERVATION_CANCELING: '取消预占确认中',
+  RESERVATION_FAILED: '库存预占失败',
+  PENDING_PAYMENT: '待支付',
+  CLOSING: '关闭确认中，预占仍保留',
+  CLOSED: '已关闭',
+  PAID: '已支付',
+} as const
+export type OrderState = keyof typeof orderStateLabels
+export interface Receipt { id: string; payableCents: string; state: OrderState }
+export function isOrderState(value: unknown): value is OrderState {
+  return typeof value === 'string' && Object.hasOwn(orderStateLabels, value)
+}
 export function parseReceipt(value: unknown): Receipt {
-  if (!record(value) || !record(value.price) || value.price.currency !== 'CNY' || !['PENDING_PAYMENT', 'CLOSING', 'CLOSED', 'PAID'].includes(String(value.state))) throw new Error('Invalid order')
-  return { id: cents(value.id), payableCents: cents(value.price.payableCents), state: String(value.state) }
+  if (!record(value) || !record(value.price) || value.price.currency !== 'CNY' || !isOrderState(value.state)) throw new Error('Invalid order')
+  return { id: cents(value.id), payableCents: cents(value.price.payableCents), state: value.state }
 }
 export function pending(value: unknown): { key: string; body: Checkout } {
   if (!record(value) || typeof value.key !== 'string' || !/^[A-Za-z0-9_-]{8,128}$/.test(value.key) || !record(value.body)) throw new Error('Invalid pending order')

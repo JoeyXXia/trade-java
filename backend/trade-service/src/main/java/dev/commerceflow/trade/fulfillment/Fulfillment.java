@@ -5,11 +5,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 import dev.commerceflow.trade.inventory.OrderInventory;
+import dev.commerceflow.trade.inventory.InventoryReservationSaga;
 import static dev.commerceflow.trade.payments.PaymentTypes.*;
 @Service @Profile("database")
 public class Fulfillment {
  private final JdbcTemplate jdbc;private final OrderInventory inventory;private final com.fasterxml.jackson.databind.ObjectMapper json;
- public Fulfillment(JdbcTemplate jdbc,OrderInventory inventory,com.fasterxml.jackson.databind.ObjectMapper json){this.jdbc=jdbc;this.inventory=inventory;this.json=json;jdbc.queryForList("SELECT order_id FROM order_fulfillment LIMIT 0");}
+ private final InventoryReservationSaga saga;
+ public Fulfillment(JdbcTemplate jdbc,OrderInventory inventory,com.fasterxml.jackson.databind.ObjectMapper json,InventoryReservationSaga saga){
+  this.jdbc=jdbc;this.inventory=inventory;this.json=json;this.saga=saga;jdbc.queryForList("SELECT order_id FROM order_fulfillment LIMIT 0");
+ }
  public record Input(String eventId){}
  public record View(String orderId,String state,String trackingId){}
  @Transactional public View get(long order,long buyer){if(jdbc.queryForList("SELECT id FROM trade_order WHERE id=? AND buyer_id=?",Long.class,order,buyer).isEmpty())throw new dev.commerceflow.trade.catalog.CatalogTypes.Missing();return view(order);}
@@ -22,7 +26,15 @@ public class Fulfillment {
   var current=view(order);if(kind.equals("PICKED")&&!current.state().equals("NOT_PICKED"))return current;if(kind.equals("SHIPPED")&&Set.of("SHIPPED","DELIVERED").contains(current.state()))return current;if(kind.equals("DELIVERED")&&current.state().equals("DELIVERED"))return current;
   if(!kind.equals("DELIVERED")&&!jdbc.queryForList("SELECT order_id FROM trade_refund WHERE order_id=? FOR UPDATE",Long.class,order).isEmpty())throw new Conflict("REFUND_BLOCKS_FULFILLMENT");
   if(kind.equals("PICKED"))jdbc.update("INSERT INTO order_fulfillment(order_id,state) VALUES (?,'PICKED')",order);
-  else if(kind.equals("SHIPPED")){if(!current.state().equals("PICKED"))throw new Conflict("ORDER_NOT_PICKED");inventory.ship(order,actor);jdbc.update("UPDATE order_fulfillment SET state='SHIPPED',tracking_id=? WHERE order_id=? AND state='PICKED'","CF_SIM_"+order,order);}
+  else if(kind.equals("SHIPPED")){
+   if(!current.state().equals("PICKED"))throw new Conflict("ORDER_NOT_PICKED");
+   if(saga.remote(order)){
+    saga.enqueueEffect(order,buyer,InventoryReservationSaga.Purpose.SHIP,Map.of("actorId",Long.toString(actor)),
+      Map.of("eventId",event,"actor",Long.toString(actor)),event);
+    return current;
+   }
+   inventory.ship(order,actor);jdbc.update("UPDATE order_fulfillment SET state='SHIPPED',tracking_id=? WHERE order_id=? AND state='PICKED'","CF_SIM_"+order,order);
+  }
   else{if(!current.state().equals("SHIPPED"))throw new Conflict("ORDER_NOT_SHIPPED");jdbc.update("UPDATE order_fulfillment SET state='DELIVERED' WHERE order_id=? AND state='SHIPPED'",order);}
   try{jdbc.update("INSERT INTO fulfillment_event(event_id,order_id,kind,actor_id) VALUES (?,?,?,?)",event,order,kind,actor);}catch(org.springframework.dao.DuplicateKeyException ex){throw new Conflict("LOGISTICS_EVENT_CONFLICT");}
   if(!kind.equals("PICKED"))dev.commerceflow.trade.messaging.OutboxEvents.append(jdbc,json,order,event,"ORDER_"+kind,Map.of("trackingId","CF_SIM_"+order));

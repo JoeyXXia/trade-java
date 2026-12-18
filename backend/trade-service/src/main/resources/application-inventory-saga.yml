@@ -1,0 +1,5 @@
+commerceflow:
+  inventory:
+    origin: ${INVENTORY_ORIGIN:http://127.0.0.1:8082}
+    command-token: ${INVENTORY_COMMAND_TOKEN}
+    pilot-enabled: ${INVENTORY_RESERVATION_PILOT:false}

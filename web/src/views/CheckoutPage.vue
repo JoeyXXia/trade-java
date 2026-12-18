@@ -3,7 +3,7 @@ import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ApiError, describe, jsonBody } from '../api'
 import { money, quantity } from '../catalog'
-import { pending, parseReceipt, type Receipt } from '../orders'
+import { orderStateLabels, pending, parseReceipt, type Receipt } from '../orders'
 import { useSession } from '../stores/session'
 const session = useSession(); const route = useRoute()
 const items = ref([{ skuId: String(route.query.sku ?? ''), count: String(route.query.quantity ?? '1') }])
@@ -42,7 +42,7 @@ async function submit() {
 <template><section class="panel"><RouterLink to="/catalog">← 返回商品</RouterLink><h1>创建订单</h1>
   <p>固定运费10元，价格与优惠以提交时的服务器校验为准。</p>
   <p v-if="error" role="alert">{{ error }}</p>
-  <div v-if="receipt" role="status">订单 {{ receipt.id }} 已创建，{{ receipt.state === 'PAID' ? '已支付' : receipt.state === 'CLOSED' ? '已关闭' : receipt.state === 'CLOSING' ? '关闭确认中' : '待支付' }}。应付 {{ money(receipt.payableCents) }} <RouterLink :to="`/orders/${receipt.id}/payment`">查看支付</RouterLink></div>
+  <div v-if="receipt" role="status">订单 {{ receipt.id }} 已创建，{{ orderStateLabels[receipt.state] }}。应付 {{ money(receipt.payableCents) }} <RouterLink :to="`/orders/${receipt.id}/payment`">查看订单状态</RouterLink></div>
   <form v-else class="catalog-form" @submit.prevent="submit"><fieldset :disabled="busy || !!attempt">
     <div v-for="(item, index) in items" :key="index"><label>SKU <input v-model="item.skuId" :aria-label="`SKU ${index + 1}`" inputmode="numeric" required></label><label>数量 <input v-model="item.count" :aria-label="`数量 ${index + 1}`" inputmode="numeric" maxlength="3" required></label><button v-if="items.length > 1" type="button" @click="items.splice(index, 1)">移除</button></div>
     <button type="button" :disabled="items.length >= 50" @click="items.push({ skuId: '', count: '1' })">增加商品</button>
