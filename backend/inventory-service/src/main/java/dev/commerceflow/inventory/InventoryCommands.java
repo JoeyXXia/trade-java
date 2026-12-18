@@ -44,6 +44,18 @@ class InventoryCommands {
                 trace -> releaseStock(request, trace));
     }
 
+    @Transactional
+    public Outcome ship(Movement request) {
+        return execute(request.commandId(), request.orderId(), request.operationVersion(), "ship", request,
+                trace -> moveStock(request, MovementKind.SHIP, trace));
+    }
+
+    @Transactional
+    public Outcome returned(Movement request) {
+        return execute(request.commandId(), request.orderId(), request.operationVersion(), "return", request,
+                trace -> moveStock(request, MovementKind.RETURN, trace));
+    }
+
     Outcome result(long orderId, UUID commandId) {
         return jdbc.query("SELECT outcome FROM inventory_command WHERE order_id=? AND command_id=?",
                 (row, ignored) -> read(row.getString(1)), orderId, commandId.toString()).stream()
@@ -81,13 +93,12 @@ class InventoryCommands {
         var fingerprint = new StringBuilder(request.buyerId());
         request.lines().forEach(line -> fingerprint.append('|').append(line.skuId()).append(':').append(line.quantity()));
         String holdHash = digest(fingerprint.toString());
-        jdbc.update("""
-                INSERT INTO inventory_reservation(order_id,buyer_id,creation_token) VALUES (?,?,?)
-                ON DUPLICATE KEY UPDATE order_id=order_id
-                """, order, buyer, UUID.randomUUID().toString());
-        var hold = lockHold(order).getFirst();
+        var hold = ensureAndLockHold(order, buyer);
         if (hold.buyer() != buyer) {
             return Decision.reject("INVENTORY_REQUEST_CONFLICT");
+        }
+        if (!advanceVersion(order, hold, request.operationVersion())) {
+            return Decision.reject("INVENTORY_STALE_OPERATION");
         }
         if (hold.state().equals("RESERVED") && holdHash.equals(hold.requestHash())) {
             return Decision.reserved();
@@ -111,7 +122,7 @@ class InventoryCommands {
         }
 
         for (var line : stocks) {
-            change(order, line, line.quantity(), "RESERVE", "Order reservation", buyer, trace);
+            change(order, line, 0, line.quantity(), "RESERVE", "Order reservation", buyer, trace);
             jdbc.update("INSERT INTO inventory_reservation_line(order_id,sku_id,quantity) VALUES (?,?,?)",
                     order, line.sku(), line.quantity());
         }
@@ -122,27 +133,26 @@ class InventoryCommands {
     private Decision releaseStock(Release request, UUID trace) {
         long order = Long.parseLong(request.orderId());
         long buyer = Long.parseLong(request.buyerId());
-        var holds = lockHold(order);
-        if (holds.isEmpty() || holds.getFirst().buyer() != buyer) {
+        var hold = ensureAndLockHold(order, buyer);
+        if (hold.buyer() != buyer) {
             return Decision.reject("INVENTORY_RESERVATION_UNAVAILABLE");
         }
-        var state = holds.getFirst().state();
+        if (!advanceVersion(order, hold, request.operationVersion())) {
+            return Decision.reject("INVENTORY_STALE_OPERATION");
+        }
+        var state = hold.state();
         if (state.equals("RELEASED")) {
+            return Decision.released();
+        }
+        if (state.equals("OPEN")) {
+            jdbc.update("UPDATE inventory_reservation SET state='RELEASED' WHERE order_id=?", order);
             return Decision.released();
         }
         if (!state.equals("RESERVED")) {
             return Decision.reject("INVENTORY_STATE_CONFLICT");
         }
 
-        var lines = jdbc.query("""
-                SELECT sku_id,quantity,state FROM inventory_reservation_line WHERE order_id=? ORDER BY sku_id FOR UPDATE
-                """, (row, ignored) -> {
-                    if (!"RESERVED".equals(row.getString(3))) {
-                        throw new IllegalStateException("Inconsistent held line");
-                    }
-                    return new Line(row.getString(1), row.getInt(2));
-                }, order);
-        var stocks = lockStock(lines);
+        var stocks = lockStock(heldLines(order, "RESERVED"));
         if (stocks.isEmpty() || stocks.stream().anyMatch(line ->
                 line.stock() == null || line.stock().reserved() < line.quantity())) {
             throw new IllegalStateException("Inconsistent held stock");
@@ -151,16 +161,93 @@ class InventoryCommands {
             return Decision.reject("INVENTORY_VERSION_EXHAUSTED");
         }
         for (var line : stocks) {
-            change(order, line, -line.quantity(), "RELEASE", request.reason(), buyer, trace);
+            change(order, line, 0, -line.quantity(), "RELEASE", request.reason(), buyer, trace);
         }
-        jdbc.update("UPDATE inventory_reservation_line SET state='RELEASED' WHERE order_id=?", order);
-        jdbc.update("UPDATE inventory_reservation SET state='RELEASED' WHERE order_id=?", order);
+        setHoldState(order, "RELEASED");
         return Decision.released();
     }
 
+    private List<Line> heldLines(long order, String state) {
+        return jdbc.query("""
+                SELECT sku_id,quantity,state FROM inventory_reservation_line WHERE order_id=? ORDER BY sku_id FOR UPDATE
+                """, (row, ignored) -> {
+                    if (!state.equals(row.getString(3))) {
+                        throw new IllegalStateException("Inconsistent held line");
+                    }
+                    return new Line(row.getString(1), row.getInt(2));
+                }, order);
+    }
+
+    private Decision moveStock(Movement request, MovementKind kind, UUID trace) {
+        long order = Long.parseLong(request.orderId());
+        long buyer = Long.parseLong(request.buyerId());
+        var rows = lockHold(order);
+        if (rows.isEmpty() || rows.getFirst().buyer() != buyer) {
+            return Decision.reject("INVENTORY_RESERVATION_UNAVAILABLE");
+        }
+        var hold = rows.getFirst();
+        if (!advanceVersion(order, hold, request.operationVersion())) {
+            return Decision.reject("INVENTORY_STALE_OPERATION");
+        }
+        if (kind.after.equals(hold.state())) {
+            return new Decision(kind.event, null);
+        }
+        if (!kind.before.equals(hold.state())) {
+            return Decision.reject("INVENTORY_STATE_CONFLICT");
+        }
+
+        var stocks = lockStock(heldLines(order, kind.before));
+        if (stocks.isEmpty() || stocks.stream().anyMatch(line -> line.stock() == null)) {
+            throw new IllegalStateException("Missing held stock");
+        }
+        for (var line : stocks) {
+            var stock = line.stock();
+            if (stock.version() == Long.MAX_VALUE) {
+                return Decision.reject("INVENTORY_VERSION_EXHAUSTED");
+            }
+            if (kind == MovementKind.SHIP && stock.reserved() < line.quantity()) {
+                throw new IllegalStateException("Inconsistent shipped stock");
+            }
+            if (kind == MovementKind.RETURN && stock.physical() > Long.MAX_VALUE - line.quantity()) {
+                return Decision.reject("INVENTORY_PHYSICAL_OVERFLOW");
+            }
+        }
+        long actor = Long.parseLong(request.actorId());
+        for (var line : stocks) {
+            int physicalDelta = kind == MovementKind.SHIP ? -line.quantity() : line.quantity();
+            int reservedDelta = kind == MovementKind.SHIP ? physicalDelta : 0;
+            change(order, line, physicalDelta, reservedDelta, kind.name(), kind.reason, actor, trace);
+        }
+        setHoldState(order, kind.after);
+        return new Decision(kind.event, null);
+    }
+
+    private void setHoldState(long order, String state) {
+        jdbc.update("UPDATE inventory_reservation_line SET state=? WHERE order_id=?", state, order);
+        jdbc.update("UPDATE inventory_reservation SET state=? WHERE order_id=?", state, order);
+    }
+
+    private Hold ensureAndLockHold(long order, long buyer) {
+        jdbc.update("""
+                INSERT INTO inventory_reservation(order_id,buyer_id,creation_token) VALUES (?,?,?)
+                ON DUPLICATE KEY UPDATE order_id=order_id
+                """, order, buyer, UUID.randomUUID().toString());
+        return lockHold(order).getFirst();
+    }
+
     private List<Hold> lockHold(long order) {
-        return jdbc.query("SELECT buyer_id,state,request_hash FROM inventory_reservation WHERE order_id=? FOR UPDATE",
-                (row, ignored) -> new Hold(row.getLong(1), row.getString(2), row.getString(3)), order);
+        return jdbc.query("""
+                SELECT buyer_id,state,request_hash,operation_version FROM inventory_reservation WHERE order_id=? FOR UPDATE
+                """, (row, ignored) -> new Hold(row.getLong(1), row.getString(2), row.getString(3), row.getLong(4)), order);
+    }
+
+    private boolean advanceVersion(long order, Hold hold, String operationVersion) {
+        long version = Long.parseLong(operationVersion);
+        if (version <= hold.operationVersion()) {
+            return false;
+        }
+        jdbc.update("UPDATE inventory_reservation SET operation_version=? WHERE order_id=?", version, order);
+        return true;
     }
 
     private List<StockLine> lockStock(List<Line> lines) {
@@ -172,16 +259,18 @@ class InventoryCommands {
         }).toList();
     }
 
-    private void change(long order, StockLine line, int delta, String kind, String reason, long actor, UUID trace) {
+    private void change(long order, StockLine line, int physicalDelta, int reservedDelta,
+                        String kind, String reason, long actor, UUID trace) {
         var before = line.stock();
-        long reserved = before.reserved() + delta;
+        long physical = before.physical() + physicalDelta;
+        long reserved = before.reserved() + reservedDelta;
         long version = before.version() + 1;
-        jdbc.update("UPDATE inventory_stock SET reserved=?,version=? WHERE sku_id=?", reserved, version, line.sku());
+        jdbc.update("UPDATE inventory_stock SET physical=?,reserved=?,version=? WHERE sku_id=?", physical, reserved, version, line.sku());
         jdbc.update("""
                 INSERT INTO inventory_event(id,sku_id,order_id,kind,stock_version,before_physical,before_reserved,
                   after_physical,after_reserved,reason,actor_user_id,trace_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
                 """, UUID.randomUUID().toString(), line.sku(), order, kind, version, before.physical(),
-                before.reserved(), before.physical(), reserved, reason, actor, trace.toString());
+                before.reserved(), physical, reserved, reason, actor, trace.toString());
     }
 
     private String write(Object value) {
@@ -210,8 +299,24 @@ class InventoryCommands {
     }
 
     private record Stock(long physical, long reserved, long version) {}
-    private record Hold(long buyer, String state, String requestHash) {}
+    private record Hold(long buyer, String state, String requestHash, long operationVersion) {}
     private record StockLine(long sku, int quantity, Stock stock) {}
+    private enum MovementKind {
+        SHIP("RESERVED", "SHIPPED", EventType.INVENTORY_SHIPPED, "Simulated shipment"),
+        RETURN("SHIPPED", "RETURNED", EventType.INVENTORY_RETURNED, "Return physically inspected");
+
+        final String before;
+        final String after;
+        final EventType event;
+        final String reason;
+
+        MovementKind(String before, String after, EventType event, String reason) {
+            this.before = before;
+            this.after = after;
+            this.event = event;
+            this.reason = reason;
+        }
+    }
     private record Decision(EventType type, String rejection) {
         static Decision reserved() { return new Decision(EventType.INVENTORY_RESERVED, null); }
         static Decision released() { return new Decision(EventType.INVENTORY_RELEASED, null); }

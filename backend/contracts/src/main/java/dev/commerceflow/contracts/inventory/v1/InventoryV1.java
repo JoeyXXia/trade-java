@@ -48,9 +48,19 @@ public final class InventoryV1 {
         }
     }
 
+    public record Movement(int schemaVersion, UUID commandId, String orderId, String buyerId,
+                           String operationVersion, String actorId) {
+        public Movement {
+            commandFields(schemaVersion, commandId, orderId, buyerId, operationVersion);
+            positiveDecimal(actorId, "actorId");
+        }
+    }
+
     public enum EventType {
         INVENTORY_RESERVED,
         INVENTORY_RELEASED,
+        INVENTORY_SHIPPED,
+        INVENTORY_RETURNED,
         INVENTORY_REJECTED
     }
 

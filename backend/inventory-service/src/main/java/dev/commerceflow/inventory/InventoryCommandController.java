@@ -57,6 +57,22 @@ class InventoryCommandController {
         return commands.release(command);
     }
 
+    @PostMapping(path = "/ship", consumes = "application/json")
+    Outcome ship(@PathVariable String orderId, HttpServletRequest request) throws IOException {
+        authorize(request);
+        var command = read(request, Movement.class);
+        match(orderId, command.orderId());
+        return commands.ship(command);
+    }
+
+    @PostMapping(path = "/return", consumes = "application/json")
+    Outcome returned(@PathVariable String orderId, HttpServletRequest request) throws IOException {
+        authorize(request);
+        var command = read(request, Movement.class);
+        match(orderId, command.orderId());
+        return commands.returned(command);
+    }
+
     @GetMapping("/commands/{commandId}")
     Outcome result(@PathVariable String orderId, @PathVariable UUID commandId, HttpServletRequest request) {
         authorize(request);

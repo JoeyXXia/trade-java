@@ -40,6 +40,7 @@ class InventoryServiceIT {
     private static final String TRADE_APP = token();
     private static final String TRADE_MIGRATION = token();
     private static final String TOKEN = token();
+    private static final String LEGACY_COMMAND = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
 
@@ -62,10 +63,26 @@ class InventoryServiceIT {
                 .getExitCode()).isZero();
         var tradeFlyway = Flyway.configure().dataSource(url("commerceflow_trade"), "trade_migrator", TRADE_MIGRATION)
                 .locations("filesystem:" + ROOT.resolve("backend/trade-service/src/main/resources/db/migration"))
+                .target(org.flywaydb.core.api.MigrationVersion.fromVersion("18"))
                 .cleanDisabled(true).load();
         assertThat(tradeFlyway.migrate().targetSchemaVersion).isEqualTo("18");
         execute("root", MYSQL.getPassword(), "CREATE TABLE commerceflow_trade.sentinel(id INT PRIMARY KEY)");
 
+        assertThat(Flyway.configure().dataSource(MYSQL.getJdbcUrl(), "inventory_migrator", MIGRATION)
+                .locations("classpath:db/inventory").cleanDisabled(true)
+                .target(org.flywaydb.core.api.MigrationVersion.fromVersion("1")).load()
+                .migrate().migrationsExecuted).isOne();
+        execute("inventory_app", APP, """
+                INSERT INTO inventory_reservation(order_id,buyer_id,creation_token,state)
+                VALUES (930,9,'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','RELEASED')
+                """);
+        execute("inventory_app", APP, """
+                INSERT INTO inventory_command(command_id,order_id,request_hash,outcome)
+                VALUES ('%s',930,REPEAT('0',64),
+                  '{"schemaVersion":1,"eventId":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+                    "eventType":"INVENTORY_RELEASED","commandId":"%s","orderId":"930","operationVersion":"9",
+                    "occurredAt":"2026-01-01T00:00:00Z","traceId":"ffffffff-ffff-4fff-8fff-ffffffffffff"}')
+                """.formatted(LEGACY_COMMAND, LEGACY_COMMAND));
         var flyway = migration();
         assertThat(flyway.migrate().migrationsExecuted).isOne();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
@@ -73,7 +90,7 @@ class InventoryServiceIT {
         // Explicit fixture, separate from migration and startup.
         execute("inventory_app", APP, """
                 INSERT INTO inventory_stock(sku_id,physical) VALUES
-                (101,10),(102,1),(103,10),(104,5),(105,5),(9007199254740993,10)
+                (101,10),(102,1),(103,10),(104,5),(105,5),(106,5),(9007199254740993,10)
                 """);
 
         Path target = ROOT.resolve("backend/inventory-service/target");
@@ -220,6 +237,46 @@ class InventoryServiceIT {
     }
 
     @Test
+    void cancelBeforeReservePersistsTombstoneAndNeverTouchesStock() throws Exception {
+        String order = "901";
+        String cancelId = UUID.randomUUID().toString();
+        String release = """
+                {"schemaVersion":1,"commandId":"%s","orderId":"%s","buyerId":"9","operationVersion":"2","reason":"Canceled"}
+                """.formatted(cancelId, order);
+        var canceled = ok("release", order, release);
+        assertThat(canceled.path("eventType").asText()).isEqualTo("INVENTORY_RELEASED");
+        assertThat(ok("release", order, release)).isEqualTo(canceled);
+        assertThat(queryResult(order, cancelId)).isEqualTo(canceled);
+
+        String reserveId = UUID.randomUUID().toString();
+        String reserve = reserve(order, reserveId, one("106", 2));
+        var stale = ok("reserve", order, reserve);
+        assertThat(stale.path("rejectionCode").asText()).isEqualTo("INVENTORY_STALE_OPERATION");
+        assertThat(ok("reserve", order, reserve)).isEqualTo(stale);
+        assertThat(queryResult(order, reserveId)).isEqualTo(stale);
+        var later = ok("reserve", order, reserve(order, UUID.randomUUID().toString(), one("106", 2))
+                .replace("\"operationVersion\":\"1\"", "\"operationVersion\":\"3\""));
+        assertThat(later.path("rejectionCode").asText()).isEqualTo("INVENTORY_STATE_CONFLICT");
+        assertThat(number("SELECT COUNT(*) FROM inventory_reservation WHERE order_id=901 AND state='RELEASED'")).isOne();
+        assertThat(number("SELECT COUNT(*) FROM inventory_reservation_line WHERE order_id=901")).isZero();
+        assertThat(number("SELECT COUNT(*) FROM inventory_event WHERE order_id=901")).isZero();
+        assertThat(number("SELECT reserved FROM inventory_stock WHERE sku_id=106")).isZero();
+        System.out.println("DAY31 TOMBSTONE staleRejected=true newerCannotReopen=true replayAndQuery=true stockUnchanged=true");
+    }
+
+    @Test
+    void upgradeRecoversPriorSuccessfulCommandVersionAndReceipt() throws Exception {
+        assertThat(number("SELECT operation_version FROM inventory_reservation WHERE order_id=930")).isEqualTo(9);
+        var previous = queryResult("930", LEGACY_COMMAND);
+        assertThat(previous.path("eventType").asText()).isEqualTo("INVENTORY_RELEASED");
+        assertThat(previous.path("operationVersion").asText()).isEqualTo("9");
+        var stale = ok("reserve", "930", reserve("930", UUID.randomUUID().toString(), one("106", 1)));
+        assertThat(stale.path("rejectionCode").asText()).isEqualTo("INVENTORY_STALE_OPERATION");
+        assertThat(number("SELECT operation_version FROM inventory_reservation WHERE order_id=930")).isEqualTo(9);
+        System.out.println("DAY31 UPGRADE priorReceiptQueryable=true highestSuccessfulVersionRestored=true");
+    }
+
+    @Test
     void cutoverRehearsalImportsTradeLedgerWithSeparateConnections() throws Exception {
         try (var trade = DriverManager.getConnection(url("commerceflow_trade"), "trade_app", TRADE_APP);
              var legacy = trade.createStatement()) {
@@ -275,7 +332,7 @@ class InventoryServiceIT {
             assertThat(row.next()).isTrue();
             assertThat(row.getLong(1)).isEqualTo(2);
         }
-        System.out.println("DAY30 IMPORT tradeSchema=18 inventorySchema=1 copiedTables=4 existingReserveNoDuplicate=true targetRelease=true sourceUnchanged=true");
+        System.out.println("DAY30 IMPORT tradeSchema=18 inventorySchema=2 copiedTables=4 existingReserveNoDuplicate=true targetRelease=true sourceUnchanged=true");
     }
 
     private static void copyOne(Connection source, Connection target, String table, String columns) throws SQLException {
