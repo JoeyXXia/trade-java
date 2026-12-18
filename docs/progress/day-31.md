@@ -18,4 +18,10 @@
 
 最终快照使用 `./mvnw.cmd -B -ntp -Pintegration '-Dit.test=InventoryServiceIT,InventoryReservationSagaIT,OrderCreationIT' '-Dfailsafe.failIfNoSpecifiedTests=false' verify` 验收。Inventory 8、Trade 16（Saga 8、本地订单创建 8）项真实集成测试及普通 12 项均零失败、零错误、零跳过，耗时 2:48，北京时间 15:20:12 完成。过期扫描先发送取消，延迟的预占命令随后被拒绝。另有真实响应丢失和本地提交失败恢复的证据，以及付款确认、关单、未发货退款和已发货退货的验证。 [最终定向日志](../reports/day31/final-targeted.txt) · [源码指纹和结果](../reports/day31/local-verification.json)
 
+源码 `0e5cdc2` 的首次本机全量 `./mvnw.cmd -B -ntp -Pintegration verify` 耗时 16:34，于北京时间 15:39:05 结束。Trade 143、支付模拟器 8、Inventory 8 项集成及普通 12 项断言均通过；日志保留 Saga 测试上下文在容器回收后触发调度、以及 JVM 退出阶段的 Surefire 清理警告。随后只修正 Saga 测试生命周期，关闭测试类的 Spring 上下文。
+
+该次全量的 500 并发库存回归得到 113 次预占、27 次库存不足、360 次连接池超时。500 次释放包含重复请求；113 个唯一预占均已释放，余额对平。Day30 的 361 次超时及 Day10/20 的历史释放失败仍按各轮实测记录。 [修正前全量日志](../reports/day31/full-before-context-cleanup.txt)
+
+新增测试类结束时主动关闭 Spring 测试上下文。修正后单独重跑 Saga 和本地订单创建共 16 项真实集成测试及 12 项普通测试，全部通过。北京时间 15:42:06 确认 Saga 的 Hikari 池在线程退出前关闭，随后本地订单测试继续执行，构建于 15:42:33 结束，耗时 2:14。 [清理定向日志](../reports/day31/context-cleanup-targeted.txt)
+
 [切换与恢复手册](../runbooks/day31-inventory-saga.md)

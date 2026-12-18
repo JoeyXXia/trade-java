@@ -35,6 +35,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.*;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -48,6 +49,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
         "commerceflow.payment.closure-sweep-ms=600000", "commerceflow.payment.refund-sweep-ms=600000"
 })
 @ActiveProfiles({"database", "inventory-saga", "payments"})
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Testcontainers
 class InventoryReservationSagaIT {
     @Container

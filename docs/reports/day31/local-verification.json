@@ -66,5 +66,43 @@
     "web/src/views/CheckoutPage.vue": "94bb20ada80cfcf1b15fe0b3deb25331e0de589d",
     "web/src/views/PaymentPage.test.ts": "2ec97375a27ff80001842fbf21ffd6d2da98a528",
     "web/src/views/PaymentPage.vue": "385173e302123a1ce3b59d3be547b0614dd69a94"
+  },
+  "beforeCleanupFull": {
+    "source": "0e5cdc25ae4ee51dfa99e3b5ab4dc517d62a5102",
+    "tradeIT": 143,
+    "providerIT": 8,
+    "inventoryIT": 8,
+    "ordinaryTests": 12,
+    "assertionFailures": 0,
+    "assertionErrors": 0,
+    "skipped": 0,
+    "duration": "16:34",
+    "finished": "2026-12-18T15:39:05+08:00",
+    "teardownWarnings": true,
+    "stockRegressionStdout": [
+      "DAY10 concurrency=100 capacity=25 elapsedMs=1446.598 p50Ms=970.086 p95Ms=1389.602 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+      "DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+      "DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+      "DAY10 concurrency=200 capacity=50 elapsedMs=2785.356 p50Ms=1830.703 p95Ms=2688.753 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+      "DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+      "DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+      "DAY10 concurrency=500 capacity=125 elapsedMs=3243.335 p50Ms=3033.779 p95Ms=3043.624 outcomes={INSUFFICIENT_STOCK=27, POOL_TIMEOUT=360, RESERVED=113}",
+      "DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+      "DAY10 concurrency=500 releaseRequests=500 uniqueOrders=113 allOrdersReleased=true balancesReconciled=true"
+    ],
+    "log": "full-before-context-cleanup.txt"
+  },
+  "cleanupTargeted": {
+    "tradeIT": 16,
+    "ordinaryTests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed": "02:14",
+    "finished": "2026-12-18T15:42:33+08:00",
+    "testSource": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/InventoryReservationSagaIT.java",
+    "testBlob": "9c3fa6c6c16ec8d2799e2f5991bfb66173bca287",
+    "contextClosed": true,
+    "log": "context-cleanup-targeted.txt"
   }
 }
