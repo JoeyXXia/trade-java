@@ -104,5 +104,32 @@
     "testBlob": "9c3fa6c6c16ec8d2799e2f5991bfb66173bca287",
     "contextClosed": true,
     "log": "context-cleanup-targeted.txt"
+  },
+  "finalFull": {
+    "source": "f8bceb0f2b3af43aa5a0e11bffda59852d325043",
+    "tradeIT": 143,
+    "inventoryIT": 8,
+    "providerIT": 8,
+    "ordinaryTests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": "16:08",
+    "finished": "2026-12-18T16:00:21+08:00",
+    "sourceBlobCount": 24,
+    "newSagaScheduleAfterContainer": false,
+    "surefireKillWarning": false,
+    "stockRegressionStdout": [
+      "DAY10 concurrency=100 capacity=25 elapsedMs=1502.510 p50Ms=1001.150 p95Ms=1446.155 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+      "DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+      "DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+      "DAY10 concurrency=200 capacity=50 elapsedMs=2706.569 p50Ms=1789.940 p95Ms=2610.761 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+      "DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+      "DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+      "DAY10 concurrency=500 capacity=125 elapsedMs=3223.124 p50Ms=3029.818 p95Ms=3030.780 outcomes={INSUFFICIENT_STOCK=29, POOL_TIMEOUT=359, RESERVED=112}",
+      "DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+      "DAY10 concurrency=500 releaseRequests=500 uniqueOrders=112 allOrdersReleased=true balancesReconciled=true"
+    ],
+    "log": "full-integration.txt"
   }
 }

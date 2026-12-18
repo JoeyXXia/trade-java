@@ -1,0 +1,30 @@
+{
+  "priorSource": {
+    "sha": "0e5cdc25ae4ee51dfa99e3b5ab4dc517d62a5102",
+    "runId": 50247550773,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-18T07:46:05Z",
+    "url": "https://github.com/JoeyXXia/trade-java/actions/runs/50247550773",
+    "trade143AggregateRounds": 2,
+    "durations": [
+      "11:04 min",
+      "10:35 min"
+    ]
+  },
+  "cleanupCandidateFirstAttempt": {
+    "sha": "f8bceb0f2b3af43aa5a0e11bffda59852d325043",
+    "runId": 50250674359,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "updatedAt": "2026-12-18T07:46:08Z",
+    "url": "https://github.com/JoeyXXia/trade-java/actions/runs/50250674359",
+    "checksJob": 154985012311,
+    "integrationJob": 154985554828,
+    "integrationConclusion": "skipped",
+    "diagnosis": "Maven Central 429 while resolving Spring Boot parent, before Java test execution",
+    "checksLog": "github-job-154985012311-central429.txt"
+  }
+}

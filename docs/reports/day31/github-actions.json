@@ -1,0 +1,145 @@
+{
+  "runId": 50250674359,
+  "attempt": 2,
+  "sourceCommit": "f8bceb0f2b3af43aa5a0e11bffda59852d325043",
+  "status": "completed",
+  "conclusion": "success",
+  "branch": "main",
+  "updatedAt": "2026-12-18T08:08:27Z",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/50250674359",
+  "jobs": [
+    {
+      "id": 154986174823,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-154986174823.txt"
+    },
+    {
+      "id": 154986832868,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "log": "github-job-154986832868.txt"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "duration": "09:22 min",
+      "tradeIT": 143,
+      "inventoryIT": 8,
+      "providerIT": 8,
+      "ordinary": {
+        "contracts": 5,
+        "trade": 5,
+        "paymentSimulator": 2
+      },
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": {
+        "InventoryServiceIT": 8,
+        "InventoryReservationSagaIT": 8,
+        "ProviderIntentsIT": 8,
+        "InventoryV1ContractTest": 5,
+        "OrderCreationIT": 8,
+        "PaymentFlowIT": 6,
+        "OrderClosureIT": 8,
+        "RefundFlowIT": 5,
+        "FulfillmentIT": 7,
+        "ReturnFlowIT": 4,
+        "BrokerFailureWindowsIT": 4
+      },
+      "markers": [
+        "2026-12-18T07:50:59.9794508Z DAY31 UPGRADE priorReceiptQueryable=true highestSuccessfulVersionRestored=true",
+        "2026-12-18T07:51:00.0747143Z DAY31 TOMBSTONE staleRejected=true newerCannotReopen=true replayAndQuery=true stockUnchanged=true",
+        "2026-12-18T07:59:05.6204713Z DAY31 APPEND_ROLLBACK noOrder=true couponAvailable=true noHttp=true localWritesRejected=true",
+        "2026-12-18T07:59:06.6515213Z DAY31 APPLY_ROLLBACK remoteCommit=true tradeApplyRolledBack=true recoveredWithoutSecondReserve=true",
+        "2026-12-18T07:59:07.4444075Z DAY31 CUTOVER_FULFILLMENT shipmentAndReturnRemote=true refundBlockedDuringShip=true physicalRestored=true noLocalWrite=true",
+        "2026-12-18T07:59:07.8376446Z DAY31 CUTOVER_CLOSE providerArbitrated=true closeWaitedForRelease=true stockAndCouponReleased=true",
+        "2026-12-18T07:59:08.2573626Z DAY31 SAGA_HTTP committedResponseDropped=true originalQueryRecovered=true couponReleased=true localStockUnchanged=true",
+        "2026-12-18T07:59:08.9730245Z DAY31 CANCEL_FIRST tradeClosed=true delayedReserveRejected=true couponAvailable=true noStockEffect=true",
+        "2026-12-18T07:59:09.4278716Z DAY31 CUTOVER_PAYMENT_REFUND paymentWaitedForHold=true payDidNotDeduct=true refundConfirmedRelease=true"
+      ],
+      "stockRegressionStdout": [
+        "2026-12-18T07:56:41.5624567Z DAY10 concurrency=100 capacity=25 elapsedMs=453.283 p50Ms=294.097 p95Ms=432.810 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+        "2026-12-18T07:56:41.7624264Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+        "2026-12-18T07:56:41.7676895Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-18T07:56:43.0638681Z DAY10 concurrency=200 capacity=50 elapsedMs=806.331 p50Ms=537.720 p95Ms=777.431 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+        "2026-12-18T07:56:43.3049764Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+        "2026-12-18T07:56:43.3074852Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-18T07:56:45.4657922Z DAY10 concurrency=500 capacity=125 elapsedMs=1774.970 p50Ms=1138.663 p95Ms=1706.884 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}",
+        "2026-12-18T07:56:46.3320239Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+        "2026-12-18T07:56:46.3325168Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true"
+      ],
+      "surefireCleanupWarning": false,
+      "sagaSchedulerAfterContainerTrace": false
+    },
+    {
+      "round": 2,
+      "duration": "08:53 min",
+      "tradeIT": 143,
+      "inventoryIT": 8,
+      "providerIT": 8,
+      "ordinary": {
+        "contracts": 5,
+        "trade": 5,
+        "paymentSimulator": 2
+      },
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": {
+        "InventoryServiceIT": 8,
+        "InventoryReservationSagaIT": 8,
+        "ProviderIntentsIT": 8,
+        "InventoryV1ContractTest": 5,
+        "OrderCreationIT": 8,
+        "PaymentFlowIT": 6,
+        "OrderClosureIT": 8,
+        "RefundFlowIT": 5,
+        "FulfillmentIT": 7,
+        "ReturnFlowIT": 4,
+        "BrokerFailureWindowsIT": 4
+      },
+      "markers": [
+        "2026-12-18T08:00:01.3489240Z DAY31 UPGRADE priorReceiptQueryable=true highestSuccessfulVersionRestored=true",
+        "2026-12-18T08:00:01.4374885Z DAY31 TOMBSTONE staleRejected=true newerCannotReopen=true replayAndQuery=true stockUnchanged=true",
+        "2026-12-18T08:07:54.3251658Z DAY31 APPEND_ROLLBACK noOrder=true couponAvailable=true noHttp=true localWritesRejected=true",
+        "2026-12-18T08:07:55.3815713Z DAY31 APPLY_ROLLBACK remoteCommit=true tradeApplyRolledBack=true recoveredWithoutSecondReserve=true",
+        "2026-12-18T08:07:56.1604165Z DAY31 CUTOVER_FULFILLMENT shipmentAndReturnRemote=true refundBlockedDuringShip=true physicalRestored=true noLocalWrite=true",
+        "2026-12-18T08:07:56.5469676Z DAY31 CUTOVER_CLOSE providerArbitrated=true closeWaitedForRelease=true stockAndCouponReleased=true",
+        "2026-12-18T08:07:56.9583927Z DAY31 SAGA_HTTP committedResponseDropped=true originalQueryRecovered=true couponReleased=true localStockUnchanged=true",
+        "2026-12-18T08:07:57.6700187Z DAY31 CANCEL_FIRST tradeClosed=true delayedReserveRejected=true couponAvailable=true noStockEffect=true",
+        "2026-12-18T08:07:58.1226197Z DAY31 CUTOVER_PAYMENT_REFUND paymentWaitedForHold=true payDidNotDeduct=true refundConfirmedRelease=true"
+      ],
+      "stockRegressionStdout": [
+        "2026-12-18T08:05:32.3891826Z DAY10 concurrency=100 capacity=25 elapsedMs=445.770 p50Ms=282.868 p95Ms=425.762 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}",
+        "2026-12-18T08:05:32.5303598Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}",
+        "2026-12-18T08:05:32.5304799Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-18T08:05:33.6905534Z DAY10 concurrency=200 capacity=50 elapsedMs=821.134 p50Ms=514.011 p95Ms=789.405 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}",
+        "2026-12-18T08:05:34.0309318Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}",
+        "2026-12-18T08:05:34.0310032Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true",
+        "2026-12-18T08:05:36.1937868Z DAY10 concurrency=500 capacity=125 elapsedMs=1772.621 p50Ms=1139.765 p95Ms=1702.274 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}",
+        "2026-12-18T08:05:37.0935595Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}",
+        "2026-12-18T08:05:37.1012538Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true"
+      ],
+      "surefireCleanupWarning": false,
+      "sagaSchedulerAfterContainerTrace": false
+    }
+  ],
+  "checks": {
+    "compose": "success",
+    "ordinary": {
+      "contracts": 5,
+      "paymentSimulator": 2,
+      "trade": 5
+    },
+    "frontendTestFiles": 9,
+    "frontendTests": 29,
+    "frontendBuild": "success",
+    "npmAuditHighGate": "success",
+    "moderateVulnerabilities": 4
+  }
+}
