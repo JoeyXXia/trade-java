@@ -1,0 +1,70 @@
+{
+  "dockerOs": "linux",
+  "mysql": "8.4.13 pinned",
+  "baseline": "f2b33f36a246e9fed5c96e18de6690e5a21dee4b",
+  "targeted": {
+    "inventoryIT": 8,
+    "tradeIT": 16,
+    "tradeSagaIT": 8,
+    "tradeLocalOrderCreationIT": 8,
+    "ordinaryTests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed": "02:48",
+    "finished": "2026-12-18T15:20:12+08:00",
+    "log": "final-targeted.txt"
+  },
+  "previousBroadTargeted": {
+    "tradeIT": 46,
+    "inventoryIT": 8,
+    "ordinaryTests": 12,
+    "elapsed": "06:56",
+    "finished": "2026-12-18T15:17:03+08:00",
+    "log": "saga-targeted.txt",
+    "snapshot": "Before expiry sweep and final startup checks"
+  },
+  "web": {
+    "testFiles": 9,
+    "tests": 29,
+    "build": "success",
+    "log": "web.txt"
+  },
+  "markers": [
+    "DAY31 UPGRADE priorReceiptQueryable=true highestSuccessfulVersionRestored=true",
+    "DAY31 TOMBSTONE staleRejected=true newerCannotReopen=true replayAndQuery=true stockUnchanged=true",
+    "DAY31 APPEND_ROLLBACK noOrder=true couponAvailable=true noHttp=true localWritesRejected=true",
+    "DAY31 APPLY_ROLLBACK remoteCommit=true tradeApplyRolledBack=true recoveredWithoutSecondReserve=true",
+    "DAY31 CUTOVER_FULFILLMENT shipmentAndReturnRemote=true refundBlockedDuringShip=true physicalRestored=true noLocalWrite=true",
+    "DAY31 CUTOVER_CLOSE providerArbitrated=true closeWaitedForRelease=true stockAndCouponReleased=true",
+    "DAY31 SAGA_HTTP committedResponseDropped=true originalQueryRecovered=true couponReleased=true localStockUnchanged=true",
+    "DAY31 CANCEL_FIRST tradeClosed=true delayedReserveRejected=true couponAvailable=true noStockEffect=true",
+    "DAY31 CUTOVER_PAYMENT_REFUND paymentWaitedForHold=true payDidNotDeduct=true refundConfirmedRelease=true"
+  ],
+  "verifiedBlobs": {
+    "backend/contracts/README.md": "2c8e8d386f0d9c2055139d50008ec6520ba3ffb3",
+    "backend/contracts/src/main/java/dev/commerceflow/contracts/inventory/v1/InventoryV1.java": "78e270a259d5a1aa8e25cf1ca05e51d391905896",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/InventoryCommandController.java": "454d772e00a088626707650959c797ed547cea53",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/InventoryCommands.java": "c139a05e2660c88d8c7cb33aeecd6b34ecfb7960",
+    "backend/inventory-service/src/main/resources/db/inventory/V2__reservation_operation_version.sql": "fa953185d84dfc97575b5ebf739e50cd8ee4dd9c",
+    "backend/inventory-service/src/test/java/dev/commerceflow/inventory/InventoryServiceIT.java": "a7173effc1e906d5a04df4a1bdcca403e41a3bb1",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/fulfillment/Fulfillment.java": "b26a7e05f1fd36d5c3be1e1fadc1c92383b46198",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/fulfillment/ReturnReceipts.java": "ffa3db12033798199cb34621718a68047b814c0f",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/inventory/InventoryManagement.java": "a301995654dbb6c1a17a36177acbadc103c397a2",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/inventory/InventoryReservationRelay.java": "2affcfd36f073a8fe5eacf0565f3970f5e6cce55",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/inventory/InventoryReservationSaga.java": "96ee3ea3730c72c8fc98aa26778dabc4e34a4e54",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/orders/OrderController.java": "5443f50d3eaf1086e35c8b4546feb096d6d2aed6",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/orders/OrderService.java": "468ddb9484dbe382f4b609a46f4d30343ba74850",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/payments/ClosureStore.java": "3e3e1a1787d92c2c644f152f03babf3b00161136",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/payments/PaymentSettlement.java": "18f4c11e43756ce7b2e621e77172993643d4e125",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/payments/RefundStore.java": "898f9b011b2048dce7d51f1329492254b4f48e48",
+    "backend/trade-service/src/main/resources/application-inventory-saga.yml": "f8071325b08f65b01b918e3c87d79dba5e1bf531",
+    "backend/trade-service/src/main/resources/db/migration/V19__inventory_reservation_saga.sql": "19239373ec0bf8fd40546562ba86a7aa23ac3e53",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/InventoryReservationSagaIT.java": "9676aa7d1f3e2f27316c6ba09af9a607438ccbc8",
+    "web/src/orders.ts": "e222a810873fb592f29cf513dcf1c143425a4efb",
+    "web/src/views/CheckoutPage.test.ts": "8d7ecd3aed8670e4a9d19bb88561656a5e0d3714",
+    "web/src/views/CheckoutPage.vue": "94bb20ada80cfcf1b15fe0b3deb25331e0de589d",
+    "web/src/views/PaymentPage.test.ts": "2ec97375a27ff80001842fbf21ffd6d2da98a528",
+    "web/src/views/PaymentPage.vue": "385173e302123a1ce3b59d3be547b0614dd69a94"
+  }
+}

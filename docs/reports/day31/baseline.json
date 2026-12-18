@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "f2b33f36a246e9fed5c96e18de6690e5a21dee4b",
+  "runId": 50010953532,
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/50010953532",
+  "updatedAt": "2026-12-17T08:55:35Z",
+  "jobs": [
+    {
+      "id": 154160188498,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 154161208384,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}
