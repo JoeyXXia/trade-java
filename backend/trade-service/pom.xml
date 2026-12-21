@@ -48,7 +48,11 @@
     <version>${maven-failsafe-plugin.version}</version>
     <configuration>
       <failIfNoTests>true</failIfNoTests>
-      <systemPropertyVariables><commerceflow.root>${maven.multiModuleProjectDirectory}</commerceflow.root></systemPropertyVariables>
+      <systemPropertyVariables>
+        <commerceflow.root>${maven.multiModuleProjectDirectory}</commerceflow.root>
+        <!-- Keep Nacos's transitive Apache client from replaying 429/503 in HTTP contract tests. -->
+        <spring.http.client.factory>jdk</spring.http.client.factory>
+      </systemPropertyVariables>
     </configuration>
     <executions><execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions>
   </plugin></plugins></build>

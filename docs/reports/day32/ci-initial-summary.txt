@@ -1,0 +1,11 @@
+GitHub Actions run 50747396669 attempt 1, integration job 156597049465.
+Head 6831ca7bd3c8c9ceb5f6a1972dc47fcbadfb0540. The first Maven pass failed, so the second pass did not run.
+The servlet returned 429 with Retry-After. Apache HttpClient retried it after the window expired:
+2026-12-21T07:04:02.902Z status 429; request will be automatically re-executed in 60 SECONDS (exec count 2).
+
+2026-12-21T07:05:03.2973997Z [ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 75.47 s <<< FAILURE! -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+2026-12-21T07:05:03.2981813Z [ERROR] dev.commerceflow.trade.infrastructure.TokenLifecycleIT.failuresAreRateLimitedPerAccountAndActualSource -- Time elapsed: 60.83 s <<< FAILURE!
+2026-12-21T07:11:26.5200825Z DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true observedReadTimeoutMs=2113
+2026-12-21T07:14:19.4740685Z [ERROR]   TokenLifecycleIT.failuresAreRateLimitedPerAccountAndActualSource:140
+2026-12-21T07:14:19.4741841Z [ERROR] Tests run: 144, Failures: 1, Errors: 0, Skipped: 0
+2026-12-21T07:14:19.4800268Z [INFO] Total time:  11:38 min

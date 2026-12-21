@@ -1,0 +1,24 @@
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=TokenLifecycleIT,InventoryDiscoveryIT,FulfillmentIT,PaymentFlowIT,RefundFlowIT,ReturnFlowIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.457 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.427 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.616 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 58.31 s -- in dev.commerceflow.trade.infrastructure.FulfillmentIT
+DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true observedReadTimeoutMs=2142
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 91.64 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.73 s -- in dev.commerceflow.trade.infrastructure.PaymentFlowIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.32 s -- in dev.commerceflow.trade.infrastructure.RefundFlowIT
+2026-12-21T15:23:28.131+08:00 ERROR [trace=] 6424 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+	at dev.commerceflow.trade.payments.ClosureSweep.sweep(ClosureSweep.java:10) ~[classes/:na]
+2026-12-21T15:23:31.140+08:00 ERROR [trace=] 6424 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.82 s -- in dev.commerceflow.trade.infrastructure.ReturnFlowIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.69 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  05:37 min
+[INFO] Finished at: 2026-12-21T15:24:26+08:00
