@@ -1,17 +1,10 @@
 package dev.commerceflow.trade.inventory;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.time.Duration;
-import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
+import org.slf4j.MDC;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -24,23 +17,11 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 public class InventoryReservationRelay {
     private static final Logger LOG = LoggerFactory.getLogger(InventoryReservationRelay.class);
     private final InventoryReservationSaga saga;
-    private final ObjectMapper json;
-    private final URI origin;
-    private final String token;
-    private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
+    private final InventoryCommandTransport transport;
 
-    InventoryReservationRelay(InventoryReservationSaga saga, ObjectMapper json,
-                              @Value("${commerceflow.inventory.origin}") URI origin,
-                              @Value("${commerceflow.inventory.command-token}") String token) {
-        if (!"http".equals(origin.getScheme()) || !"127.0.0.1".equals(origin.getHost()) || origin.getPort() < 1
-                || !origin.getPath().isEmpty() || origin.getQuery() != null || origin.getFragment() != null
-                || origin.getUserInfo() != null || !token.matches("[a-f0-9]{64}")) {
-            throw new IllegalArgumentException("Inventory relay requires a loopback origin and generated token");
-        }
+    InventoryReservationRelay(InventoryReservationSaga saga, InventoryCommandTransport transport) {
         this.saga = saga;
-        this.json = json;
-        this.origin = origin;
-        this.token = token;
+        this.transport = transport;
     }
 
     @Scheduled(fixedDelayString = "${commerceflow.inventory.delay-ms:500}",
@@ -53,13 +34,17 @@ public class InventoryReservationRelay {
         if (command == null) {
             return;
         }
+        try (var ignored = MDC.putCloseable("traceId", command.traceId())) {
+            dispatch(command);
+        }
+    }
+
+    private void dispatch(InventoryReservationSaga.Command command) {
         JsonNode outcome;
         try {
-            String path = "/internal/inventory/v1/reservations/" + command.order();
-            outcome = command.attempt() > 1 ? request(path + "/commands/" + command.id(), null) : null;
+            outcome = command.attempt() > 1 ? transport.exchange(command, true) : null;
             if (outcome == null) {
-                outcome = request(path + "/" + command.purpose().kind.toLowerCase(Locale.ROOT),
-                        command.payload());
+                outcome = transport.exchange(command, false);
             }
             if (outcome == null) {
                 throw new IOException("No inventory outcome");
@@ -68,7 +53,7 @@ public class InventoryReservationRelay {
             Thread.currentThread().interrupt();
             saga.retry(command, "INVENTORY_INTERRUPTED");
             return;
-        } catch (HttpFailure failure) {
+        } catch (InventoryCommandTransport.HttpFailure failure) {
             saga.retry(command, "INVENTORY_HTTP_" + failure.status);
             return;
         } catch (IOException failure) {
@@ -95,29 +80,4 @@ public class InventoryReservationRelay {
         }
     }
 
-    private JsonNode request(String path, String body) throws IOException, InterruptedException {
-        var builder = HttpRequest.newBuilder(origin.resolve(path)).timeout(Duration.ofSeconds(5))
-                .header("Authorization", "Bearer " + token);
-        if (body == null) {
-            builder.GET();
-        } else {
-            builder.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body));
-        }
-        var response = client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
-        if (body == null && response.statusCode() == 404) {
-            return null;
-        }
-        if (response.statusCode() != 200) {
-            throw new HttpFailure(response.statusCode());
-        }
-        return json.readTree(response.body());
-    }
-
-    private static final class HttpFailure extends IOException {
-        final int status;
-
-        HttpFailure(int status) {
-            this.status = status;
-        }
-    }
 }

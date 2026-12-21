@@ -13,7 +13,7 @@ import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Function;
+import java.util.function.Supplier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,31 +29,31 @@ class InventoryCommands {
     }
 
     @Transactional
-    public Outcome reserve(Reserve request) {
+    public Outcome reserve(Reserve request, UUID trace) {
         var lines = request.lines().stream()
                 .sorted(Comparator.comparingLong(line -> Long.parseLong(line.skuId()))).toList();
         var canonical = new Reserve(request.schemaVersion(), request.commandId(), request.orderId(),
                 request.buyerId(), request.operationVersion(), lines);
         return execute(request.commandId(), request.orderId(), request.operationVersion(), "reserve", canonical,
-                trace -> reserveStock(canonical, trace));
+                trace, () -> reserveStock(canonical, trace));
     }
 
     @Transactional
-    public Outcome release(Release request) {
+    public Outcome release(Release request, UUID trace) {
         return execute(request.commandId(), request.orderId(), request.operationVersion(), "release", request,
-                trace -> releaseStock(request, trace));
+                trace, () -> releaseStock(request, trace));
     }
 
     @Transactional
-    public Outcome ship(Movement request) {
+    public Outcome ship(Movement request, UUID trace) {
         return execute(request.commandId(), request.orderId(), request.operationVersion(), "ship", request,
-                trace -> moveStock(request, MovementKind.SHIP, trace));
+                trace, () -> moveStock(request, MovementKind.SHIP, trace));
     }
 
     @Transactional
-    public Outcome returned(Movement request) {
+    public Outcome returned(Movement request, UUID trace) {
         return execute(request.commandId(), request.orderId(), request.operationVersion(), "return", request,
-                trace -> moveStock(request, MovementKind.RETURN, trace));
+                trace, () -> moveStock(request, MovementKind.RETURN, trace));
     }
 
     Outcome result(long orderId, UUID commandId) {
@@ -63,7 +63,7 @@ class InventoryCommands {
     }
 
     private Outcome execute(UUID commandId, String orderId, String operationVersion, String kind,
-                            Object request, Function<UUID, Decision> operation) {
+                            Object request, UUID trace, Supplier<Decision> operation) {
         String key = commandId.toString();
         String hash = digest(kind + ":" + write(request));
         jdbc.update("""
@@ -79,8 +79,7 @@ class InventoryCommands {
             return read(saved);
         }
 
-        var trace = UUID.randomUUID();
-        var decision = operation.apply(trace);
+        var decision = operation.get();
         var outcome = new Outcome(InventoryV1.VERSION, UUID.randomUUID(), decision.type(), commandId,
                 orderId, operationVersion, Instant.now().truncatedTo(ChronoUnit.MICROS), trace, decision.rejection());
         jdbc.update("UPDATE inventory_command SET outcome=? WHERE command_id=?", write(outcome), key);

@@ -9,6 +9,7 @@ import java.util.UUID;
 import java.sql.Timestamp;
 import java.time.Instant;
 import dev.commerceflow.trade.messaging.OutboxEvents;
+import dev.commerceflow.trade.identity.TraceIds;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.context.annotation.Profile;
 import org.springframework.beans.factory.annotation.Value;
@@ -165,22 +166,24 @@ public class InventoryReservationSaga {
         payload.put("operationVersion", Long.toString(version));
         payload.putAll(details);
         jdbc.update("""
-                INSERT INTO inventory_saga_outbox(command_id,order_id,operation_version,kind,purpose,payload,local_context,source_event_id)
-                VALUES (?,?,?,?,?,?,?,?)
-                """, id, order, version, purpose.kind, purpose.name(), encode(payload), encode(context), sourceEvent);
+                INSERT INTO inventory_saga_outbox(command_id,order_id,operation_version,kind,purpose,payload,local_context,source_event_id,trace_id)
+                VALUES (?,?,?,?,?,?,?,?,?)
+                """, id, order, version, purpose.kind, purpose.name(), encode(payload), encode(context), sourceEvent, TraceIds.current());
     }
 
-    record Command(String id, long order, long version, Purpose purpose, String payload, int attempt, String lease) {}
+    record Command(String id, long order, long version, Purpose purpose, String payload, int attempt, String lease,
+                   String traceId) {}
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Command claim() {
         var rows = jdbc.query("""
-                SELECT command_id,order_id,operation_version,purpose,payload,attempts
+                SELECT command_id,order_id,operation_version,purpose,payload,attempts,trace_id
                 FROM inventory_saga_outbox WHERE status='PENDING' AND next_attempt_at<=CURRENT_TIMESTAMP(6)
                   AND (lease_until IS NULL OR lease_until<=CURRENT_TIMESTAMP(6))
                 ORDER BY next_attempt_at,command_id LIMIT 1 FOR UPDATE SKIP LOCKED
                 """, (row, index) -> new Command(row.getString(1), row.getLong(2), row.getLong(3), Purpose.valueOf(row.getString(4)),
-                row.getString(5), Math.min(row.getInt(6), Integer.MAX_VALUE - 1) + 1, UUID.randomUUID().toString()));
+                row.getString(5), Math.min(row.getInt(6), Integer.MAX_VALUE - 1) + 1, UUID.randomUUID().toString(),
+                row.getString(7)));
         if (rows.isEmpty()) {
             return null;
         }

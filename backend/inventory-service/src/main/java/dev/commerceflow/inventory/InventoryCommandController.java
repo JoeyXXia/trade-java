@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.Collections;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -43,34 +44,34 @@ class InventoryCommandController {
 
     @PostMapping(path = "/reserve", consumes = "application/json")
     Outcome reserve(@PathVariable String orderId, HttpServletRequest request) throws IOException {
-        authorize(request);
+        UUID trace = authorize(request);
         var command = read(request, Reserve.class);
         match(orderId, command.orderId());
-        return commands.reserve(command);
+        return commands.reserve(command, trace);
     }
 
     @PostMapping(path = "/release", consumes = "application/json")
     Outcome release(@PathVariable String orderId, HttpServletRequest request) throws IOException {
-        authorize(request);
+        UUID trace = authorize(request);
         var command = read(request, Release.class);
         match(orderId, command.orderId());
-        return commands.release(command);
+        return commands.release(command, trace);
     }
 
     @PostMapping(path = "/ship", consumes = "application/json")
     Outcome ship(@PathVariable String orderId, HttpServletRequest request) throws IOException {
-        authorize(request);
+        UUID trace = authorize(request);
         var command = read(request, Movement.class);
         match(orderId, command.orderId());
-        return commands.ship(command);
+        return commands.ship(command, trace);
     }
 
     @PostMapping(path = "/return", consumes = "application/json")
     Outcome returned(@PathVariable String orderId, HttpServletRequest request) throws IOException {
-        authorize(request);
+        UUID trace = authorize(request);
         var command = read(request, Movement.class);
         match(orderId, command.orderId());
-        return commands.returned(command);
+        return commands.returned(command, trace);
     }
 
     @GetMapping("/commands/{commandId}")
@@ -95,11 +96,28 @@ class InventoryCommandController {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     void unknown() {}
 
-    private void authorize(HttpServletRequest request) {
-        String header = request.getHeader("Authorization");
-        if (header == null || !MessageDigest.isEqual(authorization, header.getBytes(StandardCharsets.UTF_8))) {
+    private UUID authorize(HttpServletRequest request) {
+        var credentials = Collections.list(request.getHeaders("Authorization"));
+        if (credentials.size() != 1 || !MessageDigest.isEqual(authorization,
+                credentials.getFirst().getBytes(StandardCharsets.UTF_8))) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
+        var traces = Collections.list(request.getHeaders("X-Trace-Id"));
+        if (traces.isEmpty()) {
+            return UUID.randomUUID();
+        }
+        if (traces.size() == 1) {
+            String value = traces.getFirst();
+            try {
+                var trace = UUID.fromString(value);
+                if (value.equals(trace.toString())) {
+                    return trace;
+                }
+            } catch (IllegalArgumentException ignored) {
+                // Report the same bad request as a noncanonical or repeated trace.
+            }
+        }
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid internal trace");
     }
 
     private <T> T read(HttpServletRequest request, Class<T> type) throws IOException {
