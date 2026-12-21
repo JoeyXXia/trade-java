@@ -1,4 +1,8 @@
 spring:
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
   application:
     name: inventory-service
   datasource:

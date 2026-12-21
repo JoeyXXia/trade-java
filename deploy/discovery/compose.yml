@@ -1,0 +1,15 @@
+name: commerceflow-discovery
+services:
+  nacos:
+    image: ${NACOS_IMAGE:?Load deploy/versions.env}
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: 'false'
+      NACOS_AUTH_ADMIN_ENABLE: 'false'
+      NACOS_AUTH_CONSOLE_ENABLE: 'false'
+      NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN:?Generate a local Base64 Nacos bootstrap token}
+      NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY:?Set a local Nacos identity header name}
+      NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE:?Generate a local Nacos identity value}
+    ports:
+      - '127.0.0.1:8848:8848'
+      - '127.0.0.1:9848:9848'
