@@ -1,0 +1,26 @@
+docker.io/nacos/nacos-server@sha256:a223937902d4292e49ce6bcca8c9d47d29d508075b7f7c6ba98e1a34ff9c3f3b: Pulling from nacos/nacos-server
+deaf174000d6: Pulling fs layer
+5798a1602674: Pulling fs layer
+274aef91599a: Pulling fs layer
+4c2800b4c482: Pulling fs layer
+fcfd73e27487: Pulling fs layer
+9824c27679d3: Pulling fs layer
+6b1f3071e299: Pulling fs layer
+deaf174000d6: Download complete
+4c2800b4c482: Download complete
+6b1f3071e299: Download complete
+fcfd73e27487: Download complete
+274aef91599a: Download complete
+8029fbc5cb3e: Download complete
+9824c27679d3: Download complete
+9824c27679d3: Pull complete
+5798a1602674: Download complete
+6b1f3071e299: Pull complete
+274aef91599a: Pull complete
+fcfd73e27487: Pull complete
+5798a1602674: Pull complete
+deaf174000d6: Pull complete
+4c2800b4c482: Pull complete
+Digest: sha256:a223937902d4292e49ce6bcca8c9d47d29d508075b7f7c6ba98e1a34ff9c3f3b
+Status: Downloaded newer image for nacos/nacos-server@sha256:a223937902d4292e49ce6bcca8c9d47d29d508075b7f7c6ba98e1a34ff9c3f3b
+docker.io/nacos/nacos-server:v3.0.3@sha256:a223937902d4292e49ce6bcca8c9d47d29d508075b7f7c6ba98e1a34ff9c3f3b
