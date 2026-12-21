@@ -1,0 +1,60 @@
+Commit bb71ddd268fa0d6015bee057b2864b414c73e9a1. Command: ./mvnw.cmd -B -ntp -Pintegration verify
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.452 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.092 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.30 s -- in dev.commerceflow.payment.ProviderIntentsIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.05 s -- in dev.commerceflow.inventory.InventoryServiceIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.677 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.07 s -- in dev.commerceflow.trade.infrastructure.AuthorizationIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 54.87 s -- in dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.90 s -- in dev.commerceflow.trade.infrastructure.CatalogCacheIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.32 s -- in dev.commerceflow.trade.infrastructure.CatalogIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 46.03 s -- in dev.commerceflow.trade.infrastructure.FulfillmentIT
+DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true observedReadTimeoutMs=2141
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 89.51 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 65.56 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+DAY10 concurrency=500 capacity=125 elapsedMs=3235.059 p50Ms=3023.180 p95Ms=3032.110 outcomes={INSUFFICIENT_STOCK=28, POOL_TIMEOUT=362, RESERVED=110}
+DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+DAY10 concurrency=500 releaseRequests=500 uniqueOrders=110 allOrdersReleased=true balancesReconciled=true
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 39.93 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationsIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.76 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.34 s -- in dev.commerceflow.trade.infrastructure.NotificationInboxIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 101.1 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 52.20 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.22 s -- in dev.commerceflow.trade.infrastructure.OrderCreationIT
+2026-12-21T15:39:20.870+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.09 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.28 s -- in dev.commerceflow.trade.infrastructure.OutboxStoreIT
+2026-12-21T15:40:23.880+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.20 s -- in dev.commerceflow.trade.infrastructure.PaymentFlowIT
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.10 s -- in dev.commerceflow.trade.infrastructure.PricingIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.901 s -- in dev.commerceflow.trade.infrastructure.RedisInfrastructureIT
+2026-12-21T15:41:26.908+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+2026-12-21T15:41:45.608+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+	at dev.commerceflow.trade.payments.ClosureSweep.sweep(ClosureSweep.java:10) ~[classes/:na]
+2026-12-21T15:41:48.619+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.49 s -- in dev.commerceflow.trade.infrastructure.RefundFlowIT
+2026-12-21T15:42:29.919+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.83 s -- in dev.commerceflow.trade.infrastructure.ReturnFlowIT
+2026-12-21T15:42:48.623+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+	at dev.commerceflow.trade.payments.ClosureSweep.sweep(ClosureSweep.java:10) ~[classes/:na]
+2026-12-21T15:42:51.630+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.33 s -- in dev.commerceflow.trade.infrastructure.RocketMqTransportIT
+2026-12-21T15:43:32.942+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.79 s -- in dev.commerceflow.trade.infrastructure.ScanCoordinatorIT
+2026-12-21T15:43:51.638+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+	at dev.commerceflow.trade.payments.ClosureSweep.sweep(ClosureSweep.java:10) ~[classes/:na]
+2026-12-21T15:43:54.649+08:00 ERROR [trace=] 4344 --- [trade-service] [   scheduling-1] o.s.s.s.TaskUtils$LoggingErrorHandler    : Unexpected error occurred in scheduled task
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.59 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.95 s -- in dev.commerceflow.trade.infrastructure.UserAuthenticationIT
+[INFO] Tests run: 144, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  17:51 min
+[INFO] Finished at: 2026-12-21T15:44:36+08:00

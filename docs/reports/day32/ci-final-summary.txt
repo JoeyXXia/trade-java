@@ -1,0 +1,43 @@
+Source bb71ddd268fa0d6015bee057b2864b414c73e9a1. GitHub Actions 50751220943 completed successfully in attempt 2 at 2026-12-21T07:56:27Z.
+Attempt 1: checks 156608383157 succeeded; integration 156609551933 failed before tests. Maven Central returned 429 resolving org.springframework.boot:spring-boot-starter-parent:pom:3.5.16; neither integration pass ran.
+Attempt 2: checks 156611964565 succeeded; integration 156611962297 succeeded. Both passes ran bash ./mvnw -B -ntp -Pintegration verify. Summaries below preserve UTC timestamps.
+
+Checks
+2026-12-21T07:28:42.0803760Z [INFO] BUILD SUCCESS
+2026-12-21T07:28:45.4419365Z 4 moderate severity vulnerabilities
+2026-12-21T07:28:50.5900656Z  Test Files  9 passed (9)
+2026-12-21T07:28:50.5901559Z       Tests  29 passed (29)
+2026-12-21T07:28:58.0337601Z ✓ built in 4.35s
+2026-12-21T07:28:58.4561855Z 4 moderate severity vulnerabilities
+
+Integration
+2026-12-21T07:36:09.4530878Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:36:17.0600678Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:36:43.0880972Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:36:59.8306313Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:37:11.1467181Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:37:27.0381846Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.09 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+2026-12-21T07:42:49.0174590Z DAY10 concurrency=500 capacity=125 elapsedMs=1787.998 p50Ms=1157.331 p95Ms=1720.910 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-21T07:42:49.8810112Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-21T07:42:49.8811157Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-21T07:43:43.3561220Z DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true observedReadTimeoutMs=2058
+2026-12-21T07:46:28.7600310Z [INFO] Tests run: 144, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:46:28.7664905Z [INFO] BUILD SUCCESS
+2026-12-21T07:46:28.7666142Z [INFO] Total time:  10:26 min
+2026-12-21T07:46:28.7666414Z [INFO] Finished at: 2026-12-21T07:46:28Z
+2026-12-21T07:46:31.1443750Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:46:35.1974110Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:46:51.2587588Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:47:05.5910992Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:47:10.3085095Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:47:26.4689622Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.31 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+2026-12-21T07:52:45.5190465Z DAY10 concurrency=500 capacity=125 elapsedMs=1814.504 p50Ms=1171.561 p95Ms=1747.814 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-21T07:52:46.4202845Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-21T07:52:46.4482978Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-21T07:53:35.2574742Z DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true observedReadTimeoutMs=2078
+2026-12-21T07:56:21.3571857Z [INFO] Tests run: 144, Failures: 0, Errors: 0, Skipped: 0
+2026-12-21T07:56:21.3605459Z [INFO] BUILD SUCCESS
+2026-12-21T07:56:21.3606121Z [INFO] Total time:  09:51 min
+2026-12-21T07:56:21.3606386Z [INFO] Finished at: 2026-12-21T07:56:21Z
+
+The integration log contains 26 scheduled-task error markers, including legacy ClosureSweep calls after a test database was removed. The assertions and build completed; the cleanup messages remain.
