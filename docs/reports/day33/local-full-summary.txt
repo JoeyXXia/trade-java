@@ -1,0 +1,50 @@
+Head ff3303142011a8c8372f61199a44a04506b36a3c. Command: ./mvnw.cmd -B -ntp -Pintegration verify
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.463 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.175 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.73 s -- in dev.commerceflow.payment.ProviderIntentsIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.15 s -- in dev.commerceflow.inventory.InventoryServiceIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.720 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.682 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 33.33 s -- in dev.commerceflow.trade.infrastructure.AuthorizationIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 54.17 s -- in dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.56 s -- in dev.commerceflow.trade.infrastructure.CatalogCacheIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.93 s -- in dev.commerceflow.trade.infrastructure.CatalogIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 47.81 s -- in dev.commerceflow.trade.infrastructure.FulfillmentIT
+DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2547
+DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 103.2 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 66.53 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+DAY10 concurrency=500 capacity=125 elapsedMs=3216.320 p50Ms=3035.242 p95Ms=3044.476 outcomes={INSUFFICIENT_STOCK=27, POOL_TIMEOUT=364, RESERVED=109}
+DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+DAY10 concurrency=500 releaseRequests=500 uniqueOrders=109 allOrdersReleased=true balancesReconciled=true
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 39.95 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationsIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.53 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.33 s -- in dev.commerceflow.trade.infrastructure.NotificationInboxIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 100.3 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.60 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.62 s -- in dev.commerceflow.trade.infrastructure.OrderCreationIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.22 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.21 s -- in dev.commerceflow.trade.infrastructure.OutboxStoreIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.35 s -- in dev.commerceflow.trade.infrastructure.PaymentFlowIT
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.50 s -- in dev.commerceflow.trade.infrastructure.PricingIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.919 s -- in dev.commerceflow.trade.infrastructure.RedisInfrastructureIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.92 s -- in dev.commerceflow.trade.infrastructure.RefundFlowIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.18 s -- in dev.commerceflow.trade.infrastructure.ReturnFlowIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.21 s -- in dev.commerceflow.trade.infrastructure.RocketMqTransportIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.49 s -- in dev.commerceflow.trade.infrastructure.ScanCoordinatorIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.33 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.80 s -- in dev.commerceflow.trade.infrastructure.UserAuthenticationIT
+[INFO] Tests run: 144, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  18:08 min
+[INFO] Finished at: 2026-12-22T09:31:54+08:00
+
+Scheduled-task error log markers after test fixture lifecycle transitions: 11.

@@ -1,0 +1,42 @@
+Head ff3303142011a8c8372f61199a44a04506b36a3c. Actions 50942676165 attempt 1 completed successfully at 2026-12-22T01:38:04Z.
+Checks 157262397053. Integration 157263152581 ran bash ./mvnw -B -ntp -Pintegration verify twice.
+
+Checks
+2026-12-22T01:15:27.7978433Z [INFO] BUILD SUCCESS
+2026-12-22T01:15:30.1963179Z 4 moderate severity vulnerabilities
+2026-12-22T01:15:33.9897514Z  Test Files  9 passed (9)
+2026-12-22T01:15:33.9898010Z       Tests  29 passed (29)
+2026-12-22T01:15:39.6535816Z ✓ built in 3.29s
+2026-12-22T01:15:40.0307124Z 4 moderate severity vulnerabilities
+
+Integration
+2026-12-22T01:17:02.8191924Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:17:11.1619372Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:17:37.2342596Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:17:54.4306204Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:18:09.0766766Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:23:47.1267961Z DAY10 concurrency=500 capacity=125 elapsedMs=1748.961 p50Ms=1109.929 p95Ms=1682.961 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-22T01:23:47.9274997Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-22T01:23:47.9443875Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-22T01:24:42.3588563Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2515
+2026-12-22T01:24:58.6955553Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-22T01:27:49.8798960Z [INFO] Tests run: 144, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:27:49.8856608Z [INFO] BUILD SUCCESS
+2026-12-22T01:27:49.8857259Z [INFO] Total time:  10:55 min
+2026-12-22T01:27:49.8857508Z [INFO] Finished at: 2026-12-22T01:27:49Z
+2026-12-22T01:27:52.3127741Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:27:56.1561598Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:28:11.3014733Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:28:25.8068193Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:28:33.1213585Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:34:05.4142819Z DAY10 concurrency=500 capacity=125 elapsedMs=1764.849 p50Ms=1129.678 p95Ms=1689.103 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-22T01:34:06.3177679Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-22T01:34:06.3655861Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-22T01:34:56.8352585Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2520
+2026-12-22T01:35:13.5524046Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-22T01:37:58.6633370Z [INFO] Tests run: 144, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T01:37:58.6686785Z [INFO] BUILD SUCCESS
+2026-12-22T01:37:58.6687596Z [INFO] Total time:  10:07 min
+2026-12-22T01:37:58.6687936Z [INFO] Finished at: 2026-12-22T01:37:58Z
+
+Scheduled-task error log markers: 26. Prior fixture cleanup warnings remain visible.
