@@ -1,0 +1,48 @@
+Head 542c2a86d5749f51c39f0ef5508c1162e54c2706. Actions 51001997710 attempt 1 completed successfully at 2026-12-22T08:01:51Z.
+Checks 157457076796. Integration 157457874864 ran bash ./mvnw -B -ntp -Pintegration verify twice.
+
+Checks
+2026-12-22T07:38:33.4995029Z [INFO] BUILD SUCCESS
+2026-12-22T07:38:36.8964593Z 4 moderate severity vulnerabilities
+2026-12-22T07:38:41.9955594Z  Test Files  9 passed (9)
+2026-12-22T07:38:41.9956491Z       Tests  29 passed (29)
+2026-12-22T07:38:49.5592046Z ✓ built in 4.18s
+2026-12-22T07:38:50.0373600Z 4 moderate severity vulnerabilities
+
+Integration
+2026-12-22T07:40:04.1367098Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:40:12.7768977Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:40:43.1821407Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:41:01.1472726Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:41:15.6354112Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:44:52.4411679Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2523
+2026-12-22T07:45:07.9893664Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-22T07:47:59.7629975Z DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+2026-12-22T07:48:00.1250853Z DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+2026-12-22T07:48:00.4824654Z DAY34 T06 providerWinner=PAID inventoryMatches=true couponMatches=true
+2026-12-22T07:50:18.7500513Z DAY10 concurrency=500 capacity=125 elapsedMs=1496.126 p50Ms=986.134 p95Ms=1435.938 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-22T07:50:19.5381702Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-22T07:50:19.5382285Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-22T07:51:22.1840812Z [INFO] Tests run: 146, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:51:22.1895708Z [INFO] BUILD SUCCESS
+2026-12-22T07:51:22.1896393Z [INFO] Total time:  11:27 min
+2026-12-22T07:51:22.1897499Z [INFO] Finished at: 2026-12-22T07:51:22Z
+2026-12-22T07:51:24.4681656Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:51:27.7867808Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:51:42.6800960Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:51:57.3895696Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:52:03.9815800Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T07:55:18.2143829Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2516
+2026-12-22T07:55:32.9110963Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-22T07:58:17.1945766Z DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+2026-12-22T07:58:17.5362562Z DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+2026-12-22T07:58:17.8856460Z DAY34 T06 providerWinner=PAID inventoryMatches=true couponMatches=true
+2026-12-22T08:00:41.9111515Z DAY10 concurrency=500 capacity=125 elapsedMs=1624.794 p50Ms=1054.344 p95Ms=1558.794 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-22T08:00:42.7133508Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-22T08:00:42.7558250Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-22T08:01:46.4394385Z [INFO] Tests run: 146, Failures: 0, Errors: 0, Skipped: 0
+2026-12-22T08:01:46.4458022Z [INFO] BUILD SUCCESS
+2026-12-22T08:01:46.4460262Z [INFO] Total time:  10:23 min
+2026-12-22T08:01:46.4460495Z [INFO] Finished at: 2026-12-22T08:01:46Z
+
+Scheduled-task error log markers: 20. Fixture cleanup messages remain visible.
