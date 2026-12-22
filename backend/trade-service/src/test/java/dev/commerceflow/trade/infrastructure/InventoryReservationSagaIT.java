@@ -20,9 +20,12 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
@@ -64,6 +67,7 @@ class InventoryReservationSagaIT {
     private static final String TOKEN = randomHex();
     private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
     private static final AtomicBoolean LOSE_RESERVE_RESPONSE = new AtomicBoolean();
+    private static final AtomicBoolean FAIL_NEXT_LOOKUP = new AtomicBoolean();
     private static final AtomicInteger RESERVE_POSTS = new AtomicInteger();
     private static final AtomicInteger COMMAND_GETS = new AtomicInteger();
     private static Process inventoryProcess;
@@ -75,6 +79,9 @@ class InventoryReservationSagaIT {
     @Autowired TestRestTemplate http;
     @Autowired InventoryReservationRelay relay;
     @Autowired dev.commerceflow.trade.payments.ClosureSweep closureSweep;
+    @Autowired dev.commerceflow.trade.payments.OrderClosure closure;
+    @Autowired dev.commerceflow.trade.payments.PaymentStore payments;
+    @Autowired dev.commerceflow.trade.payments.ProviderClient provider;
     private User admin;
     private User buyer;
     private long sku;
@@ -168,6 +175,10 @@ class InventoryReservationSagaIT {
                 }
                 if ("GET".equals(exchange.getRequestMethod())) {
                     COMMAND_GETS.incrementAndGet();
+                    if (FAIL_NEXT_LOOKUP.compareAndSet(true, false)) {
+                        exchange.sendResponseHeaders(503, -1);
+                        return;
+                    }
                 }
                 var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + targetPort + path))
                         .timeout(Duration.ofSeconds(5))
@@ -233,6 +244,9 @@ class InventoryReservationSagaIT {
         long coupon = claim();
         String key = UUID.randomUUID().toString();
         long order = created(coupon, 2, key);
+        String adminPath = "/api/admin/orders/" + order + "/reconciliation";
+        assertThat(expect(call(admin, HttpMethod.GET, adminPath, null, null), 200).path("inventory").path("state").asText())
+                .isEqualTo("ABSENT");
         int posts = RESERVE_POSTS.get();
         int gets = COMMAND_GETS.get();
         LOSE_RESERVE_RESPONSE.set(true);
@@ -245,10 +259,44 @@ class InventoryReservationSagaIT {
         assertThat(stock()).isEqualTo(2);
         assertThat(text("SELECT last_error FROM inventory_saga_outbox WHERE order_id=? AND kind='RESERVE'", order))
                 .isEqualTo("INVENTORY_RESPONSE_UNKNOWN");
-        finishRetry(order);
+        String id = text("SELECT command_id FROM inventory_saga_outbox WHERE order_id=?", order);
+        String retryPath = adminPath + "/commands/" + id + "/retry";
+        expect(call(buyer, HttpMethod.GET, adminPath, null, null), 403);
+        expect(call(null, HttpMethod.GET, adminPath, null, null), 401);
+        expect(call(buyer, HttpMethod.POST, retryPath, null, null), 403);
+        FAIL_NEXT_LOOKUP.set(true);
+        try {
+            var unavailable = expect(call(admin, HttpMethod.GET, adminPath, null, null), 200);
+            assertThat(unavailable.path("inventory").path("state").asText()).isEqualTo("UNAVAILABLE");
+            assertThat(unavailable.path("orderState").asText()).isEqualTo("RESERVING");
+        } finally {
+            FAIL_NEXT_LOOKUP.set(false);
+        }
+        var report = expect(call(admin, HttpMethod.GET, adminPath, null, null), 200);
+        assertThat(report.path("orderState").asText()).isEqualTo("RESERVING");
+        assertThat(report.path("observedCommandId").asText()).isEqualTo(id);
+        assertThat(report.path("inventory").path("state").asText()).isEqualTo("ACCEPTED");
+        assertThat(report.path("tradePayment").asText()).isEqualTo("NONE");
+        assertThat(report.path("provider").path("state").asText()).isEqualTo("NOT_QUERIED");
+        assertThat(report.path("commands").get(0).path("attempts").asInt()).isOne();
+        trade.update("""
+                UPDATE inventory_saga_outbox SET lease_token=?,lease_until=TIMESTAMPADD(MINUTE,2,CURRENT_TIMESTAMP(6)),
+                    next_attempt_at=TIMESTAMPADD(MINUTE,3,CURRENT_TIMESTAMP(6)) WHERE command_id=?
+                """, UUID.randomUUID().toString(), id);
+        expect(call(admin, HttpMethod.POST, retryPath, null, null), 409);
+        trade.update("UPDATE inventory_saga_outbox SET lease_until=TIMESTAMPADD(SECOND,-1,CURRENT_TIMESTAMP(6)) WHERE command_id=?", id);
+        assertThat(expect(call(admin, HttpMethod.POST, retryPath, null, null), 202).path("state").asText()).isEqualTo("SCHEDULED");
+        assertThat(expect(call(admin, HttpMethod.POST, retryPath, null, null), 202).path("state").asText()).isEqualTo("ALREADY_DUE");
+        assertThat(trade.queryForObject("SELECT COUNT(*) FROM inventory_retry_audit WHERE command_id=? AND actor_id=? AND attempts=1",
+                Long.class, id, admin.id())).isOne();
+        relay.dispatchOne();
         assertThat(state(order)).isEqualTo("PENDING_PAYMENT");
+        assertThat(text("SELECT result_event_id FROM inventory_saga_outbox WHERE order_id=?", order))
+                .isEqualTo(report.path("inventory").path("eventId").asText());
         assertThat(RESERVE_POSTS.get()).isEqualTo(posts + 1);
-        assertThat(COMMAND_GETS.get()).isEqualTo(gets + 1);
+        assertThat(COMMAND_GETS.get()).isEqualTo(gets + 3);
+        expect(call(admin, HttpMethod.POST, retryPath, null, null), 409);
+        assertThat(trade.queryForObject("SELECT COUNT(*) FROM inventory_retry_audit WHERE command_id=?", Long.class, id)).isOne();
         assertThat(expect(call(buyer, HttpMethod.POST, "/api/orders", body(coupon, 2), key), 200).path("state").asText())
                 .isEqualTo("PENDING_PAYMENT");
         assertThat(expect(call(buyer, HttpMethod.POST, "/api/orders/" + order + "/inventory-cancel", null, null), 200)
@@ -259,6 +307,75 @@ class InventoryReservationSagaIT {
         assertThat(couponState(coupon)).isEqualTo("AVAILABLE");
         assertThat(trade.queryForObject("SELECT COUNT(*) FROM inventory_stock", Long.class)).isZero();
         System.out.println("DAY31 SAGA_HTTP committedResponseDropped=true originalQueryRecovered=true couponReleased=true localStockUnchanged=true");
+        System.out.println("DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true "
+                + "duplicateScheduleNoop=true audited=true permissionsChecked=true");
+    }
+
+    @Test
+    void multiSkuInsufficiencyLeavesBothStocksUnchangedAndReleasesCoupon() throws Exception {
+        long coupon = claim();
+        String otherCode = UUID.randomUUID().toString();
+        trade.update("""
+                INSERT INTO catalog_sku(product_id,sku_code,name,price_cents,created_by,updated_by)
+                SELECT product_id,?,'second',2000,?,? FROM catalog_sku WHERE id=?
+                """, otherCode, admin.id(), admin.id(), sku);
+        long second = trade.queryForObject("SELECT id FROM catalog_sku WHERE sku_code=?", Long.class, otherCode);
+        try (var connection = DriverManager.getConnection(INVENTORY.getJdbcUrl(), INVENTORY.getUsername(), INVENTORY.getPassword());
+             var insert = connection.prepareStatement("INSERT INTO inventory_stock(sku_id,physical) VALUES (?,1)")) {
+            insert.setLong(1, second);
+            insert.executeUpdate();
+        }
+        var body = Map.of("pricing", Map.of("items", List.of(Map.of("skuId", Long.toString(sku), "quantity", 2),
+                        Map.of("skuId", Long.toString(second), "quantity", 2)), "couponClaimId", Long.toString(coupon)),
+                "receiver", "fixture", "address", "fixture");
+        long order = expect(call(buyer, HttpMethod.POST, "/api/orders", body, UUID.randomUUID().toString()), 201).path("id").asLong();
+        relay.dispatchOne();
+        var report = expect(call(admin, HttpMethod.GET, "/api/admin/orders/" + order + "/reconciliation", null, null), 200);
+        assertThat(report.path("orderState").asText()).isEqualTo("RESERVATION_FAILED");
+        assertThat(report.path("inventory").path("rejectionCode").asText()).isEqualTo("INSUFFICIENT_STOCK");
+        assertThat(stock()).isZero();
+        assertThat(inventory("SELECT reserved FROM inventory_stock WHERE sku_id=?", second)).isZero();
+        assertThat(couponState(coupon)).isEqualTo("AVAILABLE");
+        System.out.println("DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true");
+    }
+
+    @Test
+    void paymentAndClosureRaceMatchesInventoryAndTheProviderWinner() throws Exception {
+        long coupon = claim();
+        long order = created(coupon, 2, UUID.randomUUID().toString());
+        relay.dispatchOne();
+        var prepared = payments.prepare(order, buyer.id());
+        trade.update("UPDATE trade_order SET created_at=TIMESTAMPADD(MINUTE,-16,CURRENT_TIMESTAMP(6)) WHERE id=?", order);
+        var barrier = new CyclicBarrier(2);
+        try (var workers = Executors.newFixedThreadPool(2)) {
+            var pay = workers.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                try {
+                    provider.pay(prepared);
+                } catch (dev.commerceflow.trade.payments.PaymentTypes.Conflict closed) {
+                    assertThat(closed.code).isIn("PROVIDER_NOT_PAID", "PROVIDER_CONFLICT");
+                }
+                return null;
+            });
+            var close = workers.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return closure.close(order, buyer.id());
+            });
+            pay.get(20, TimeUnit.SECONDS);
+            close.get(20, TimeUnit.SECONDS);
+        }
+        closure.close(order, buyer.id());
+        relay.dispatchOne();
+        var report = expect(call(admin, HttpMethod.GET, "/api/admin/orders/" + order + "/reconciliation", null, null), 200);
+        assertThat(report.path("orderState").asText()).isIn("PAID", "CLOSED");
+        boolean paid = "PAID".equals(report.path("orderState").asText());
+        assertThat(report.path("provider").path("state").asText()).isEqualTo(paid ? "PAID" : "CLOSED");
+        assertThat(report.path("tradePayment").asText()).isEqualTo(paid ? "RECORDED" : "ATTEMPT_ONLY");
+        assertThat(report.path("inventory").path("state").asText()).isEqualTo("ACCEPTED");
+        assertThat(stock()).isEqualTo(paid ? 2 : 0);
+        assertThat(couponState(coupon)).isEqualTo(paid ? "USED" : "AVAILABLE");
+        assertThat(report.path("followUp")).isEmpty();
+        System.out.println("DAY34 T06 providerWinner=" + (paid ? "PAID" : "CLOSED") + " inventoryMatches=true couponMatches=true");
     }
 
     @Test
@@ -316,11 +433,16 @@ class InventoryReservationSagaIT {
         assertThat(state(order)).isEqualTo("CLOSED");
         assertThat(couponState(coupon)).isEqualTo("AVAILABLE");
         assertThat(stock()).isZero();
+        String reserveId = text("SELECT command_id FROM inventory_saga_outbox WHERE order_id=? AND kind='RESERVE'", order);
+        String path = "/api/admin/orders/" + order + "/reconciliation";
+        expect(call(admin, HttpMethod.POST, path + "/commands/" + reserveId + "/retry", null, null), 409);
         finishRetry(order);
         assertThat(state(order)).isEqualTo("CLOSED");
         assertThat(stock()).isZero();
         assertThat(text("SELECT last_error FROM inventory_saga_outbox WHERE order_id=? AND kind='RESERVE'", order))
                 .isEqualTo("INVENTORY_STALE_OPERATION");
+        var history = expect(call(admin, HttpMethod.GET, path + "?commandId=" + reserveId, null, null), 200);
+        assertThat(history.path("inventory").path("rejectionCode").asText()).isEqualTo("INVENTORY_STALE_OPERATION");
         System.out.println("DAY31 CANCEL_FIRST tradeClosed=true delayedReserveRejected=true couponAvailable=true noStockEffect=true");
     }
 
@@ -353,6 +475,10 @@ class InventoryReservationSagaIT {
         relay.dispatchOne();
         assertThat(state(order)).isEqualTo("PENDING_PAYMENT");
         pay(order);
+        var paid = expect(call(admin, HttpMethod.GET, "/api/admin/orders/" + order + "/reconciliation", null, null), 200);
+        assertThat(paid.path("tradePayment").asText()).isEqualTo("RECORDED");
+        assertThat(paid.path("provider").path("state").asText()).isEqualTo("PAID");
+        assertThat(paid.path("followUp")).isEmpty();
         assertThat(stock()).isEqualTo(2);
         assertThat(physical()).isEqualTo(5);
         assertThat(couponState(coupon)).isEqualTo("USED");
@@ -382,6 +508,10 @@ class InventoryReservationSagaIT {
         assertThat(expect(call(buyer,HttpMethod.GET,"/api/orders/"+order,null,null),200).path("state").asText()).isEqualTo("CLOSED");
         assertThat(couponState(coupon)).isEqualTo("AVAILABLE");
         assertThat(stock()).isZero();
+        var closed = expect(call(admin, HttpMethod.GET, "/api/admin/orders/" + order + "/reconciliation", null, null), 200);
+        assertThat(closed.path("provider").path("state").asText()).isEqualTo("CLOSED");
+        assertThat(closed.path("provider").path("paymentId").isNull()).isTrue();
+        assertThat(closed.path("followUp")).isEmpty();
         System.out.println("DAY31 CUTOVER_CLOSE providerArbitrated=true closeWaitedForRelease=true stockAndCouponReleased=true");
     }
 
@@ -480,9 +610,13 @@ class InventoryReservationSagaIT {
     }
 
     private long inventory(String lookup) throws Exception {
+        return inventory(lookup, sku);
+    }
+
+    private long inventory(String lookup, long productSku) throws Exception {
         try (var connection = DriverManager.getConnection(INVENTORY.getJdbcUrl(), INVENTORY.getUsername(), INVENTORY.getPassword());
              var select = connection.prepareStatement(lookup)) {
-            select.setLong(1, sku);
+            select.setLong(1, productSku);
             try (var row = select.executeQuery()) {
                 assertThat(row.next()).isTrue();
                 return row.getLong(1);
