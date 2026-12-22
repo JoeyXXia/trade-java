@@ -345,23 +345,27 @@ class InventoryReservationSagaIT {
         long order = created(coupon, 2, UUID.randomUUID().toString());
         relay.dispatchOne();
         var prepared = payments.prepare(order, buyer.id());
+        String intent = "/api/provider/intents/" + prepared.intentId();
+        var createIntent = json.writeValueAsBytes(Map.of("orderId", Long.toString(order),
+                "amountCents", prepared.amountCents(), "currency", "CNY"));
+        assertThat(provider.request("PUT", intent, createIntent).path("state").asText()).isEqualTo("OPEN");
         trade.update("UPDATE trade_order SET created_at=TIMESTAMPADD(MINUTE,-16,CURRENT_TIMESTAMP(6)) WHERE id=?", order);
         var barrier = new CyclicBarrier(2);
+        String paymentOutcome;
         try (var workers = Executors.newFixedThreadPool(2)) {
             var pay = workers.submit(() -> {
                 barrier.await(5, TimeUnit.SECONDS);
                 try {
-                    provider.pay(prepared);
+                    return provider.request("POST", intent + "/pay", new byte[0]).path("state").asText();
                 } catch (dev.commerceflow.trade.payments.PaymentTypes.Conflict closed) {
-                    assertThat(closed.code).isIn("PROVIDER_NOT_PAID", "PROVIDER_CONFLICT");
+                    return closed.code;
                 }
-                return null;
             });
             var close = workers.submit(() -> {
                 barrier.await(5, TimeUnit.SECONDS);
                 return closure.close(order, buyer.id());
             });
-            pay.get(20, TimeUnit.SECONDS);
+            paymentOutcome = pay.get(20, TimeUnit.SECONDS);
             close.get(20, TimeUnit.SECONDS);
         }
         closure.close(order, buyer.id());
@@ -369,6 +373,7 @@ class InventoryReservationSagaIT {
         var report = expect(call(admin, HttpMethod.GET, "/api/admin/orders/" + order + "/reconciliation", null, null), 200);
         assertThat(report.path("orderState").asText()).isIn("PAID", "CLOSED");
         boolean paid = "PAID".equals(report.path("orderState").asText());
+        assertThat(paymentOutcome).isEqualTo(paid ? "PAID" : "PROVIDER_CONFLICT");
         assertThat(report.path("provider").path("state").asText()).isEqualTo(paid ? "PAID" : "CLOSED");
         assertThat(report.path("tradePayment").asText()).isEqualTo(paid ? "RECORDED" : "ATTEMPT_ONLY");
         assertThat(report.path("inventory").path("state").asText()).isEqualTo("ACCEPTED");

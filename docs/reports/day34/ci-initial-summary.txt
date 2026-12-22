@@ -1,0 +1,26 @@
+Head eeee3d399ca4510e84b613c7f3fed8cf75ccb026. Actions 50997574125 attempt 1.
+Checks 157442640505 passed. Integration 157443451270 stopped after the first Maven run.
+The new payment/closure race assumed the checkout request would only receive two conflict codes. A closed intent tombstone created before the first PUT produced PROVIDER_DETAILS_MISMATCH, leaving the fixture's close command pending. Three later assertions in the same fixture class observed their own older persisted states.
+
+2026-12-22T07:24:24.3225818Z  but was: "RESERVING"
+2026-12-22T07:24:24.3228618Z [ERROR] dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT.cancellationWhileReserveQueuedNeverMakesBuyerOrderPayable -- Time elapsed: 0.423 s <<< FAILURE!
+2026-12-22T07:24:24.3229954Z expected: "CLOSED"
+2026-12-22T07:24:24.3230234Z  but was: "RESERVATION_CANCELING"
+2026-12-22T07:24:24.3234444Z [ERROR] dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT.realPaymentAndBeforeShipRefundRespectReservationAndRelease -- Time elapsed: 0.366 s <<< FAILURE!
+2026-12-22T07:24:24.3235878Z expected: "PENDING_PAYMENT"
+2026-12-22T07:24:24.3236375Z  but was: "RESERVING"
+2026-12-22T07:28:47.3192158Z [ERROR] Failures:
+2026-12-22T07:28:47.3192841Z [ERROR]   InventoryReservationSagaIT.cancellationWhileReserveQueuedNeverMakesBuyerOrderPayable:433
+2026-12-22T07:28:47.3193360Z expected: "CLOSED"
+2026-12-22T07:28:47.3193557Z  but was: "RESERVATION_CANCELING"
+2026-12-22T07:28:47.3194019Z [ERROR]   InventoryReservationSagaIT.realPaymentAndBeforeShipRefundRespectReservationAndRelease:476
+2026-12-22T07:28:47.3194473Z expected: "PENDING_PAYMENT"
+2026-12-22T07:28:47.3194686Z  but was: "RESERVING"
+2026-12-22T07:28:47.3195141Z [ERROR]   InventoryReservationSagaIT.reserveBusinessRejectionReturnsCouponAndPersistsQueryableTerminalOrder:386
+2026-12-22T07:28:47.3195640Z expected: "RESERVATION_FAILED"
+2026-12-22T07:28:47.3195856Z  but was: "RESERVING"
+2026-12-22T07:28:47.3196045Z [ERROR] Errors:
+2026-12-22T07:28:47.3196830Z [ERROR]   InventoryReservationSagaIT.paymentAndClosureRaceMatchesInventoryAndTheProviderWinner:364 » Execution java.lang.AssertionError:
+2026-12-22T07:28:47.3198373Z [ERROR] Tests run: 146, Failures: 3, Errors: 1, Skipped: 0
+2026-12-22T07:28:47.3264734Z [INFO] BUILD FAILURE
+2026-12-22T07:28:47.3265284Z [INFO] Total time:  14:41 min

@@ -1,0 +1,20 @@
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=InventoryReservationSagaIT,OrderClosureIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.392 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.357 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.991 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.694 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+DAY34 T06 providerWinner=PAID inventoryMatches=true couponMatches=true
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 75.79 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.99 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:39 min
+[INFO] Finished at: 2026-12-22T15:36:21+08:00
