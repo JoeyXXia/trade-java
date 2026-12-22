@@ -5,9 +5,12 @@ import java.io.IOException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
@@ -18,14 +21,24 @@ public class InventoryReservationRelay {
     private static final Logger LOG = LoggerFactory.getLogger(InventoryReservationRelay.class);
     private final InventoryReservationSaga saga;
     private final InventoryCommandTransport transport;
+    private final InventoryCallPolicy policy;
 
-    InventoryReservationRelay(InventoryReservationSaga saga, InventoryCommandTransport transport) {
+    InventoryReservationRelay(InventoryReservationSaga saga, InventoryCommandTransport transport,
+                              ObjectProvider<InventoryCallPolicy> policies) {
         this.saga = saga;
         this.transport = transport;
+        this.policy = policies.getIfAvailable();
+    }
+
+    @Bean(defaultCandidate = false)
+    static ThreadPoolTaskScheduler inventoryDispatchScheduler() {
+        var scheduler = new ThreadPoolTaskScheduler();
+        scheduler.setThreadNamePrefix("inventory-dispatch-");
+        return scheduler;
     }
 
     @Scheduled(fixedDelayString = "${commerceflow.inventory.delay-ms:500}",
-            initialDelayString = "${commerceflow.inventory.delay-ms:500}")
+            initialDelayString = "${commerceflow.inventory.delay-ms:500}", scheduler = "inventoryDispatchScheduler")
     public void dispatchOne() {
         if (TransactionSynchronizationManager.isActualTransactionActive()) {
             throw new IllegalStateException("Inventory relay cannot run inside a Trade transaction");
@@ -42,9 +55,9 @@ public class InventoryReservationRelay {
     private void dispatch(InventoryReservationSaga.Command command) {
         JsonNode outcome;
         try {
-            outcome = command.attempt() > 1 ? transport.exchange(command, true) : null;
+            outcome = command.attempt() > 1 ? exchange(command, true) : null;
             if (outcome == null) {
-                outcome = transport.exchange(command, false);
+                outcome = exchange(command, false);
             }
             if (outcome == null) {
                 throw new IOException("No inventory outcome");
@@ -56,6 +69,9 @@ public class InventoryReservationRelay {
         } catch (InventoryCommandTransport.HttpFailure failure) {
             saga.retry(command, "INVENTORY_HTTP_" + failure.status);
             return;
+        } catch (InventoryCallPolicy.Deferred failure) {
+            saga.retry(command, failure.reason);
+            return;
         } catch (IOException failure) {
             saga.retry(command, "INVENTORY_RESPONSE_UNKNOWN");
             return;
@@ -65,6 +81,10 @@ public class InventoryReservationRelay {
         } catch (RuntimeException failure) {
             saga.retry(command, "INVENTORY_RESULT_NOT_APPLIED");
         }
+    }
+
+    private JsonNode exchange(InventoryReservationSaga.Command command, boolean lookup) throws IOException, InterruptedException {
+        return policy == null ? transport.exchange(command, lookup) : policy.exchange(command, lookup);
     }
 
     @Scheduled(fixedDelayString = "${commerceflow.inventory.expiry-delay-ms:60000}",
