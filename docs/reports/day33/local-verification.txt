@@ -1,0 +1,79 @@
+Resilience4j modules resolved by the existing Spring Cloud BOM:
+[INFO] +- io.github.resilience4j:resilience4j-bulkhead:jar:2.2.0:compile
+[INFO] |  \- io.github.resilience4j:resilience4j-core:jar:2.2.0:compile
+[INFO] +- io.github.resilience4j:resilience4j-circuitbreaker:jar:2.2.0:compile
+[INFO] +- io.github.resilience4j:resilience4j-retry:jar:2.2.0:compile
+[INFO] \- io.github.resilience4j:resilience4j-timelimiter:jar:2.2.0:compile
+
+Initial real Nacos and MySQL run (inventory discovery only):
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.645 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.826 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.309 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true
+DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2548
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 132.6 s <<< FAILURE! -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Total time:  03:00 min
+[INFO] Finished at: 2026-12-22T09:04:55+08:00
+
+Isolated Docker publish diagnostic, 8848/9848 target ports:
+Before stop/start: 7300/7304, after start: 4184/4185. Container running.
+
+After reserving stable fixture ports:
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=InventoryDiscoveryIT,InventoryServiceIT,InventoryReservationSagaIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.455 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.080 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.77 s -- in dev.commerceflow.inventory.InventoryServiceIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.888 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.693 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true
+DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2565
+DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 113.6 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 66.30 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  04:13 min
+[INFO] Finished at: 2026-12-22T09:10:17+08:00
+
+npm --prefix web run test, first full run: prior router test timed out after 5000 ms. 28/29 passed.
+npm --prefix web run test -- --maxWorkers=2:
+ Test Files  9 passed (9)
+      Tests  29 passed (29)
+   Duration  9.75s (transform 927ms, setup 0ms, import 15.78s, tests 4.95s, environment 41.64s)
+
+npm --prefix web run build:
+> vue-tsc -b && vite build
+✓ built in 14.12s
+
+Final fault policy threshold revision, four counted calls with failure rate at or above 50 percent:
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=InventoryDiscoveryIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.466 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.215 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.681 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.676 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true forgedPublicIdentityRejected=true oneStockEffect=true
+DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2561
+DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 114.6 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:36 min
+[INFO] Finished at: 2026-12-22T09:13:18+08:00
