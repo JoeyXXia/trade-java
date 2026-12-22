@@ -3,7 +3,12 @@ package dev.commerceflow.trade.infrastructure;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.dockerjava.api.model.ExposedPort;
+import com.github.dockerjava.api.model.PortBinding;
+import com.github.dockerjava.api.model.Ports;
 import dev.commerceflow.trade.inventory.InventoryReservationRelay;
+import java.net.InetAddress;
+import java.net.ServerSocket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -18,17 +23,24 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BooleanSupplier;
 import java.util.regex.Pattern;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.*;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.*;
 import org.testcontainers.containers.GenericContainer;
@@ -39,9 +51,11 @@ import org.testcontainers.junit.jupiter.*;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "commerceflow.inventory.pilot-enabled=true",
         "commerceflow.inventory.delay-ms=600000",
-        "commerceflow.inventory.expiry-delay-ms=600000"
+        "commerceflow.inventory.expiry-delay-ms=600000",
+        "spring.cloud.openfeign.client.config.inventory-service.readTimeout=6000"
 })
-@ActiveProfiles({"database", "inventory-saga", "inventory-discovery"})
+@ActiveProfiles({"database", "inventory-saga", "inventory-discovery", "inventory-resilience"})
+@Import(InventoryDiscoveryIT.SchedulerProbe.class)
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Testcontainers
 class InventoryDiscoveryIT {
@@ -52,6 +66,7 @@ class InventoryDiscoveryIT {
     private static String previousOffset;
     private static Endpoint first;
     private static Endpoint second;
+    private static Endpoint replacement;
 
     @Container
     static final MySQLContainer<?> TRADE = new MySQLContainer<>(TestImages.locked("MYSQL_IMAGE", "mysql"))
@@ -72,6 +87,17 @@ class InventoryDiscoveryIT {
             .withEnv("NACOS_AUTH_IDENTITY_VALUE", randomHex())
             .withEnv("JVM_XMS", "256m").withEnv("JVM_XMX", "512m").withEnv("JVM_XMN", "128m")
             .withExposedPorts(8848, 9848)
+            .withCreateContainerCmdModifier(command -> {
+                // Docker can reassign random published ports when the same stopped container starts.
+                try (var http = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"));
+                     var grpc = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+                    command.getHostConfig().withPortBindings(
+                            new PortBinding(Ports.Binding.bindIpAndPort("127.0.0.1", http.getLocalPort()), ExposedPort.tcp(8848)),
+                            new PortBinding(Ports.Binding.bindIpAndPort("127.0.0.1", grpc.getLocalPort()), ExposedPort.tcp(9848)));
+                } catch (java.io.IOException failure) {
+                    throw new IllegalStateException("Could not allocate stable Nacos fixture ports", failure);
+                }
+            })
             .waitingFor(Wait.forHttp("/nacos/v3/admin/core/state/readiness").forPort(8848)
                     .withStartupTimeout(Duration.ofSeconds(100)));
 
@@ -80,6 +106,18 @@ class InventoryDiscoveryIT {
     @Autowired JdbcTemplate trade;
     @Autowired ObjectMapper json;
     @Autowired TestRestTemplate browser;
+    @Autowired SchedulerProbe probe;
+    @Autowired @Qualifier("inventoryDispatchScheduler") ThreadPoolTaskScheduler inventoryScheduler;
+
+    @TestConfiguration(proxyBeanMethods = false)
+    static class SchedulerProbe {
+        final AtomicInteger ticks = new AtomicInteger();
+
+        @Scheduled(fixedDelay = 50)
+        void tick() {
+            ticks.incrementAndGet();
+        }
+    }
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry props) throws Exception {
@@ -152,11 +190,23 @@ class InventoryDiscoveryIT {
                 assertThat(locked.next()).isTrue();
             }
             long started = System.nanoTime();
-            relay.dispatchOne();
+            var slow = inventoryScheduler.submit(relay::dispatchOne);
+            int ticks = probe.ticks.get();
+            var status = browser.exchange("/api/orders/" + order, HttpMethod.GET, new HttpEntity<>(headers), String.class);
+            assertThat(status.getStatusCode().value()).isEqualTo(200);
+            assertThat(json.readTree(status.getBody()).path("state").asText()).isEqualTo("RESERVING");
+            assertThat(slow.isDone()).isFalse();
+            long tickLimit = System.nanoTime() + Duration.ofSeconds(1).toNanos();
+            while (probe.ticks.get() == ticks && System.nanoTime() < tickLimit) {
+                Thread.sleep(25);
+            }
+            assertThat(probe.ticks.get()).isGreaterThan(ticks);
+            assertThat(slow.isDone()).isFalse();
+            slow.get(8, TimeUnit.SECONDS);
             observed = Duration.ofNanos(System.nanoTime() - started).toMillis();
             assertThat(trade.queryForObject("SELECT last_error FROM inventory_saga_outbox WHERE order_id=?", String.class, order))
-                    .isEqualTo("INVENTORY_RESPONSE_UNKNOWN");
-            assertThat(observed).isBetween(1000L, 8000L);
+                    .isEqualTo("INVENTORY_CALL_DEADLINE");
+            assertThat(observed).isBetween(2200L, 5500L);
             assertThat(inventoryCount("SELECT COUNT(*) FROM inventory_command")).isZero();
             connection.rollback();
         }
@@ -184,7 +234,65 @@ class InventoryDiscoveryIT {
         assertThat(inventoryCount("SELECT COUNT(*) FROM inventory_event WHERE stock_version=1")).isOne();
         assertThat(inventoryCount("SELECT reserved FROM inventory_stock WHERE sku_id=51")).isEqualTo(2);
         System.out.println("DAY32 DISCOVERY twoRegistered=true exitedDeregistered=true sameReceipt=true sameTrace=true "
-                + "forgedPublicIdentityRejected=true oneStockEffect=true observedReadTimeoutMs=" + observed);
+                + "forgedPublicIdentityRejected=true oneStockEffect=true");
+        System.out.println("DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=" + observed);
+        checkRegistryOutageAndRestart(headers, body);
+    }
+
+    private void checkRegistryOutageAndRestart(HttpHeaders headers, Map<String, Object> body) throws Exception {
+        stop(second);
+        var docker = NACOS.getDockerClient();
+        String registry = NACOS.getContainerId();
+        String readiness = "http://" + nacosAddress() + "/nacos/v3/admin/core/state/readiness";
+        docker.stopContainerCmd(registry).withTimeout(2).exec();
+        assertThat(registryReady(readiness)).isFalse();
+        headers.set("Idempotency-Key", UUID.randomUUID().toString());
+        var accepted = browser.exchange("/api/orders", HttpMethod.POST, new HttpEntity<>(body, headers), String.class);
+        assertThat(accepted.getStatusCode().value()).isEqualTo(201);
+        var response = json.readTree(accepted.getBody());
+        long order = response.path("id").asLong();
+        assertThat(response.path("state").asText()).isEqualTo("RESERVING");
+        String original = trade.queryForObject("SELECT command_id FROM inventory_saga_outbox WHERE order_id=?", String.class, order);
+
+        String failure = null;
+        for (int attempt = 1; attempt <= 5 && !"INVENTORY_CIRCUIT_OPEN".equals(failure); attempt++) {
+            dispatchDue(order);
+            failure = trade.queryForObject("SELECT last_error FROM inventory_saga_outbox WHERE order_id=?", String.class, order);
+        }
+        assertThat(failure).isEqualTo("INVENTORY_CIRCUIT_OPEN");
+        assertThat(trade.queryForObject("SELECT state FROM trade_order WHERE id=?", String.class, order)).isEqualTo("RESERVING");
+        assertThat(inventoryCount("SELECT COUNT(*) FROM inventory_command")).isOne();
+
+        docker.startContainerCmd(registry).exec();
+        await(Duration.ofSeconds(100), "Nacos restarts at the original address", () -> registryReady(readiness));
+        replacement = launch("replacement");
+        await(Duration.ofSeconds(45), "Trade discovers the new instance after registry restart",
+                () -> ports().equals(List.of(replacement.port())));
+        await(Duration.ofSeconds(30), "Trade confirms the original reservation after the circuit recovers", () -> {
+            dispatchDue(order);
+            return "PENDING_PAYMENT".equals(trade.queryForObject("SELECT state FROM trade_order WHERE id=?", String.class, order));
+        });
+        assertThat(trade.queryForObject("SELECT command_id FROM inventory_saga_outbox WHERE order_id=?", String.class, order)).isEqualTo(original);
+        assertThat(inventoryCount("SELECT COUNT(*) FROM inventory_command")).isEqualTo(2);
+        assertThat(inventoryCount("SELECT reserved FROM inventory_stock WHERE sku_id=51")).isEqualTo(4);
+        System.out.println("DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4");
+    }
+
+    private void dispatchDue(long order) {
+        trade.update("UPDATE inventory_saga_outbox SET next_attempt_at=CURRENT_TIMESTAMP(6) WHERE order_id=? AND status='PENDING'", order);
+        relay.dispatchOne();
+    }
+
+    private static boolean registryReady(String url) {
+        try {
+            var request = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(2)).GET().build();
+            return HTTP.send(request, HttpResponse.BodyHandlers.discarding()).statusCode() == 200;
+        } catch (java.io.IOException unavailable) {
+            return false;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(interrupted);
+        }
     }
 
     private List<Integer> ports() {
@@ -200,11 +308,18 @@ class InventoryDiscoveryIT {
     }
 
     private static void await(BooleanSupplier condition) throws InterruptedException {
-        long deadline = System.nanoTime() + Duration.ofSeconds(30).toNanos();
-        while (!condition.getAsBoolean() && System.nanoTime() < deadline) {
+        await(Duration.ofSeconds(30), "Inventory instance membership settles", condition);
+    }
+
+    private static void await(Duration limit, String description, BooleanSupplier condition) throws InterruptedException {
+        long deadline = System.nanoTime() + limit.toNanos();
+        while (System.nanoTime() < deadline) {
+            if (condition.getAsBoolean()) {
+                return;
+            }
             Thread.sleep(200);
         }
-        assertThat(condition.getAsBoolean()).isTrue();
+        assertThat(condition.getAsBoolean()).as(description).isTrue();
     }
 
     private static Endpoint launch(String name) throws Exception {
@@ -245,6 +360,7 @@ class InventoryDiscoveryIT {
         try {
             stop(first);
             stop(second);
+            stop(replacement);
         } finally {
             if (previousOffset == null) {
                 System.clearProperty(OFFSET);

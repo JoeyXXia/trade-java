@@ -17,6 +17,8 @@ it('accepts a reservation-pending receipt and clears the submitted intent', asyn
   await wrapper.get('[aria-label="收货地址"]').setValue('Address')
   await wrapper.get('form').trigger('submit'); await flushPromises()
   expect(wrapper.get('[role=status]').text()).toContain('库存预占中')
+  expect(wrapper.get('[role=status]').text()).toContain('确认库存后可支付')
+  expect(wrapper.get('[role=status]').text()).not.toContain('应付')
   expect(sessionStorage.getItem('cf.order.pending.1')).toBeNull()
   wrapper.unmount()
 })
