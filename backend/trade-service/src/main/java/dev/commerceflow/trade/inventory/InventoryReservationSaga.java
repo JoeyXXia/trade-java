@@ -295,7 +295,7 @@ public class InventoryReservationSaga {
         return UUID.randomUUID().toString();
     }
 
-    private Result validateResult(Command command, JsonNode outcome) {
+    Result validateResult(Command command, JsonNode outcome) {
         String expected = switch (command.purpose().kind) {
             case "RESERVE" -> "INVENTORY_RESERVED";
             case "RELEASE" -> "INVENTORY_RELEASED";
@@ -346,5 +346,5 @@ public class InventoryReservationSaga {
         }
     }
 
-    private record Result(boolean accepted, String eventId, String code) {}
+    record Result(boolean accepted, String eventId, String code) {}
 }

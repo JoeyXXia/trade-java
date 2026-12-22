@@ -87,6 +87,13 @@ public class InventoryReservationRelay {
         return policy == null ? transport.exchange(command, lookup) : policy.exchange(command, lookup);
     }
 
+    JsonNode lookup(InventoryReservationSaga.Command command) throws IOException, InterruptedException {
+        if (TransactionSynchronizationManager.isActualTransactionActive()) {
+            throw new IllegalStateException("Inventory observation requires an independent HTTP read");
+        }
+        return exchange(command, true);
+    }
+
     @Scheduled(fixedDelayString = "${commerceflow.inventory.expiry-delay-ms:60000}",
             initialDelayString = "${commerceflow.inventory.expiry-delay-ms:60000}")
     public void cancelExpired() {
