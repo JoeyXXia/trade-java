@@ -1,0 +1,78 @@
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=InventoryReservationSagaIT,InventoryDiscoveryIT,InventoryServiceIT,OrderClosureIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.461 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.340 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+DAY31 UPGRADE priorReceiptQueryable=true highestSuccessfulVersionRestored=true
+DAY31 TOMBSTONE staleRejected=true newerCannotReopen=true replayAndQuery=true stockUnchanged=true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.73 s -- in dev.commerceflow.inventory.InventoryServiceIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.364 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.706 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2559
+DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 111.6 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+DAY31 APPEND_ROLLBACK noOrder=true couponAvailable=true noHttp=true localWritesRejected=true
+DAY31 APPLY_ROLLBACK remoteCommit=true tradeApplyRolledBack=true recoveredWithoutSecondReserve=true
+DAY31 CUTOVER_FULFILLMENT shipmentAndReturnRemote=true refundBlockedDuringShip=true physicalRestored=true noLocalWrite=true
+DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+DAY31 CUTOVER_CLOSE providerArbitrated=true closeWaitedForRelease=true stockAndCouponReleased=true
+DAY31 SAGA_HTTP committedResponseDropped=true originalQueryRecovered=true couponReleased=true localStockUnchanged=true
+DAY34 RETRY observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+DAY34 T06 providerWinner=CLOSED inventoryMatches=true couponMatches=true
+DAY31 CANCEL_FIRST tradeClosed=true delayedReserveRejected=true couponAvailable=true noStockEffect=true
+DAY31 CUTOVER_PAYMENT_REFUND paymentWaitedForHold=true payDidNotDeduct=true refundConfirmedRelease=true
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 64.55 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.00 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  04:58 min
+[INFO] Finished at: 2026-12-22T15:05:17+08:00
+
+Final transaction isolation and local replay checks, three real MySQL schemas:
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=InventoryReservationSagaIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.402 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.313 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.814 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.689 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY31 APPEND_ROLLBACK noOrder=true couponAvailable=true noHttp=true localWritesRejected=true
+DAY31 APPLY_ROLLBACK remoteCommit=true tradeApplyRolledBack=true recoveredWithoutSecondReserve=true
+DAY31 CUTOVER_FULFILLMENT shipmentAndReturnRemote=true refundBlockedDuringShip=true physicalRestored=true noLocalWrite=true
+DAY31 CUTOVER_CLOSE providerArbitrated=true closeWaitedForRelease=true stockAndCouponReleased=true
+DAY31 SAGA_HTTP committedResponseDropped=true originalQueryRecovered=true couponReleased=true localStockUnchanged=true
+DAY34 RETRY observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+DAY34 T06 providerWinner=CLOSED inventoryMatches=true couponMatches=true
+DAY31 CANCEL_FIRST tradeClosed=true delayedReserveRejected=true couponAvailable=true noStockEffect=true
+DAY31 CUTOVER_PAYMENT_REFUND paymentWaitedForHold=true payDidNotDeduct=true refundConfirmedRelease=true
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 75.17 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:52 min
+[INFO] Finished at: 2026-12-22T15:07:47+08:00
+
+Final comparison of absent, injected HTTP 503, and committed stock receipts:
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.411 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.345 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.208 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.693 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 66.13 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:39 min
+[INFO] Finished at: 2026-12-22T15:09:58+08:00
