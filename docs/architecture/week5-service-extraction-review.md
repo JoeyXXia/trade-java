@@ -31,7 +31,7 @@ flowchart LR
 
 | 关注点 | v0.4 单体库存路径 | Day34 远程库存路径 |
 |---|---|---|
-| 创建入口 | `OrderService.create` 调用本地 `OrderInventory.reserve` | 同入口生成 `RESERVING` 和库存命令 |
+| 创建入口 | `OrderService.create` 调用本地 `InventoryReservations.reserve` | 同入口生成 `RESERVING` 和库存命令 |
 | Trade 提交 | 订单、券、快照、本地预占、幂等键、订单 Outbox 同事务 | 订单、券、快照、幂等键、库存命令同事务 |
 | 库存提交 | 由 Trade 同库事务管理 | Inventory 独立事务提交预占、流水、原命令回执 |
 | 待支付 | 本地提交后返回 `PENDING_PAYMENT` | Trade 验证库存回执并提交确认后进入 `PENDING_PAYMENT` |
