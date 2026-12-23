@@ -1,0 +1,37 @@
+{
+  "baseline": "9ab815329dee6e37f22d877d90efc8407c47812a",
+  "reviewed": "536d42d581e42d51e78153b7118faa9e0ce3fb70",
+  "counts": [
+    {
+      "ref": "v0.4",
+      "tradeJava": 69,
+      "inventoryJava": 0,
+      "providerJava": 9,
+      "tradeMigrations": 18
+    },
+    {
+      "ref": "536d42d",
+      "tradeJava": 80,
+      "inventoryJava": 3,
+      "providerJava": 9,
+      "tradeMigrations": 21
+    }
+  ],
+  "reviewedTrees": {
+    "deploy": "ce4fa0ebf552edcfa2dd19f6e7bc9fe2e26ea6ec",
+    "web": "d3bdceddc822810e67b69e1c662d4c8b8d479da0",
+    "backend": "499e6e04c141d988463eab214a0dcf2be167d452"
+  },
+  "priorClosingCI": {
+    "conclusion": "cancelled",
+    "id": 51006463021,
+    "status": "completed"
+  },
+  "priorSourceCI": {
+    "ordinaryPerRound": 14,
+    "head": "542c2a86d5749f51c39f0ef5508c1162e54c2706",
+    "conclusion": "success",
+    "id": 51001997710,
+    "integrationPerRound": 162
+  }
+}
