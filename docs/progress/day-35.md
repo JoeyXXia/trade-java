@@ -14,4 +14,6 @@
 
 新文档的相对链接检查通过，`git diff --check` 通过。版本目标须在远程验收完成后记录，标签发布结果单独归档。
 
+候选 `90ee1eb` 的 CI 51214226006 第一轮完整回归通过，耗时 12:56。第二轮在集成作业启动约 25 分 16 秒时显示 cancelled，日志没有给出第二轮完成结果。当前工作流预算为 25 分钟。为容纳已有两轮完整测试，将 integration 的预算调整为 30 分钟，测试命令、两轮次数和断言沿用原配置。 [被取消作业摘要](../reports/day35/cancelled-ci-summary.txt)
+
 [服务图与复盘](../architecture/week5-service-extraction-review.md) · [复现命令](../runbooks/day35-review.md) · [工程版本说明](../releases/v0.5-engineering.md)

@@ -1,0 +1,29 @@
+Candidate 90ee1eb271b73d4546e1ce17a1ad6921abee268d. Actions 51214226006 attempt1 completed/cancelled.
+Job 158189114886 started 2026-12-23T01:03:41Z, finished 2026-12-23T01:28:57Z. Existing integration timeout-minutes: 25.
+One full Maven pass completed. The second pass had no final result when cancelled. The absence of a second pass summary remains unverified.
+
+2026-12-23T01:05:13.1381064Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:05:23.4634813Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:05:57.0620560Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:06:19.1975695Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:06:37.5201667Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:10:30.1048536Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2530
+2026-12-23T01:10:54.1510180Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-23T01:14:10.2075296Z DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+2026-12-23T01:14:10.7209567Z DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+2026-12-23T01:14:11.2567877Z DAY34 T06 providerWinner=PAID inventoryMatches=true couponMatches=true
+2026-12-23T01:18:00.5345475Z [INFO] Tests run: 146, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:18:00.5385744Z [INFO] BUILD SUCCESS
+2026-12-23T01:18:00.5386933Z [INFO] Total time:  12:56 min
+2026-12-23T01:18:00.5387759Z [INFO] Finished at: 2026-12-23T01:18:00Z
+2026-12-23T01:18:04.3148750Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:18:09.6804107Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:18:30.1681403Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:18:49.4671862Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:18:58.7561171Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:22:53.5962937Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2533
+2026-12-23T01:23:17.9417846Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-23T01:26:35.9229744Z DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+2026-12-23T01:26:36.4072920Z DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+2026-12-23T01:26:36.9340077Z DAY34 T06 providerWinner=PAID inventoryMatches=true couponMatches=true
+2026-12-23T01:28:54.1760517Z ##[error]The operation was canceled.
