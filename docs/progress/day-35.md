@@ -16,4 +16,14 @@
 
 候选 `90ee1eb` 的 CI 51214226006 第一轮完整回归通过，耗时 12:56。第二轮在集成作业启动约 25 分 16 秒时显示 cancelled，日志没有给出第二轮完成结果。当前工作流预算为 25 分钟。为容纳已有两轮完整测试，将 integration 的预算调整为 30 分钟，测试命令、两轮次数和断言沿用原配置。 [被取消作业摘要](../reports/day35/cancelled-ci-summary.txt)
 
+## 远程验收与版本发布
+
+提交 `5ef3c1bf495474120702dfa1f2f7b8df52b2cc21` 的 [CI 51219100430](https://github.com/JoeyXXia/trade-java/actions/runs/51219100430) attempt1 于北京时间 10:01:21 成功。静态检查、前端 29 项测试、构建与高危审计门槛通过，4 个中危依赖告警仍保留。两轮完整测试各 Trade146、Inventory8、Provider8 项 IT 和普通 14 项，失败、错误、跳过各 0，用时 12:41 和 11:43。库存已提交后 Trade 回滚、原命令恢复以及 Nacos 停启恢复在两轮均出现。调用截止分别观察到 2,520 和 2,534 毫秒。 [最终 CI 摘要](../reports/day35/ci-final-summary.txt)
+
+已有库存 500 并发梯度两轮各预占成功 125、库存不足 375，所有成功订单释放对账。本日只执行复盘反例定向测试，未新增本机容量测量，Day34 的 360 次池超时和更早释放失败记录继续保留。旧测试的数据库回收后调度告警也出现在最终 CI。
+
+通过验收后，10:02:14 创建并正常推送注释工程标签 [v0.5](https://github.com/JoeyXXia/trade-java/tree/v0.5)。远端标签对象为 `e73167509efebf651592a7dce69b548f7f924b3f`，实际提交为 `5ef3c1bf495474120702dfa1f2f7b8df52b2cc21`。backend/web/deploy、父 POM 与 Maven 配置相对 Day34 完全一致。历史 v0.2、v0.3、v0.4 的对象和指向已重新核对。 [标签与树指纹](../reports/day35/release-evidence.json)
+
+标签触发的独立 [CI 51224108075](https://github.com/JoeyXXia/trade-java/actions/runs/51224108075) attempt1 于 10:28:38 成功，head_sha 与 v0.5 实际目标一致。下午继续执行时，先核对在途 Day35 并补齐最终发布记录。结项文档提交的检查单独核对。工程及必要验收完成，个人复现仍待学习者记录，下次推进 Day36。
+
 [服务图与复盘](../architecture/week5-service-extraction-review.md) · [复现命令](../runbooks/day35-review.md) · [工程版本说明](../releases/v0.5-engineering.md)

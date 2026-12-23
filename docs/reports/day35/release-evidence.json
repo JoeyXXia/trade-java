@@ -1,0 +1,48 @@
+{
+  "tag": "v0.5",
+  "tagObject": "e73167509efebf651592a7dce69b548f7f924b3f",
+  "target": "5ef3c1bf495474120702dfa1f2f7b8df52b2cc21",
+  "tagCreatedAt": "2026-12-23 10:02:14 +0800",
+  "verifiedAt": "2026-12-23T14:57:46.3825714+08:00",
+  "sourceCI": {
+    "ordinaryPerRound": 14,
+    "checks": 158204405258,
+    "id": 51219100430,
+    "head": "5ef3c1bf495474120702dfa1f2f7b8df52b2cc21",
+    "attempt": 1,
+    "integration": 158206448649,
+    "conclusion": "success",
+    "status": "completed",
+    "integrationPerRound": 162
+  },
+  "tagCI": {
+    "id": 51224108075,
+    "status": "completed",
+    "updatedAt": "2026-12-23T02:28:38Z",
+    "conclusion": "success",
+    "head": "5ef3c1bf495474120702dfa1f2f7b8df52b2cc21",
+    "attempt": 1
+  },
+  "runtimeTrees": {
+    "deploy": "ce4fa0ebf552edcfa2dd19f6e7bc9fe2e26ea6ec",
+    "web": "d3bdceddc822810e67b69e1c662d4c8b8d479da0",
+    "backend": "499e6e04c141d988463eab214a0dcf2be167d452"
+  },
+  "preservedTags": [
+    {
+      "tag": "v0.2",
+      "target": "8fab2bde86b0ce7e1b151e4cf60711ed2e4fbe84",
+      "object": "f3ba960d6bf33d429173a84f54df9044034213bb"
+    },
+    {
+      "tag": "v0.3",
+      "target": "b27f29695d4801cff45988ad501fa75618ff2370",
+      "object": "4f9a348ae7e25d1ed98a963d834c402c00384f71"
+    },
+    {
+      "tag": "v0.4",
+      "target": "9ab815329dee6e37f22d877d90efc8407c47812a",
+      "object": "5be735ac614956738c152f264bc574dff7f1c1ad"
+    }
+  ]
+}

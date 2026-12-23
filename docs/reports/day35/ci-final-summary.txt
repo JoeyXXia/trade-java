@@ -1,0 +1,52 @@
+Head 5ef3c1bf495474120702dfa1f2f7b8df52b2cc21. Actions 51219100430 attempt1 completed/success, updated 2026-12-23T02:01:21Z.
+Checks 158204405258. Integration 158206448649. Two full existing bash ./mvnw -B -ntp -Pintegration verify passes.
+
+Checks
+2026-12-23T01:34:28.9090412Z [INFO] BUILD SUCCESS
+2026-12-23T01:34:32.4674225Z 4 moderate severity vulnerabilities
+2026-12-23T01:34:38.3266352Z  Test Files  9 passed (9)
+2026-12-23T01:34:38.3267513Z       Tests  29 passed (29)
+2026-12-23T01:34:46.5291536Z ✓ built in 4.61s
+2026-12-23T01:34:47.0369911Z 4 moderate severity vulnerabilities
+
+Integration
+2026-12-23T01:37:02.9228247Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:37:12.9366761Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:37:45.6243603Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:38:06.7013006Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:38:24.4467170Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:42:10.4344204Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2520
+2026-12-23T01:42:33.3001904Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-23T01:45:41.4577548Z DAY31 APPEND_ROLLBACK noOrder=true couponAvailable=true noHttp=true localWritesRejected=true
+2026-12-23T01:45:42.8649230Z DAY31 APPLY_ROLLBACK remoteCommit=true tradeApplyRolledBack=true recoveredWithoutSecondReserve=true
+2026-12-23T01:45:45.0831979Z DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+2026-12-23T01:45:45.5522681Z DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+2026-12-23T01:45:46.0599483Z DAY34 T06 providerWinner=PAID inventoryMatches=true couponMatches=true
+2026-12-23T01:48:18.7351087Z DAY10 concurrency=500 capacity=125 elapsedMs=2745.283 p50Ms=1748.846 p95Ms=2621.989 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-23T01:48:20.1176445Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-23T01:48:20.1177769Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-23T01:49:33.7498435Z [INFO] Tests run: 146, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:49:33.7550589Z [INFO] BUILD SUCCESS
+2026-12-23T01:49:33.7551343Z [INFO] Total time:  12:41 min
+2026-12-23T01:49:33.7551660Z [INFO] Finished at: 2026-12-23T01:49:33Z
+2026-12-23T01:49:37.2752096Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:49:42.3715000Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:50:01.7746652Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:50:20.2918107Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:50:29.1802626Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T01:54:09.3968171Z DAY33 DEADLINE orderReadable=true defaultSchedulerTicked=true observedMs=2534
+2026-12-23T01:54:31.9697695Z DAY33 OUTAGE registryRestarted=true circuitOpened=true pendingDuringOutage=true sameCommand=true reservedTotal=4
+2026-12-23T01:57:37.0006349Z DAY31 APPEND_ROLLBACK noOrder=true couponAvailable=true noHttp=true localWritesRejected=true
+2026-12-23T01:57:38.3336984Z DAY31 APPLY_ROLLBACK remoteCommit=true tradeApplyRolledBack=true recoveredWithoutSecondReserve=true
+2026-12-23T01:57:40.5906807Z DAY34 RETRY absentAndUnavailableDistinct=true observedCommit=true sameIdQueryOnly=true duplicateScheduleNoop=true audited=true permissionsChecked=true
+2026-12-23T01:57:41.0894630Z DAY34 T04 bothSkusUnchanged=true couponReleased=true terminalReceipt=true
+2026-12-23T01:57:41.5978941Z DAY34 T06 providerWinner=PAID inventoryMatches=true couponMatches=true
+2026-12-23T02:00:07.9861758Z DAY10 concurrency=500 capacity=125 elapsedMs=2821.263 p50Ms=1820.705 p95Ms=2703.584 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-23T02:00:09.3506409Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-23T02:00:09.3507526Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-23T02:01:18.2401964Z [INFO] Tests run: 146, Failures: 0, Errors: 0, Skipped: 0
+2026-12-23T02:01:18.2487824Z [INFO] BUILD SUCCESS
+2026-12-23T02:01:18.2489029Z [INFO] Total time:  11:43 min
+2026-12-23T02:01:18.2489569Z [INFO] Finished at: 2026-12-23T02:01:18Z
+
+Scheduled-task error log markers: 20. Existing fixture cleanup messages remain visible.
