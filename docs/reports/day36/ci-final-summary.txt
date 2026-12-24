@@ -1,0 +1,44 @@
+Source 8422435cc3fb10bc98272e18732b305ea7fad31a. Actions 51479270808 attempt1 completed/success, updated 2026-12-24T01:36:00Z.
+Checks 159087556543. Integration 159088210109. Two existing full bash ./mvnw -B -ntp -Pintegration verify passes.
+
+Checks
+2026-12-24T01:07:31.1727958Z [INFO] BUILD SUCCESS
+2026-12-24T01:07:33.9894839Z 4 moderate severity vulnerabilities
+2026-12-24T01:07:38.5959268Z  Test Files  9 passed (9)
+2026-12-24T01:07:38.5959806Z       Tests  29 passed (29)
+2026-12-24T01:07:45.7430895Z ✓ built in 4.17s
+2026-12-24T01:07:46.1945087Z 4 moderate severity vulnerabilities
+
+Integration
+2026-12-24T01:09:06.5888454Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:09:16.5960510Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:09:53.5283030Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:10:15.4744075Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:10:32.0809080Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:18:51.5023090Z DAY36 INTENT buyers=2 quota=1 attempts=2 orders=0 inventoryCommands=0
+2026-12-24T01:18:53.8895514Z DAY36 CONCURRENT requests=8 uniqueAttempts=1 replayAfterEnd=true stableEpoch=true state=PENDING_ADMISSION
+2026-12-24T01:18:54.1132474Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.90 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT
+2026-12-24T01:21:35.4301991Z DAY10 concurrency=500 capacity=125 elapsedMs=2394.476 p50Ms=1534.152 p95Ms=2300.434 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-24T01:21:36.6314533Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-24T01:21:36.6640395Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-24T01:22:52.2543455Z [INFO] Tests run: 154, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:22:52.2602276Z [INFO] BUILD SUCCESS
+2026-12-24T01:22:52.2603009Z [INFO] Total time:  13:56 min
+2026-12-24T01:22:52.2605131Z [INFO] Finished at: 2026-12-24T01:22:52Z
+2026-12-24T01:22:55.0380511Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:22:59.1852041Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:23:18.5492425Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:23:38.3787580Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:23:45.7821608Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:31:57.3428193Z DAY36 INTENT buyers=2 quota=1 attempts=2 orders=0 inventoryCommands=0
+2026-12-24T01:31:59.7910222Z DAY36 CONCURRENT requests=8 uniqueAttempts=1 replayAfterEnd=true stableEpoch=true state=PENDING_ADMISSION
+2026-12-24T01:32:00.0274838Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.10 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT
+2026-12-24T01:34:41.1831328Z DAY10 concurrency=500 capacity=125 elapsedMs=2371.163 p50Ms=1531.551 p95Ms=2275.401 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-24T01:34:42.3751318Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-24T01:34:42.3752234Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-24T01:35:56.0181940Z [INFO] Tests run: 154, Failures: 0, Errors: 0, Skipped: 0
+2026-12-24T01:35:56.0255268Z [INFO] BUILD SUCCESS
+2026-12-24T01:35:56.0256424Z [INFO] Total time:  13:02 min
+2026-12-24T01:35:56.0262606Z [INFO] Finished at: 2026-12-24T01:35:56Z
+
+Scheduled-task error log markers: 24. Existing fixture cleanup messages remain visible.
