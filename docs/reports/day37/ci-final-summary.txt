@@ -1,0 +1,61 @@
+Source 9d79bce6daa904a707a697f8e4d8932a262d5d23. Actions 51699098811 attempt1 completed/success, updated 2026-12-25T01:36:00Z.
+Checks 159815897210. Integration 159816412295. Two full bash ./mvnw -B -ntp -Pintegration verify passes.
+
+Checks
+2026-12-25T01:07:59.4541939Z [INFO] BUILD SUCCESS
+2026-12-25T01:08:02.1274392Z 4 moderate severity vulnerabilities
+2026-12-25T01:08:06.2419722Z  Test Files  9 passed (9)
+2026-12-25T01:08:06.2420217Z       Tests  29 passed (29)
+2026-12-25T01:08:12.5009548Z ✓ built in 3.63s
+2026-12-25T01:08:12.9264780Z 4 moderate severity vulnerabilities
+
+Integration
+2026-12-25T01:09:26.6672378Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:09:35.2240037Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:10:11.9370687Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:10:33.4111142Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:10:49.0244164Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:11:57.4774115Z [INFO] Running dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+2026-12-25T01:12:04.2825578Z DAY37 CLUSTER singleMasterAllSlots=true sameSlotEval=ADMITTED crossSlot=CROSSSLOT largeBuyerIdExact=true oldEpochRejected=true replayAfterEnd=true
+2026-12-25T01:12:04.4105574Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.930 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+2026-12-25T01:17:38.3524646Z [INFO] Running dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-25T01:17:38.4897626Z 2026-12-25T01:17:38.350Z  INFO [trace=] 5827 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-25T01:17:50.6517977Z DAY37 REPLAY requests=8 debits=1 originalRemainingSnapshot=1 currentRemaining=0
+2026-12-25T01:17:51.4105771Z DAY37 REPLY_LOSS actualSocketClosedAfterRedisReply=true http=503 lookup=ADMITTED debits=1
+2026-12-25T01:17:54.5336806Z DAY37 CONCURRENT buyers=12 quota=3 admitted=3 soldOut=9 remaining=0 stableReplay=true orders=0
+2026-12-25T01:17:56.1349481Z DAY37 GUARDS buyerBinding=true noTTL=true wrongTypeBlocked=true redisOutsideSqlTransaction=true
+2026-12-25T01:17:57.6010287Z DAY37 LOSS initializationReplyLost=true sqlClaim=true ledgerDeleted=true refillBlocked=true
+2026-12-25T01:17:57.9306385Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.58 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-25T01:21:43.8852217Z DAY10 concurrency=500 capacity=125 elapsedMs=2728.109 p50Ms=1758.400 p95Ms=2616.231 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-25T01:21:45.1866706Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-25T01:21:45.1931430Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-25T01:22:57.9632608Z [INFO] Tests run: 163, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:22:57.9691440Z [INFO] BUILD SUCCESS
+2026-12-25T01:22:57.9692150Z [INFO] Total time:  13:39 min
+2026-12-25T01:22:57.9692476Z [INFO] Finished at: 2026-12-25T01:22:57Z
+2026-12-25T01:23:01.2809761Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:23:06.2798964Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:23:25.7928246Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:23:45.2520562Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:23:53.7630148Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:25:01.6683618Z [INFO] Running dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+2026-12-25T01:25:05.9872046Z DAY37 CLUSTER singleMasterAllSlots=true sameSlotEval=ADMITTED crossSlot=CROSSSLOT largeBuyerIdExact=true oldEpochRejected=true replayAfterEnd=true
+2026-12-25T01:25:06.1312885Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.460 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+2026-12-25T01:30:36.3952768Z [INFO] Running dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-25T01:30:36.5000220Z 2026-12-25T01:30:36.391Z  INFO [trace=] 30326 --- [trade-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration dev.commerceflow.trade.TradeApplication for test class dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-25T01:30:48.4396089Z DAY37 REPLAY requests=8 debits=1 originalRemainingSnapshot=1 currentRemaining=0
+2026-12-25T01:30:49.1987009Z DAY37 REPLY_LOSS actualSocketClosedAfterRedisReply=true http=503 lookup=ADMITTED debits=1
+2026-12-25T01:30:52.3375409Z DAY37 CONCURRENT buyers=12 quota=3 admitted=3 soldOut=9 remaining=0 stableReplay=true orders=0
+2026-12-25T01:30:53.9569939Z DAY37 GUARDS buyerBinding=true noTTL=true wrongTypeBlocked=true redisOutsideSqlTransaction=true
+2026-12-25T01:30:55.4099361Z DAY37 LOSS initializationReplyLost=true sqlClaim=true ledgerDeleted=true refillBlocked=true
+2026-12-25T01:30:55.7889817Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.39 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-25T01:34:47.3319416Z DAY10 concurrency=500 capacity=125 elapsedMs=2786.796 p50Ms=1754.527 p95Ms=2697.655 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-25T01:34:48.5964815Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-25T01:34:48.5965858Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-25T01:35:56.6342761Z [INFO] Tests run: 163, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T01:35:56.6420277Z [INFO] BUILD SUCCESS
+2026-12-25T01:35:56.6421160Z [INFO] Total time:  12:57 min
+2026-12-25T01:35:56.6421576Z [INFO] Finished at: 2026-12-25T01:35:56Z
+
+The DAY10 500-request baseline is existing inventory correctness evidence, not flash-sale capacity.
+Historical pool-timeout/release failures, cleanup warnings and four moderate audit findings remain separately recorded.
