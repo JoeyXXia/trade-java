@@ -1,0 +1,55 @@
+Source 51ee1f8947d5df0852164d30e2eea2225c801408. Actions 51746288898 attempt1 completed/success, updated 2026-12-25T07:44:44Z.
+Checks 159968625560. Integration 159969188488. Two full bash ./mvnw -B -ntp -Pintegration verify passes.
+
+Checks
+2026-12-25T07:19:58.9392028Z [INFO] BUILD SUCCESS
+2026-12-25T07:20:02.5039119Z 4 moderate severity vulnerabilities
+2026-12-25T07:20:08.1475863Z  Test Files  10 passed (10)
+2026-12-25T07:20:08.1476952Z       Tests  32 passed (32)
+2026-12-25T07:20:15.6203246Z ✓ built in 4.34s
+2026-12-25T07:20:16.0247395Z 4 moderate severity vulnerabilities
+
+Integration
+2026-12-25T07:21:28.9591826Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:21:35.9211137Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:22:00.2873845Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:22:17.0328197Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:22:29.9613513Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:23:21.2846796Z DAY38 UNKNOWN remoteCommittedReplyLost=true waitingBeforeConfirmation=true sameCommandConfirmed=true stockEffects=1
+2026-12-25T07:23:21.9592529Z DAY38 QUOTA redisAdmitted=2 databaseQuota=1 sqlOrders=1 rejected=1 allocated=1 remoteReserved=1
+2026-12-25T07:23:22.5814687Z DAY38 CONSUMER rollbackOrdersQuotaInbox=true realQueueRewound=true retryOrders=1
+2026-12-25T07:23:23.1865239Z DAY38 GUARDS ownerOnly=true shippingImmutable=true changedEnvelopeRejected=true oldEpochRejected=true
+2026-12-25T07:23:23.7594207Z DAY38 MQ repeatedRealMessages=true queuedBeforeOrder=true sqlOrders=1 inbox=1 activityPrice=1200 remoteReserved=1 final=PENDING_PAYMENT
+2026-12-25T07:23:24.4174620Z DAY38 HANDOFF insertFailureRolledBackStateAndOutbox=true originalAttemptRetried=true sqlOrders=1
+2026-12-25T07:23:25.0945754Z DAY38 STOCK sqlOrders=2 physical=1 reserved=1 payableOrders=1 failedOrders=1 quotaHeldConservatively=2
+2026-12-25T07:23:29.5118339Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.63 s -- in dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT
+2026-12-25T07:29:14.4685305Z DAY10 concurrency=500 capacity=125 elapsedMs=1763.088 p50Ms=1126.639 p95Ms=1690.058 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-25T07:29:15.3674293Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-25T07:29:15.3674925Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-25T07:33:23.1664430Z [INFO] Tests run: 170, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:33:23.1722351Z [INFO] BUILD SUCCESS
+2026-12-25T07:33:23.1723495Z [INFO] Total time:  12:01 min
+2026-12-25T07:33:23.1723744Z [INFO] Finished at: 2026-12-25T07:33:23Z
+2026-12-25T07:33:25.5789309Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:33:29.3531740Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:33:44.0595417Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:33:58.9467424Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:34:05.9364525Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:34:55.8018149Z DAY38 UNKNOWN remoteCommittedReplyLost=true waitingBeforeConfirmation=true sameCommandConfirmed=true stockEffects=1
+2026-12-25T07:34:56.4499255Z DAY38 QUOTA redisAdmitted=2 databaseQuota=1 sqlOrders=1 rejected=1 allocated=1 remoteReserved=1
+2026-12-25T07:34:57.0924911Z DAY38 CONSUMER rollbackOrdersQuotaInbox=true realQueueRewound=true retryOrders=1
+2026-12-25T07:34:57.7202317Z DAY38 GUARDS ownerOnly=true shippingImmutable=true changedEnvelopeRejected=true oldEpochRejected=true
+2026-12-25T07:34:58.2996141Z DAY38 MQ repeatedRealMessages=true queuedBeforeOrder=true sqlOrders=1 inbox=1 activityPrice=1200 remoteReserved=1 final=PENDING_PAYMENT
+2026-12-25T07:34:58.8994485Z DAY38 HANDOFF insertFailureRolledBackStateAndOutbox=true originalAttemptRetried=true sqlOrders=1
+2026-12-25T07:34:59.5897656Z DAY38 STOCK sqlOrders=2 physical=1 reserved=1 payableOrders=1 failedOrders=1 quotaHeldConservatively=2
+2026-12-25T07:35:04.0043339Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 41.07 s -- in dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT
+2026-12-25T07:40:49.6784573Z DAY10 concurrency=500 capacity=125 elapsedMs=1772.095 p50Ms=1132.126 p95Ms=1700.343 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-25T07:40:50.5854927Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-25T07:40:50.5884281Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-25T07:44:41.2669135Z [INFO] Tests run: 170, Failures: 0, Errors: 0, Skipped: 0
+2026-12-25T07:44:41.2727456Z [INFO] BUILD SUCCESS
+2026-12-25T07:44:41.2728186Z [INFO] Total time:  11:17 min
+2026-12-25T07:44:41.2728475Z [INFO] Finished at: 2026-12-25T07:44:41Z
+
+The DAY10 500-request baseline is existing inventory correctness evidence, not flash-sale capacity.
+Historical local pool-timeout/release failures, cleanup warnings and four moderate audit findings remain separately recorded.
