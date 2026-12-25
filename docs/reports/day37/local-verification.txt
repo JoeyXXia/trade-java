@@ -1,0 +1,27 @@
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleAdmissionIT,FlashSaleAdmissionClusterIT,FlashSaleAttemptsIT,MySqlMigrationIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.427 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.573 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.060 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.710 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY37 CLUSTER singleMasterAllSlots=true sameSlotEval=ADMITTED crossSlot=CROSSSLOT largeBuyerIdExact=true oldEpochRejected=true replayAfterEnd=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.531 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+DAY37 REPLAY requests=8 debits=1 originalRemainingSnapshot=1 currentRemaining=0
+DAY37 REPLY_LOSS actualSocketClosedAfterRedisReply=true http=503 lookup=ADMITTED debits=1
+DAY37 CONCURRENT buyers=12 quota=3 admitted=3 soldOut=9 remaining=0 stableReplay=true orders=0
+DAY37 GUARDS buyerBinding=true noTTL=true wrongTypeBlocked=true redisOutsideSqlTransaction=true
+DAY37 LOSS initializationReplyLost=true sqlClaim=true ledgerDeleted=true refillBlocked=true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.37 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+DAY36 INTENT buyers=2 quota=1 attempts=2 orders=0 inventoryCommands=0
+DAY36 CONCURRENT requests=8 uniqueAttempts=1 replayAfterEnd=true stableEpoch=true state=PENDING_ADMISSION
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.03 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.69 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:31 min
+[INFO] Finished at: 2026-12-25T09:06:11+08:00

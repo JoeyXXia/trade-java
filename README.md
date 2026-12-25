@@ -130,3 +130,5 @@ Day32 的同机 Nacos 发现、Feign 调用和库存命令恢复见 [运行说�
 第五周的服务图、事务边界和拆分复盘见 [Day35 进度](docs/progress/day-35.md)与 [工程 v0.5 说明](docs/releases/v0.5-engineering.md)。
 
 活动时间、每用户限购和持久受理号见 [Day36 进度](docs/progress/day-36.md)及 [接口说明](docs/runbooks/day36-flash-sale-attempts.md)。
+
+按受理号执行的 Redis Lua 入场控制见 [Day37 进度](docs/progress/day-37.md)及 [入场运行说明](docs/runbooks/day37-lua-admission.md)。

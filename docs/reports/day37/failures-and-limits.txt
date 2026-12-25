@@ -1,0 +1,18 @@
+Day37, 2026-12-25 Asia/Shanghai
+
+Initial targeted command:
+./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleAdmissionIT,FlashSaleAttemptsIT,MySqlInfrastructureIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+Result: BUILD FAILURE at testCompile, total 46.218 s, finished 09:03:05.
+Cause: wildcard imports made @Container ambiguous between the Testcontainers annotation and containers.Container interface.
+Fix: import GenericContainer and MySQLContainer explicitly. Correct targeted migration selector to MySqlMigrationIT and include the Cluster test in the next actual run.
+No integration success is attributed to the failed build.
+
+Limits:
+- Day37 stores Redis admission decisions only. SQL purchase_attempt remains PENDING_ADMISSION; no flash-sale order creation, final quota check, MQ handoff, recovery scan or token return yet.
+- One-shot SQL initialization claim can conservatively pause an activity after a crash before Redis initialization. Missing/corrupt Redis data also pauses admission; no original-epoch refill or reset endpoint.
+- Real Cluster test uses one master owning all slots. Multi-node routing, replication, failover and HA are unverified. Production transport is a direct RedisClient.
+- Redis and MySQL clocks independently enforce windows. Cross-engine clock skew is unmeasured.
+- No flash-sale throughput or capacity measurement. New connection per operation; configured timeouts do not prove an end-to-end latency bound.
+- No TTL on admission keys. Operational memory sizing, noeviction policy, persistence, key protection and recovery remain deployment responsibilities; arbitrary manual edits are unsupported.
+- Existing audit moderate findings, old inventory capacity/pool-timeout/release failures, scheduler cleanup warnings, EXPIRED coupon limitation and Day23 normalization boundaries remain in their historical reports.
+- Learner reproduction and the separate v0.1 learning checklist are not marked complete by automated tests.
