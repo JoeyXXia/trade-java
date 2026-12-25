@@ -1,0 +1,8 @@
+commerceflow:
+  flash-sale:
+    nameserver: ${MQ_NAMESRV_ADDR}
+    topic: ${FLASH_SALE_TOPIC:CommerceFlowFlashSale}
+    producer-group: ${FLASH_SALE_PRODUCER_GROUP:CommerceFlowFlashSalePublisher}
+    consumer-group: ${FLASH_SALE_CONSUMER_GROUP:CommerceFlowFlashSaleOrders}
+    broker: ${FLASH_SALE_BROKER:broker-a}
+    queue-id: ${FLASH_SALE_QUEUE_ID:0}
