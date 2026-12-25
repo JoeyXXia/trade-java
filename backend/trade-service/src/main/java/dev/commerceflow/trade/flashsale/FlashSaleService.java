@@ -159,7 +159,7 @@ public class FlashSaleService {
         }
     }
 
-    private static long actor() {
+    static long actor() {
         var authentication = (JwtAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
         return Long.parseLong(authentication.getToken().getSubject());
     }
