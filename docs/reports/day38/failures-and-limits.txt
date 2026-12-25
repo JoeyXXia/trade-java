@@ -1,0 +1,27 @@
+Day38, 2026-12-25 Asia/Shanghai
+
+Initial compile: -DskipTests package, BUILD SUCCESS, 18.076 s, 15:06:06.
+This compile result is not a test result.
+
+Targeted command used for the actual integration attempts:
+./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleOrdersIT,FlashSaleAdmissionIT,MySqlMigrationIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+
+Attempt 1: BUILD FAILURE at testCompile, 22.868 s, 15:10:01.
+HttpRequest and HttpHeaders wildcard imports were ambiguous between Java and Spring.
+Fixed by explicit HTTP type imports; no test success attributed to this build.
+
+Attempt 2: BUILD FAILURE, 03:10 min, 15:13:43.
+New class 7 tests had 0 assertion failures and 7 application-context errors.
+Real Inventory JAR rejected the fixture UUID command token because the established contract requires 64 hexadecimal characters.
+Fixed the fixture with 32 cryptographically random bytes encoded as 64 hex characters; production validation unchanged.
+Admission 8 and migration 6 real tests passed in this failed run, but the whole run was not successful.
+
+Limits retained:
+- SQL handoff is client-driven after Lua success; automatic interrupted-attempt scanning and token/qualification returns remain Day39.
+- SQL quota remains allocated for a remote order whose inventory fails or which later closes. No early release or original-epoch refill is added.
+- Redis data loss and new-epoch reconstruction remain Day40. Previously queued SQL requests can still be queried without Redis.
+- The MQ deployment requires a dedicated one-queue topic and a single explicitly assigned consumer owner. No HA, rebalance, dead-letter automation, cluster capacity or end-to-end completion deadline is claimed.
+- A malformed message can block this queue; seek failure stops its owner until restart and repair.
+- Exact registered envelope bytes are checked. This table uses TEXT with JSON_VALID; old Day23 notification normalization limits remain independently recorded.
+- Four moderate audit findings and all historical pool timeout, release failure, scheduler cleanup, EXPIRED coupon and scan-fairness limitations remain in their earlier reports.
+- Learner reproduction and v0.1 learning checklists stay separate from engineering acceptance.

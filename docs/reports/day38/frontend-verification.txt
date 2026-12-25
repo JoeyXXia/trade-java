@@ -1,0 +1,9 @@
+Command: npm test
+
+ Test Files  10 passed (10)
+      Tests  32 passed (32)
+   Start at  15:11:59
+   Duration  12.42s (transform 1.35s, setup 0ms, import 19.65s, tests 5.89s, environment 62.86s)
+
+Command: npm run build
+✓ built in 8.30s

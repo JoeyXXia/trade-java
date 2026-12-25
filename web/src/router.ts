@@ -9,6 +9,7 @@ export function makeRouter(pinia: Pinia, history: RouterHistory = createWebHisto
     { path: '/account', component: () => import('./views/AccountPage.vue'), meta: { auth: true } },
     { path: '/catalog', component: () => import('./views/CatalogPage.vue'), meta: { auth: true } },
     { path: '/checkout', component: () => import('./views/CheckoutPage.vue'), meta: { auth: true, roles: ['BUYER'] } },
+    { path: '/flash-sale-attempts/:id/result', component: () => import('./views/FlashSaleResultPage.vue'), meta: { auth: true, roles: ['BUYER'] } },
     { path: '/orders/:id/payment', component: () => import('./views/PaymentPage.vue'), meta: { auth: true, roles: ['BUYER'] } },
     { path: '/orders/:id/timeline', component: () => import('./views/OrderTimeline.vue'), meta: { auth: true } },
     { path: '/orders', component: () => import('./views/OrderDesk.vue'), meta: { auth: true } },
