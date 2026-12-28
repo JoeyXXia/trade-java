@@ -20,7 +20,7 @@ public class FlashSaleOrders {
     private final ObjectMapper json;
     public FlashSaleOrders(JdbcTemplate jdbc,ObjectMapper json) {
         this.jdbc=jdbc; this.json=json;
-        jdbc.queryForList("SELECT receiver,order_id,failure_code FROM purchase_attempt LIMIT 0");
+        jdbc.queryForList("SELECT receiver,order_id,failure_code,allocation_held FROM purchase_attempt LIMIT 0");
         jdbc.queryForList("SELECT event_id,lease_token FROM flash_sale_order_outbox LIMIT 0");
     }
     public record Shipping(String receiver,String address) {}
@@ -43,19 +43,28 @@ public class FlashSaleOrders {
         String current=jdbc.queryForObject("SELECT epoch FROM flash_sale_activity WHERE id=? FOR SHARE",String.class,activity);
         var row=jdbc.queryForMap("SELECT * FROM purchase_attempt WHERE id=? AND buyer_id=? FOR UPDATE",id.toString(),buyer);
         if(!Objects.equals(epoch,current) || !Objects.equals(epoch,row.get("epoch"))) throw new Conflict("FLASH_SALE_EPOCH_CHANGED");
-        if(!"PENDING_ADMISSION".equals(row.get("state"))) {
+        if(!"PENDING_ADMISSION".equals(row.get("state")) && !"PREPARED".equals(row.get("state"))) {
             if(!normalized.receiver().equals(row.get("receiver")) || !normalized.address().equals(row.get("address")))
                 throw new Conflict("FLASH_SALE_SHIPPING_CONFLICT");
             return result(id,buyer);
         }
+        if("PREPARED".equals(row.get("state")) && (!normalized.receiver().equals(row.get("receiver"))
+                || !normalized.address().equals(row.get("address")))) throw new Conflict("FLASH_SALE_SHIPPING_CONFLICT");
+        enqueue(id.toString(),epoch,normalized);
+        return result(id,buyer);
+    }
+
+    // Caller owns the buyer/activity/attempt locks and verified an ADMITTED Redis result.
+    void enqueue(String id,String epoch,Shipping normalized) {
+        if(!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive())
+            throw new IllegalStateException("Order handoff requires its SQL transaction");
         String event=UUID.randomUUID().toString();
         String payload;
         try { payload=json.writeValueAsString(Map.of("eventId",event,"schemaVersion",1,"eventType","FLASH_SALE_ORDER_REQUESTED",
-                "attemptId",id.toString(),"epoch",epoch,"traceId",TraceIds.current(),"occurredAt",Instant.now().toString())); }
+                "attemptId",id,"epoch",epoch,"traceId",TraceIds.current(),"occurredAt",Instant.now().toString())); }
         catch(com.fasterxml.jackson.core.JsonProcessingException failure) { throw new IllegalStateException(failure); }
-        jdbc.update("UPDATE purchase_attempt SET state='QUEUED',receiver=?,address=? WHERE id=?",normalized.receiver(),normalized.address(),id.toString());
-        jdbc.update("INSERT INTO flash_sale_order_outbox(event_id,attempt_id,epoch,payload) VALUES (?,?,?,?)",event,id.toString(),epoch,payload);
-        return result(id,buyer);
+        jdbc.update("UPDATE purchase_attempt SET state='QUEUED',receiver=?,address=? WHERE id=?",normalized.receiver(),normalized.address(),id);
+        jdbc.update("INSERT INTO flash_sale_order_outbox(event_id,attempt_id,epoch,payload) VALUES (?,?,?,?)",event,id,epoch,payload);
     }
 
     @Transactional(readOnly=true)

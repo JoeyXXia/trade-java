@@ -27,7 +27,7 @@ public class FlashSaleOrderController {
     public FlashSaleOrders.Result submit(@PathVariable UUID id,@RequestBody Shipping body) {
         var shipping=FlashSaleOrders.canonical(new FlashSaleOrders.Shipping(body.receiver(),body.address()));
         var existing=orders.get(id);
-        if(!"PENDING_ADMISSION".equals(existing.state())) {
+        if(!"PENDING_ADMISSION".equals(existing.state()) && !"PREPARED".equals(existing.state())) {
             var original=sales.attempt(id);
             return orders.queue(id,original.epoch(),shipping);
         }
