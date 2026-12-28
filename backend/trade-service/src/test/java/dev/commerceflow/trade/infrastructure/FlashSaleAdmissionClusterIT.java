@@ -58,6 +58,16 @@ class FlashSaleAdmissionClusterIT {
             List<String> wrongEpoch = commands.eval(script, ScriptOutputType.MULTI, keys,
                     "ADMIT", UUID.randomUUID().toString(), config[1], config[2], config[3], attempt, "9007199254740993");
             assertThat(wrongEpoch).containsExactly("EPOCH_CHANGED", "-1");
+            for(int repeat=0;repeat<2;repeat++) {
+                List<String> returned = commands.eval(script, ScriptOutputType.MULTI, keys,
+                        "RELEASE", config[0], config[1], config[2], config[3], attempt, "9007199254740993");
+                assertThat(returned).containsExactly("RETURNED", "1");
+            }
+            assertThat(commands.hget(keys[1], "remaining")).isEqualTo("1");
+            List<String> sealed = commands.eval(script, ScriptOutputType.MULTI, keys,
+                    "ADMIT", config[0], config[1], config[2], config[3], attempt, "9007199254740993");
+            assertThat(sealed).containsExactly("RETURNED", "1");
+            System.out.println("DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true");
             assertThatThrownBy(() -> commands.eval(script, ScriptOutputType.MULTI,
                     new String[]{keys[0], "cf:flash:{other}:admission"}, "LOOKUP", config[0], config[1], config[2], config[3], attempt, "1"))
                     .hasMessageContaining("CROSSSLOT");

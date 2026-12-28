@@ -67,6 +67,10 @@ public class FlashSaleOrderInbox {
             if(!hash.equals(prior.getFirst())) throw new IllegalArgumentException("Changed duplicate");
             return;
         }
+        if(Set.of("RELEASING","RELEASED").contains(attempt.get("state"))) {
+            jdbc.update("INSERT INTO flash_sale_order_inbox(event_id,attempt_id,payload_hash) VALUES (?,?,?)",key,id,hash);
+            return; // A late delivery cannot resurrect an SQL-sealed intent.
+        }
         if(!"QUEUED".equals(attempt.get("state"))) throw new IllegalStateException("Attempt not queued");
         if(rejection!=null) {
             jdbc.update("UPDATE purchase_attempt SET state='REJECTED',failure_code=? WHERE id=?",rejection,id);
@@ -77,7 +81,7 @@ public class FlashSaleOrderInbox {
             if(jdbc.update("UPDATE flash_sale_activity SET allocated_quantity=allocated_quantity+1 WHERE id=? AND allocated_quantity<total_quantity",
                     identity.get("activity_id"))!=1) throw new Rejected("FLASH_SALE_QUOTA_EXHAUSTED");
             long order=factory.create(attempt,((Number)activity.get("sku_id")).longValue());
-            jdbc.update("UPDATE purchase_attempt SET state='ORDER_SUBMITTED',order_id=? WHERE id=?",order,id);
+            jdbc.update("UPDATE purchase_attempt SET state='ORDER_SUBMITTED',order_id=?,allocation_held=TRUE WHERE id=?",order,id);
         }
         jdbc.update("INSERT INTO flash_sale_order_inbox(event_id,attempt_id,payload_hash) VALUES (?,?,?)",key,id,hash);
     }

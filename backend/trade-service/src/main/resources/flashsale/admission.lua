@@ -27,7 +27,7 @@ if not remaining or remaining < 0 or remaining > total or remaining ~= math.floo
     return {'UNAVAILABLE', '-1'}
 end
 if op == 'INIT' or op == 'STATUS' then return {'READY', tostring(remaining)} end
-if op ~= 'ADMIT' and op ~= 'LOOKUP' then return {'UNAVAILABLE', '-1'} end
+if op ~= 'ADMIT' and op ~= 'LOOKUP' and op ~= 'RELEASE' then return {'UNAVAILABLE', '-1'} end
 local attempt, buyer = ARGV[6], ARGV[7]
 if not attempt or not buyer then return {'UNAVAILABLE', '-1'} end
 local field = 'attempt:' .. attempt
@@ -36,8 +36,29 @@ if previous then
     local owner, decision, left = string.match(previous, '^(%d+)|([A-Z_]+)|(%d+)$')
     if owner ~= buyer then return {'IDENTITY_CONFLICT', '-1'} end
     if (decision ~= 'ADMITTED' and decision ~= 'SOLD_OUT' and decision ~= 'ENDED' and decision ~= 'LIMIT')
-        or not tonumber(left) or tonumber(left) > total then return {'UNAVAILABLE', '-1'} end
+        and decision ~= 'RETURNED' and decision ~= 'CANCELED' then return {'UNAVAILABLE', '-1'} end
+    if not tonumber(left) or tonumber(left) > total then return {'UNAVAILABLE', '-1'} end
+    if op == 'RELEASE' and decision == 'ADMITTED' then
+        if redis.call('HGET', KEYS[2], 'buyer:' .. buyer) ~= attempt or remaining >= total then
+            return {'UNAVAILABLE', '-1'}
+        end
+        remaining = remaining + 1
+        -- Keep a terminal tombstone; one command updates result, balance and buyer binding.
+        redis.call('HSET', KEYS[2], 'remaining', tostring(remaining), 'buyer:' .. buyer, '',
+            field, buyer .. '|RETURNED|' .. tostring(remaining))
+        return {'RETURNED', tostring(remaining)}
+    end
+    if op == 'RELEASE' and decision ~= 'RETURNED' and decision ~= 'CANCELED' then
+        if redis.call('HGET', KEYS[2], 'buyer:' .. buyer) == attempt then return {'UNAVAILABLE', '-1'} end
+        redis.call('HSET', KEYS[2], field, buyer .. '|CANCELED|' .. tostring(remaining))
+        return {'CANCELED', tostring(remaining)}
+    end
     return {decision, left}
+end
+if op == 'RELEASE' then
+    if redis.call('HGET', KEYS[2], 'buyer:' .. buyer) == attempt then return {'UNAVAILABLE', '-1'} end
+    redis.call('HSET', KEYS[2], field, buyer .. '|CANCELED|' .. tostring(remaining))
+    return {'CANCELED', tostring(remaining)}
 end
 if op == 'LOOKUP' then return {'PENDING', '-1'} end
 local clock = redis.call('TIME')
@@ -45,11 +66,11 @@ local now = tonumber(clock[1]) * 1000000 + tonumber(clock[2])
 if now < starts then return {'NOT_STARTED', '-1'} end
 local decision = 'ADMITTED'
 if now >= ends then decision = 'ENDED'
-elseif redis.call('HEXISTS', KEYS[2], 'buyer:' .. buyer) == 1 then decision = 'LIMIT'
+elseif (redis.call('HGET', KEYS[2], 'buyer:' .. buyer) or '') ~= '' then decision = 'LIMIT'
 elseif remaining == 0 then decision = 'SOLD_OUT' end
 if decision == 'ADMITTED' then
     remaining = remaining - 1
-    -- Debit, buyer binding and replay result are one Redis command, even on OOM.
+    -- Debit, buyer binding and replay result are one Redis command.
     redis.call('HSET', KEYS[2], 'remaining', tostring(remaining), 'buyer:' .. buyer, attempt,
         field, buyer .. '|' .. decision .. '|' .. tostring(remaining))
 else
