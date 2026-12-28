@@ -1,0 +1,19 @@
+Day39 failure record and limits (Asia/Shanghai, 2026-12-28)
+
+Environment: the morning Docker Linux engine was initially unavailable. Started the already-installed per-user Docker Desktop, then confirmed a Linux engine. No system software was installed, and unavailable Docker was not counted as successful verification.
+
+Baseline and first recovery verification completed successfully; they are distinct runs and are not a full local integration suite. Actual commands, class counts, durations and terminal timestamps are in local-verification.txt. The first recovery run had 11 recovery cases; later additions must be recorded with their own measured run.
+
+Injected SQL constraint failures, dropped real Redis replies, provider/inventory HTTP 503 responses, killed Trade JAR, delayed MQ and inventory commands, expired lease, and deleted only the fixture activity's Redis keys are intentional negative cases. A negative scenario only counts as passing when its asserted durable state, retry and single-effect invariants pass. No synthetic failure is presented as an unexpected build failure or capacity result.
+
+The test kills a separate Trade JAR after real Redis ADMIT completion and before delivering its reply. It advances the persisted lease deadline before recovery. Other tests also advance only fixture intent/order/command deadlines and manually dispatch work. The measured test durations do not establish production recovery latency or deadline guarantees. Parent and child share an isolated single-owner MQ test setup without concurrent consumer polling; this is not HA acceptance.
+
+No blind INCR or refill on Redis loss. A missing ledger/epoch/configuration mismatch retains SQL qualification and an observable retry/error. Dependency recovery is required for eventual terminal outcomes. Redis loss and safe new-epoch reconstruction are Day40, not completed in Day39. OOM, Redis persistence/host crash, cluster routing/HA, scan fairness, cross-host deployment, production migration take-over, and second-sale capacity were not measured.
+
+Payments completed successfully retain their qualification and activity consumption, including later refund policy; Day39 does not grant repeat purchase rights after a successful payment. Old admitted attempts lacking shipping data are not converted into fabricated orders: after expiry they are sealed and returned. A known failed inventory reserve still requires the cancel/release tombstone before returning admission resources. Paid or uncertain provider/stock outcomes cannot release early.
+
+Original MQ still has one explicit consumer owner/one queue, with no multi-owner failover or poison-message dead-letter automation. Existing four moderate dependency findings, historical local inventory pool timeouts/release failures, scheduler cleanup warnings, coupon EXPIRED limitation, original Outbox JSON normalization history, Day23 boundaries, scan fairness and HTTP end-to-end body deadline limits remain. CI success cannot erase these limits. No new capacity measurement or benchmark comparison was performed.
+
+User .gitignore, handbook/PDF directory and scripts/build_handbook.py changes remain outside this delivery. The independent Sunday 15:25 PDF task and other projects' schedules remain unchanged. Development stays weekdays 08:55 and 14:55 Asia/Shanghai, with no evening occurrence. Immutable v0.2-v0.5 tags are checked but never moved; learner v0.1 and personal reproduction remain separate.
+
+Review finding: MySQL CHECK treats UNKNOWN as non-false, so the new RELEASED branch was tightened to require release_decision IS NOT NULL explicitly. Final source adds real SQL negative assertions rejecting a NULL release receipt and a released attempt retaining qualification. FlashSaleOrders startup now explicitly requires allocation_held, because the updated consumer writes it even without the optional recovery scheduler. This was a pre-publication review correction, not a failed test run.

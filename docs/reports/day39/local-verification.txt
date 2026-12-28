@@ -1,0 +1,105 @@
+Day39 local verification; timezone Asia/Shanghai
+Base: 9440d0a48a81200d756f71e290fc2e87c93a0aef
+Explicit Linux Docker engine; real MySQL/Redis/RocketMQ, separate Inventory and provider JARs.
+Initial main-code build: ./mvnw.cmd -B -ntp -DskipTests package; SUCCESS 35.709s at 2026-12-28 09:09:07.
+Baseline command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleOrdersIT,FlashSaleAdmissionIT,MySqlMigrationIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+Baseline: SUCCESS 3:19 at 09:14:18; 21 real IT + 14 ordinary; zero failures/errors/skips.
+Recovery command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleRecoveryIT,FlashSaleAdmissionClusterIT,MySqlMigrationIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+Recovery pass 1 (11 new recovery cases):
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.390 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.917 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.656 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.663 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.908 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 109.3 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.45 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  03:23 min
+[INFO] Finished at: 2026-12-28T09:19:01+08:00
+Recovery pass 2 (12 recovery cases; before final explicit non-null receipt check):
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.567 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.582 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.386 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.718 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.992 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 116.9 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.34 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  03:36 min
+[INFO] Finished at: 2026-12-28T14:56:28+08:00
+Final-source command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleRecoveryIT,FlashSaleAdmissionClusterIT,MySqlMigrationIT,FlashSaleOrdersIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+Final pass includes explicit SQL non-null receipt constraint and startup migration check:
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.531 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.271 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.20 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.682 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.290 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+DAY38 UNKNOWN remoteCommittedReplyLost=true waitingBeforeConfirmation=true sameCommandConfirmed=true stockEffects=1
+DAY38 QUOTA redisAdmitted=2 databaseQuota=1 sqlOrders=1 rejected=1 allocated=1 remoteReserved=1
+DAY38 CONSUMER rollbackOrdersQuotaInbox=true realQueueRewound=true retryOrders=1
+DAY38 GUARDS ownerOnly=true shippingImmutable=true changedEnvelopeRejected=true oldEpochRejected=true
+DAY38 MQ repeatedRealMessages=true queuedBeforeOrder=true sqlOrders=1 inbox=1 activityPrice=1200 remoteReserved=1 final=PENDING_PAYMENT
+DAY38 HANDOFF insertFailureRolledBackStateAndOutbox=true originalAttemptRetried=true sqlOrders=1
+DAY38 STOCK sqlOrders=2 physical=1 reserved=1 payableOrders=1 failedOrders=1 quotaHeldConservatively=2
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 80.86 s -- in dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT
+DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 107.9 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.90 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  04:51 min
+[INFO] Finished at: 2026-12-28T15:01:40+08:00

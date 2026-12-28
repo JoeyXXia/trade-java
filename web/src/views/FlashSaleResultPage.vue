@@ -10,6 +10,7 @@ const route = useRoute(); const session = useSession()
 const result = ref<Result | null>(null); const error = ref(''); const busy = ref(false)
 const labels: Record<string, string> = {
   PENDING_ADMISSION: '受理已保存，等待入场与提交收件信息', QUEUED: '已受理，排队处理中',
+  PREPARED: '收件信息已保存，等待入场确认', RELEASING: '请求已停止，正在确认名额回补', RELEASED: '本次请求已结束，名额与资格已确认释放',
   WAITING_INVENTORY: '订单处理中，等待库存确认', ORDER_CREATED: '订单已创建，请查看订单状态',
   ORDER_FAILED: '订单未完成，请查看订单状态', REJECTED: '本次请求未能成单',
 }

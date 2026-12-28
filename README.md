@@ -134,3 +134,5 @@ Day32 的同机 Nacos 发现、Feign 调用和库存命令恢复见 [运行说�
 按受理号执行的 Redis Lua 入场控制见 [Day37 进度](docs/progress/day-37.md)及 [入场运行说明](docs/runbooks/day37-lua-admission.md)。
 
 秒杀异步成单的持久提交、MQ 消费与结果查询见 [Day38 进度](docs/progress/day-38.md)及 [运行说明](docs/runbooks/day38-async-flash-sale-orders.md)。
+
+预扣中断恢复、可靠 checkout 和确认后的幂等回补见 [Day39 进度](docs/progress/day-39.md)及 [运行说明](docs/runbooks/day39-flash-sale-recovery.md)。Redis 数据丢失后的新 epoch 重建仍按 Day40 实施。

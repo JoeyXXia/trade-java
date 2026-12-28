@@ -54,3 +54,18 @@ it('drops an old account response and rejects unknown result states', async () =
   expect(wrapper.find('a').exists()).toBe(false)
   wrapper.unmount()
 })
+
+it('does not show qualification as released until the persisted return is confirmed', async () => {
+  const { pinia, session, router } = await fixture()
+  const base = { attemptId: 'attempt-1', state: 'PREPARED', orderId: null, orderState: null, failureCode: null }
+  vi.spyOn(session, 'api').mockResolvedValueOnce(base)
+    .mockResolvedValueOnce({ ...base, state: 'RELEASING' }).mockResolvedValueOnce({ ...base, state: 'RELEASED' })
+  const wrapper = mount(FlashSaleResultPage, { global: { plugins: [pinia, router] } }); await flushPromises()
+  expect(wrapper.get('[role=status]').text()).toBe('收件信息已保存，等待入场确认')
+  await wrapper.get('button').trigger('click'); await flushPromises()
+  expect(wrapper.get('[role=status]').text()).toBe('请求已停止，正在确认名额回补')
+  expect(wrapper.text()).not.toContain('资格已确认释放')
+  await wrapper.get('button').trigger('click'); await flushPromises()
+  expect(wrapper.get('[role=status]').text()).toBe('本次请求已结束，名额与资格已确认释放')
+  expect(wrapper.find('a').exists()).toBe(false); wrapper.unmount()
+})
