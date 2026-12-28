@@ -1,0 +1,50 @@
+Day39 first remote run: incomplete, not two successful full passes.
+Source: 084f7ab7b74c48a2a16271bea7c4a37d8d1588b4
+Run 52244446114 attempt 1; checks 161561149943 success, integration 161561633252 cancelled.
+Integration started 2026-12-28T07:03:59Z, completed 07:34:17Z; operation cancelled at 07:34:11Z, around configured 30-minute budget.
+First full reactor succeeded 17:15; Trade182 + Inventory8 + Provider8 real IT and 14 ordinary, zero failures/errors/skips. Second full pass did not finish.
+Recovery12 cases completed twice (77.23s/84.10s). This does not substitute for completing both full passes.
+Budget raised to 40 minutes using measured first-pass duration. Both full invocations and all assertions retained.
+The connector did not support the check annotation URL; a read-only unauthenticated API fallback hit a rate limit. No platform annotation was retrieved. Cancellation timestamps and configured budget are the observed evidence; no application assertion failure appeared in the retrieved log before cancellation.
+Actual filtered UTC log:
+2026-12-28T07:05:22.4516202Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:05:31.7097546Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:06:08.5701977Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:06:30.8168923Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:06:47.7721741Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:08:12.7453876Z DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+2026-12-28T07:13:21.9830032Z DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+2026-12-28T07:13:22.8210656Z DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+2026-12-28T07:13:23.4903722Z DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+2026-12-28T07:13:24.3751047Z DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+2026-12-28T07:13:25.1489260Z DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+2026-12-28T07:13:25.7707863Z DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+2026-12-28T07:13:33.9564383Z DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+2026-12-28T07:13:35.6125227Z DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+2026-12-28T07:13:36.9860090Z DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+2026-12-28T07:13:37.8760310Z DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+2026-12-28T07:13:38.7936968Z DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+2026-12-28T07:13:39.5792192Z DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true
+2026-12-28T07:22:26.3148190Z [INFO] Tests run: 182, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:22:26.3223968Z [INFO] BUILD SUCCESS
+2026-12-28T07:22:26.3224504Z [INFO] Total time:  17:15 min
+2026-12-28T07:22:29.0116462Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:22:32.9893470Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:22:58.3954409Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:23:27.6735072Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:23:35.2450192Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:25:09.2849465Z DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+2026-12-28T07:30:21.6176749Z DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+2026-12-28T07:30:22.7441153Z DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+2026-12-28T07:30:24.3109412Z DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+2026-12-28T07:30:25.7781906Z DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+2026-12-28T07:30:26.7760878Z DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+2026-12-28T07:30:28.4353852Z DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+2026-12-28T07:30:36.9773246Z DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+2026-12-28T07:30:38.4593718Z DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+2026-12-28T07:30:39.4523417Z DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+2026-12-28T07:30:40.2660585Z DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+2026-12-28T07:30:41.2449257Z DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+2026-12-28T07:30:42.1377016Z DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true
+2026-12-28T07:34:11.8018258Z ##[error]The operation was canceled.
+
