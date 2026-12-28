@@ -1,0 +1,79 @@
+Day39 final full remote verification (UTC log timestamps; local Asia/Shanghai = UTC+8).
+Source: c91e58daafb028c3723999ce736a3a01674989ae
+Application source unchanged from 084f7ab7b74c48a2a16271bea7c4a37d8d1588b4; c91e58d only adjusts the existing CI budget and records the incomplete first run.
+Run: https://github.com/JoeyXXia/trade-java/actions/runs/52249194956
+attempt 1, completed/success, updated_at 2026-12-28T08:12:56Z (16:12:56 Asia/Shanghai).
+checks 161576233310 success; integration 161576735663 success.
+Two full reactors: 17:50 and 16:29; each Trade182/Inventory8/Provider8 real IT (198 total), plus 14 ordinary tests. Zero failures, errors or skips.
+Frontend10 files/33 tests, build3.48s and npm audit high threshold passed. Four moderate findings remain.
+Old inventory500 gradient: round1 RESERVED125/INSUFFICIENT_STOCK372/POOL_TIMEOUT3, round2 RESERVED125/INSUFFICIENT_STOCK375. Both rounds all 125 unique reserved orders released and balances reconciled. The three pool timeouts remain a measured limitation despite green CI; no flash-sale or whole-site capacity claim.
+Initial run52244446114 is separately retained in ci-initial-incomplete.txt, not relabelled as success.
+
+Observed final-run test-lifecycle warnings remain: 28 raw lines match 'Unexpected error occurred in scheduled task', 160 raw lines contain 'No operations allowed after connection closed'. These are matching lines, not unique failures; no remediation is claimed.
+Representative UTC lines:
+2026-12-28T07:42:51.4722587Z 2026-12-28T07:42:51.429Z  WARN [trace=] 5679 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@21689d73 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-28T07:42:52.2729973Z 2026-12-28T07:42:52.223Z  WARN [trace=] 5679 --- [trade-service] [l-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@2a47fb5d (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+
+Checks filtered output:
+2026-12-28T07:36:57.0725137Z [INFO] BUILD SUCCESS
+2026-12-28T07:36:57.0726151Z [INFO] Total time:  33.894 s
+2026-12-28T07:36:59.6516461Z 4 moderate severity vulnerabilities
+2026-12-28T07:37:04.0589193Z  Test Files  10 passed (10)
+2026-12-28T07:37:04.0589736Z       Tests  33 passed (33)
+2026-12-28T07:37:10.1365115Z ✓ built in 3.48s
+2026-12-28T07:37:10.5474370Z 4 moderate severity vulnerabilities
+
+Integration filtered output:
+2026-12-28T07:38:40.9390472Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:38:49.7442709Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:39:33.4786365Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:39:59.9475211Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:40:16.3671234Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:41:43.4722067Z DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+2026-12-28T07:47:26.1044506Z DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+2026-12-28T07:47:26.9803109Z DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+2026-12-28T07:47:27.6737011Z DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+2026-12-28T07:47:28.5474167Z DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+2026-12-28T07:47:29.3159660Z DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+2026-12-28T07:47:30.0211401Z DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+2026-12-28T07:47:39.1559186Z DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+2026-12-28T07:47:40.4722967Z DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+2026-12-28T07:47:41.4066854Z DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+2026-12-28T07:47:42.1420970Z DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+2026-12-28T07:47:43.0215953Z DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+2026-12-28T07:47:43.7750234Z DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true
+2026-12-28T07:47:51.2737032Z [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 78.63 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-28T07:55:07.4776486Z DAY10 concurrency=500 capacity=125 elapsedMs=3029.892 p50Ms=2078.374 p95Ms=2946.823 outcomes={INSUFFICIENT_STOCK=372, POOL_TIMEOUT=3, RESERVED=125}
+2026-12-28T07:55:08.5800403Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-28T07:55:08.6037109Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-28T07:56:21.0660813Z [INFO] Tests run: 182, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:56:21.0721405Z [INFO] BUILD SUCCESS
+2026-12-28T07:56:21.0722392Z [INFO] Total time:  17:50 min
+2026-12-28T07:56:21.0726359Z [INFO] Finished at: 2026-12-28T07:56:21Z
+2026-12-28T07:56:24.1509573Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:56:28.7815997Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:56:49.5974665Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:57:09.0999499Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:57:17.1742211Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T07:58:33.4757056Z DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+2026-12-28T08:03:58.3762995Z DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+2026-12-28T08:03:59.3213419Z DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+2026-12-28T08:04:00.0178986Z DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+2026-12-28T08:04:00.9808933Z DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+2026-12-28T08:04:02.0747721Z DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+2026-12-28T08:04:02.8243965Z DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+2026-12-28T08:04:12.6387816Z DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+2026-12-28T08:04:14.1033000Z DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+2026-12-28T08:04:15.4299105Z DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+2026-12-28T08:04:16.1939704Z DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+2026-12-28T08:04:19.2282058Z DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+2026-12-28T08:04:20.4656443Z DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true
+2026-12-28T08:04:27.1058225Z [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 88.34 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-28T08:11:32.0123810Z DAY10 concurrency=500 capacity=125 elapsedMs=2434.758 p50Ms=1566.685 p95Ms=2343.863 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-28T08:11:33.2135997Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-28T08:11:33.2502918Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-28T08:12:51.7421524Z [INFO] Tests run: 182, Failures: 0, Errors: 0, Skipped: 0
+2026-12-28T08:12:51.7527550Z [INFO] BUILD SUCCESS
+2026-12-28T08:12:51.7528309Z [INFO] Total time:  16:29 min
+2026-12-28T08:12:51.7528544Z [INFO] Finished at: 2026-12-28T08:12:51Z
+
