@@ -1,0 +1,28 @@
+{
+  "encoding": "SHA256 of UTF-8 file bytes with LF newlines",
+  "files": {
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/AdmissionInitialization.java": "93103524635c34fe3a8d5549acb8d6ab4382dacc368236b64a7dbb30af46065a",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleAdmission.java": "0a8882fd221bad51bdc98e8a10ca3b7ba6d7750930d9c4acb503bfb0682c88fc",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleController.java": "a0a678bfd488daba827bc0f456f07f0a8001b45b570e1b57d1cf9e24e23bda18",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleOrderController.java": "fa34d19f36497d7ef12d34203b112f004efa4f197d9e517e2046560d820b485f",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleOrderFactory.java": "2a678c5d35c6565233553f63e3306f77adeaf0228c61e92aa24c76c4ab538910",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleOrderInbox.java": "829c2647c966ce985b41a2f59ce2a228540a79f18f67eb1a7be5de6f396ad8b0",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleOrders.java": "98fad01fed7ab956374d9fa34e9c62bc51db16c04d3effd399ec16da3f33c154",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleOrderWorker.java": "ce61d5479b8a4156f073b1462315c2093073b6a345cf06882a95830978610e48",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleRebuildController.java": "42a6d4b90dffeda9da79331a3d36d6b9c08ea66b761e27c89a0b6458bad0ccfc",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleRebuildStore.java": "3698ee0e2574a5ede7e54777e324bfc93c0deff8ae8ddb4ef9fd0b64f4d71149",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleRecovery.java": "ddbd1d1e6a2bca10d8d1facac7028390d86d79af79169565684dff459514aa0a",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleRecoveryController.java": "60fcbb5358db25153793c8c37eefd54cce021527de7ea68560738068443f5dbd",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleRecoveryStore.java": "9bc97ab5ff388b833714449f9d07949b4c865d143d0020c744efdf5a642bebe4",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleRedis.java": "5dfea051a9fa161fe9e34f9667ce3692caded182225d5a2bb8a528cd81a9f539",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleService.java": "c484c75f4504ce7f3a81a9f86420a3b19ddc062ddc8f9fb630ab03a9373d526b",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleTypes.java": "399fa4b15984f3687f3961f42af8799badf307714677b6b7b8214813bd2c25b7",
+    "backend/trade-service/src/main/resources/db/migration/V26__flash_sale_epoch_rebuild.sql": "55f9ab8a0e60aabd17ab03d4e05529eb1d52888d9fbe55e80f1665b535f1d7c4",
+    "backend/trade-service/src/main/resources/flashsale/admission.lua": "d61641227508bb8634ac2eb88b7c223dc61b6c148e15cd2ebbc4ed35f208eb3c",
+    "backend/trade-service/src/main/resources/flashsale/rebuild.lua": "14cc345595dd7ee4bcac1c19c739b172b58083c44e22fc59c8b63afdb9c42f94",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleAdmissionClusterIT.java": "9609e61fa0bbc71de1cfa4e145545234ddda8f400db6136c6b0ab0e96a8e512f",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleAdmissionIT.java": "edcf09b905686be9b69cc6d4a870367ca4f39325b71020853e56704ef9967c41",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java": "1f2f0d0dd41bdfeae88b12b2203ce55477c30dfcd3ba083e7f21cc5e8e4d3e9a",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/MySqlMigrationIT.java": "b020c93dc07cbf8470d035d8fdc77f1a0d0541bea472980bf642c275842fc3e4"
+  }
+}

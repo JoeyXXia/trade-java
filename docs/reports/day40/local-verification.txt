@@ -1,0 +1,33 @@
+Day40 final local source verification; timezone Asia/Shanghai
+MAVEN_USER_HOME=.tools/maven-user; existing pinned Maven3.9.11/JDK21, no dependency upgrades.
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleRecoveryIT,FlashSaleAdmissionClusterIT,MySqlMigrationIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+Final source: recovery21 + Cluster1 + migration7 =29 real IT, plus14 ordinary tests. Zero failures/errors/skips.
+Earlier related44 real IT pass is pre-paid-queue candidate, not relabelled as the final supplement.
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.464 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.153 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.912 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.694 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+DAY40 CLUSTER sameSlotRebuild=true reconciledZeroNotFull=true oldReleaseFenced=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.122 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+DAY40 LOST_OPEN redisOpenReplyLost=true sqlStillPaused=true originalEpochResume=true
+DAY40 SECOND_LOSS noInitReplay=true missingCheckpointRemainsPaused=true offlineRecoveryRequired=true
+DAY40 PAUSE newAttemptAdmissionCheckoutBlocked=true oldCheckpointNoEvent=true oldLeaseInvalidated=true retirementReceiptConstraint=true
+DAY40 LOST_INSTALL actualRedisCommitReplyLost=true samePlanChecked=true noSecondInstall=true repeatAfterDebitKeepsZero=true
+DAY40 FLUSH realFlushDb=true paidAllocation=1 rebuiltRemaining=1 paidRecoveryQueueCleared=true oldMqOrders=0 oldAdmitReleaseInitFenced=true repeatDoesNotRefill=true
+DAY40 UNSETTLED provider503Paused=true inventory503Paused=true originalCloseAndReleaseRequired=true confirmedFinalRemaining=1
+DAY40 SQL_FAIL redisInstalledBeforeSql=true sqlPauseRetained=true retryOriginalSnapshot=true lateRealMqSealed=true
+DAY40 GUARDS admin401403=true explicitPauseRequired=true allocationMismatchPaused=true
+DAY40 CONCURRENT rebuilders=4 durablePlans=1 installDispatches=1 terminalRetirements=1
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 127.1 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+DAY40 MIGRATION populatedV25ToV26=true preparedPreserved=1 releaseReceiptsPreserved=2 initClaimPreserved=true inventedRetirements=0
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.36 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  04:04 min
+[INFO] Finished at: 2026-12-29T19:46:07+08:00

@@ -114,6 +114,7 @@ class FlashSaleRecoveryIT {
     @Autowired InventoryReservationRelay relay;
     @Autowired FlashSaleRedis redis;
     @Autowired FlashSaleService sales;
+    @Autowired FlashSaleRebuildStore rebuildStore;
     private User admin,buyer,other;
     private long sku;
     record User(long id,String token) {}
@@ -303,6 +304,141 @@ class FlashSaleRecoveryIT {
         System.out.println("DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true");
     }
 
+    @Test void rebuildAfterActualRedisFlushPreservesPaidAllocationAndFencesOldMqAndCommands() throws Exception {
+        String activity=activity(2), paid=ordered(activity);
+        expect(call(buyer,HttpMethod.POST,"/api/orders/"+order(paid)+"/payment",null),200);
+        assertThat(jdbc.queryForObject("SELECT recovery_next_at IS NOT NULL FROM purchase_attempt WHERE id=?",Boolean.class,paid)).isTrue();
+        String queued=intent(other,activity); expect(checkout(other,queued),202); advance(queued);
+        var old=sales.activity(Long.parseLong(activity));
+        try(var c=inspector.connect()) { c.sync().flushdb(); }
+        pause(activity);
+        assertThat(expect(rebuild(activity),200).path("remaining").asInt()).isOne();
+        assertThat(allocated(activity)).isOne(); assertThat(held(paid)).isTrue();
+        assertThat(jdbc.queryForObject("SELECT recovery_next_at IS NULL AND recovery_token IS NULL FROM purchase_attempt WHERE id=?",Boolean.class,paid)).isTrue();
+        assertThat(state(queued)).isEqualTo("RELEASED"); assertThat(held(queued)).isFalse();
+        assertThat(jdbc.queryForObject("SELECT release_decision FROM purchase_attempt WHERE id=?",String.class,queued)).isEqualTo("EPOCH_RETIRED");
+        assertThat(redis.execute("ADMIT",old,queued,Long.toString(other.id())).decision()).isEqualTo("EPOCH_CHANGED");
+        assertThat(redis.execute("RELEASE",old,queued,Long.toString(other.id())).decision()).isEqualTo("EPOCH_CHANGED");
+        assertThat(redis.execute("INIT",old,"","").decision()).isEqualTo("UNAVAILABLE");
+        consume(queued); assertThat(orderCount(other)).isZero(); assertThat(stock()).isOne();
+        String fresh=intent(other,activity); admit(other,fresh); assertThat(redisRemaining(activity)).isEqualTo("0");
+        expect(rebuild(activity),200); assertThat(redisRemaining(activity)).isEqualTo("0");
+        expect(call(buyer,HttpMethod.POST,"/api/flash-sales/"+activity+"/attempts",null),409);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM flash_sale_rebuild_audit WHERE activity_id=? AND completed_at IS NOT NULL",Integer.class,activity)).isOne();
+        System.out.println("DAY40 FLUSH realFlushDb=true paidAllocation=1 rebuiltRemaining=1 paidRecoveryQueueCleared=true oldMqOrders=0 oldAdmitReleaseInitFenced=true repeatDoesNotRefill=true");
+    }
+
+    @Test void unresolvedOrderAndUnknownInventoryKeepRebuildPausedUntilOriginalReleaseReceipt() throws Exception {
+        String activity=activity(1), id=ordered(activity);
+        try(var c=inspector.connect()) { c.sync().del(control(activity),ledger(activity)); }
+        pause(activity); expect(rebuild(activity),409); assertThat(phase(activity)).isEqualTo("PAUSED");
+        assertThat(held(id)).isTrue(); assertThat(allocated(activity)).isOne();
+        jdbc.update("UPDATE trade_order SET created_at=TIMESTAMPADD(MINUTE,-16,NOW(6)) WHERE id=?",order(id));
+        providerGate.down.set(true);
+        try { advance(id); expect(rebuild(activity),409); assertThat(phase(activity)).isEqualTo("PAUSED"); }
+        finally { providerGate.down.set(false); }
+        advance(id); inventoryGate.down.set(true);
+        try { relay.dispatchOne(); expect(rebuild(activity),409); assertThat(stock()).isOne(); }
+        finally { inventoryGate.down.set(false); }
+        settleInventory(); advance(id);
+        assertThat(state(id)).isEqualTo("RELEASING"); assertThat(held(id)).isTrue();
+        expect(rebuild(activity),200); assertThat(state(id)).isEqualTo("RELEASED");
+        assertThat(allocated(activity)).isZero(); assertThat(redisRemaining(activity)).isEqualTo("1"); assertThat(stock()).isZero();
+        System.out.println("DAY40 UNSETTLED provider503Paused=true inventory503Paused=true originalCloseAndReleaseRequired=true confirmedFinalRemaining=1");
+    }
+
+    @Test void lostInstallReplyCanOnlyQueryTheOriginalPlanAndNeverReinstall() throws Exception {
+        String activity=activity(1), id=intent(buyer,activity); admit(buyer,id);
+        pause(activity); proxy.drop.set("INSTALL");
+        expect(rebuild(activity),503); assertThat(proxy.drop.get()).isNull();
+        assertThat(phase(activity)).isEqualTo("INSTALLING"); assertThat(held(id)).isTrue();
+        String target=jdbc.queryForObject("SELECT rebuild_epoch FROM flash_sale_activity WHERE id=?",String.class,activity);
+        try(var c=inspector.connect()) { assertThat(c.sync().hget(control(activity),"gate")).isEqualTo("PAUSED"); }
+        assertThat(expect(rebuild(activity),200).path("epoch").asText()).isEqualTo(target);
+        assertThat(state(id)).isEqualTo("RELEASED"); assertThat(redisRemaining(activity)).isEqualTo("1");
+        String fresh=intent(buyer,activity); admit(buyer,fresh);
+        expect(rebuild(activity),200); assertThat(redisRemaining(activity)).isEqualTo("0");
+        System.out.println("DAY40 LOST_INSTALL actualRedisCommitReplyLost=true samePlanChecked=true noSecondInstall=true repeatAfterDebitKeepsZero=true");
+    }
+
+    @Test void sqlCommitFailureAfterRedisInstallRetainsPauseAndResumesWithoutRefilling() throws Exception {
+        String activity=activity(1), id=intent(buyer,activity); expect(checkout(buyer,id),202); advance(id);
+        pause(activity);
+        jdbc.execute("ALTER TABLE purchase_attempt ADD CONSTRAINT fixture_day40_install CHECK(id<>'"+id+"' OR state<>'RELEASED')");
+        try { expect(rebuild(activity),503); assertThat(phase(activity)).isEqualTo("INSTALLING"); assertThat(held(id)).isTrue(); }
+        finally { jdbc.execute("ALTER TABLE purchase_attempt DROP CHECK fixture_day40_install"); }
+        expect(rebuild(activity),200); assertThat(state(id)).isEqualTo("RELEASED");
+        assertThat(redisRemaining(activity)).isEqualTo("1"); consume(id); assertThat(orderCount(buyer)).isZero();
+        System.out.println("DAY40 SQL_FAIL redisInstalledBeforeSql=true sqlPauseRetained=true retryOriginalSnapshot=true lateRealMqSealed=true");
+    }
+
+    @Test void aMissingInstalledLedgerIsNeverAutomaticallyReinitialized() throws Exception {
+        String activity=activity(1), id=intent(buyer,activity); pause(activity);
+        proxy.drop.set("INSTALL"); expect(rebuild(activity),503);
+        String target=jdbc.queryForObject("SELECT rebuild_epoch FROM flash_sale_activity WHERE id=?",String.class,activity);
+        try(var c=inspector.connect()) { c.sync().del(control(activity),"cf:flash:{"+activity+"}:"+target+":admission"); }
+        expect(rebuild(activity),503); expect(rebuild(activity),503);
+        assertThat(phase(activity)).isEqualTo("INSTALLING"); assertThat(held(id)).isTrue();
+        try(var c=inspector.connect()) { assertThat(c.sync().exists(control(activity),"cf:flash:{"+activity+"}:"+target+":admission")).isZero(); }
+        System.out.println("DAY40 SECOND_LOSS noInitReplay=true missingCheckpointRemainsPaused=true offlineRecoveryRequired=true");
+    }
+
+    @Test void pauseRejectsNewCheckpointsAndInvalidatesOldRecoveryOwners() throws Exception {
+        String activity=activity(1), id=intent(buyer,activity); expect(checkout(buyer,id),202);
+        var claim=store.claim(UUID.fromString(id)); assertThat(claim).isNotNull();
+        pause(activity);
+        expect(call(other,HttpMethod.POST,"/api/flash-sales/"+activity+"/attempts",null),409);
+        expect(call(buyer,HttpMethod.POST,"/api/flash-sale-attempts/"+id+"/admission",null),409);
+        expect(checkout(buyer,id),409);
+        assertThatThrownBy(()->store.checkpoint(claim)).isInstanceOfSatisfying(
+                dev.commerceflow.trade.catalog.CatalogTypes.Conflict.class,e->assertThat(e.code).isEqualTo("FLASH_SALE_PAUSED"));
+        assertThat(events(id)).isZero(); expect(rebuild(activity),200);
+        assertThat(store.checkpoint(claim)).isFalse(); assertThat(store.finish(claim,"RETURNED")).isFalse();
+        assertThat(state(id)).isEqualTo("RELEASED");
+        assertThatThrownBy(()->jdbc.update("UPDATE purchase_attempt SET retired_by_epoch=NULL WHERE id=?",id)).hasMessageContaining("ck_attempt_retirement");
+        System.out.println("DAY40 PAUSE newAttemptAdmissionCheckoutBlocked=true oldCheckpointNoEvent=true oldLeaseInvalidated=true retirementReceiptConstraint=true");
+    }
+
+    @Test void rebuildRequiresAdminPauseAndConsistentSqlAllocation() throws Exception {
+        String activity=activity(1); String path="/api/admin/flash-sales/"+activity+"/admission-rebuild";
+        expect(call(null,HttpMethod.POST,path+"/pause",null),401); expect(call(buyer,HttpMethod.POST,path+"/pause",null),403);
+        expect(call(null,HttpMethod.POST,path,null),401); expect(call(buyer,HttpMethod.POST,path,null),403);
+        expect(rebuild(activity),409); pause(activity);
+        jdbc.update("UPDATE flash_sale_activity SET allocated_quantity=1 WHERE id=?",activity);
+        expect(rebuild(activity),409); assertThat(phase(activity)).isEqualTo("PAUSED");
+        jdbc.update("UPDATE flash_sale_activity SET allocated_quantity=0 WHERE id=?",activity);
+        expect(rebuild(activity),200);
+        System.out.println("DAY40 GUARDS admin401403=true explicitPauseRequired=true allocationMismatchPaused=true");
+    }
+
+    @Test void lostOpenReplyLeavesSqlPausedUntilTheSameInstalledEpochIsConfirmed() throws Exception {
+        String activity=activity(1), id=intent(buyer,activity); pause(activity); proxy.drop.set("OPEN");
+        expect(rebuild(activity),503); assertThat(proxy.drop.get()).isNull();
+        assertThat(phase(activity)).isEqualTo("INSTALLED"); assertThat(state(id)).isEqualTo("RELEASED");
+        expect(call(other,HttpMethod.POST,"/api/flash-sales/"+activity+"/attempts",null),409);
+        expect(rebuild(activity),200); assertThat(phase(activity)).isEqualTo("OPEN");
+        assertThat(redisRemaining(activity)).isEqualTo("1");
+        System.out.println("DAY40 LOST_OPEN redisOpenReplyLost=true sqlStillPaused=true originalEpochResume=true");
+    }
+
+    @Test void concurrentRebuildersDispatchOnlyOneInstallForTheDurableSnapshot() throws Exception {
+        String activity=activity(1), id=intent(buyer,activity); pause(activity);
+        int before=proxy.installs.get(); var barrier=new CyclicBarrier(4);
+        try(var pool=Executors.newFixedThreadPool(4)) {
+            var tasks=new ArrayList<Future<Integer>>();
+            for(int i=0;i<4;i++) tasks.add(pool.submit(()->{barrier.await(10,TimeUnit.SECONDS);return rebuild(activity).getStatusCode().value();}));
+            for(var task:tasks) assertThat(task.get(20,TimeUnit.SECONDS)).isIn(200,503);
+        }
+        expect(rebuild(activity),200); assertThat(proxy.installs.get()-before).isOne();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM flash_sale_rebuild_audit WHERE activity_id=?",Integer.class,activity)).isOne();
+        assertThat(state(id)).isEqualTo("RELEASED"); assertThat(redisRemaining(activity)).isEqualTo("1");
+        System.out.println("DAY40 CONCURRENT rebuilders=4 durablePlans=1 installDispatches=1 terminalRetirements=1");
+    }
+
+    private String phase(String activity) { return jdbc.queryForObject("SELECT admission_phase FROM flash_sale_activity WHERE id=?",String.class,activity); }
+    private void pause(String activity) throws Exception { expect(call(admin,HttpMethod.POST,"/api/admin/flash-sales/"+activity+"/admission-rebuild/pause",null),200); }
+    private ResponseEntity<String> rebuild(String activity) { return call(admin,HttpMethod.POST,"/api/admin/flash-sales/"+activity+"/admission-rebuild",null); }
+
     private static String value(String key) { return String.valueOf(SETTINGS.get(key).get()); }
     private String activity(int total) throws Exception {
         String id=expect(call(admin,HttpMethod.POST,"/api/admin/flash-sales",Map.of("title","fixture","skuId",Long.toString(sku),"salePriceCents","1200",
@@ -378,6 +514,7 @@ class FlashSaleRecoveryIT {
         final ServerSocket server=new ServerSocket(0,50,InetAddress.getLoopbackAddress());
         final ExecutorService threads=Executors.newVirtualThreadPerTaskExecutor();
         final AtomicReference<String> drop=new AtomicReference<>();
+        final AtomicInteger installs=new AtomicInteger();
         volatile String holdAttempt; volatile CountDownLatch held=new CountDownLatch(1),release=new CountDownLatch(1);
         RedisProxy(String host,int port) throws IOException {
             threads.submit(()->{
@@ -391,6 +528,7 @@ class FlashSaleRecoveryIT {
                     byte[] request=frame(client.getInputStream()); upstream.getOutputStream().write(request); upstream.getOutputStream().flush();
                     byte[] response=frame(upstream.getInputStream()); String command=new String(request,StandardCharsets.UTF_8);
                     if(command.contains("\r\nEVAL\r\n")) {
+                        if(command.contains("\r\nINSTALL\r\n")) installs.incrementAndGet();
                         String id=holdAttempt;
                         if(id!=null && command.contains("\r\nADMIT\r\n") && command.contains("\r\n"+id+"\r\n")) {
                             held.countDown(); release.await(30,TimeUnit.SECONDS); return;

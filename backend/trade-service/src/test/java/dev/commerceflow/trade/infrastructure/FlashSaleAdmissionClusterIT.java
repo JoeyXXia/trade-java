@@ -68,6 +68,21 @@ class FlashSaleAdmissionClusterIT {
                     "ADMIT", config[0], config[1], config[2], config[3], attempt, "9007199254740993");
             assertThat(sealed).containsExactly("RETURNED", "1");
             System.out.println("DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true");
+            String nextEpoch=UUID.randomUUID().toString();
+            String[] rebuiltKeys={keys[0],"cf:flash:{9007199254740993}:"+nextEpoch+":admission"};
+            assertThat(SlotHash.getSlot(rebuiltKeys[0])).isEqualTo(SlotHash.getSlot(rebuiltKeys[1]));
+            String rebuild=new ClassPathResource("flashsale/rebuild.lua").getContentAsString(StandardCharsets.UTF_8);
+            List<String> installed=commands.eval(rebuild,ScriptOutputType.MULTI,rebuiltKeys,
+                    "INSTALL",epoch,nextEpoch,config[1],config[2],config[3],"0");
+            assertThat(installed).containsExactly("READY","0");
+            List<String> opened=commands.eval(rebuild,ScriptOutputType.MULTI,rebuiltKeys,
+                    "OPEN",epoch,nextEpoch,config[1],config[2],config[3],"0");
+            assertThat(opened).containsExactly("READY","0");
+            List<String> delayed=commands.eval(script,ScriptOutputType.MULTI,keys,
+                    "RELEASE",config[0],config[1],config[2],config[3],attempt,"9007199254740993");
+            assertThat(delayed).containsExactly("EPOCH_CHANGED","-1");
+            assertThat(commands.hget(rebuiltKeys[1],"remaining")).isEqualTo("0");
+            System.out.println("DAY40 CLUSTER sameSlotRebuild=true reconciledZeroNotFull=true oldReleaseFenced=true");
             assertThatThrownBy(() -> commands.eval(script, ScriptOutputType.MULTI,
                     new String[]{keys[0], "cf:flash:{other}:admission"}, "LOOKUP", config[0], config[1], config[2], config[3], attempt, "1"))
                     .hasMessageContaining("CROSSSLOT");

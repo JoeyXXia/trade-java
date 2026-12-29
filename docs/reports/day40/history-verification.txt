@@ -1,0 +1,8 @@
+Day40 pre-publication read verification via connected GitHub API,2026-12-29.
+main=0cf92d294ae3aa034054c4f42f3d8aed933a96f4; same as local base.
+Day39 final document CI52254985249 completed/success; distinct from source CI52249194956.
+refs/tags/v0.2 object=f3ba960d6bf33d429173a84f54df9044034213bb target=8fab2bde86b0ce7e1b151e4cf60711ed2e4fbe84
+refs/tags/v0.3 object=4f9a348ae7e25d1ed98a963d834c402c00384f71 target=b27f29695d4801cff45988ad501fa75618ff2370
+refs/tags/v0.4 object=5be735ac614956738c152f264bc574dff7f1c1ad target=9ab815329dee6e37f22d877d90efc8407c47812a
+refs/tags/v0.5 object=e73167509efebf651592a7dce69b548f7f924b3f target=5ef3c1bf495474120702dfa1f2f7b8df52b2cc21
+Each annotated tag object and its target were fetched from GitHub and matched the local historical references. No tag updates, no v0.1 tag creation.

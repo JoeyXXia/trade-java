@@ -99,6 +99,45 @@ class MySqlMigrationIT {
     }
 
     @Test
+    void v26PreservesV25PreparedAndReleasedReceiptsWithoutInventingRetirement() throws SQLException {
+        Flyway.configure().dataSource(url(schema),"root",MYSQL.getPassword())
+                .locations("classpath:db/migration").target("25").cleanDisabled(true).load().migrate();
+        try(var connection=rootConnection(schema);var statement=connection.createStatement()) {
+            insertFixture(connection,"day40-upgrade");
+            statement.executeUpdate("INSERT INTO catalog_product(id,title,description,created_by,updated_by) VALUES(1,'fixture','fixture',1,1)");
+            statement.executeUpdate("INSERT INTO catalog_sku(id,product_id,sku_code,name,price_cents,created_by,updated_by) VALUES(1,1,'fixture','fixture',1200,1,1)");
+            statement.executeUpdate("""
+                    INSERT INTO flash_sale_activity(id,title,sku_id,sale_price_cents,total_quantity,starts_at,ends_at,epoch,created_by,redis_initialization_started)
+                    VALUES(1,'fixture',1,1200,2,NOW(6),TIMESTAMPADD(HOUR,1,NOW(6)),'00000000-0000-0000-0000-000000000001',1,TRUE)
+                    """);
+            statement.executeUpdate("""
+                    INSERT INTO purchase_attempt(id,activity_id,buyer_id,epoch,sale_price_cents,state,receiver,address)
+                    VALUES('00000000-0000-0000-0000-000000000002',1,1,'00000000-0000-0000-0000-000000000001',1200,'PREPARED','fixture','fixture')
+                    """);
+            for(String decision:new String[]{"RETURNED","CANCELED"}) {
+                try(var insert=connection.prepareStatement("""
+                        INSERT INTO purchase_attempt(id,activity_id,buyer_id,epoch,sale_price_cents,state,qualification_held,
+                            failure_code,release_decision,released_at,recovery_next_at)
+                        VALUES(?,1,1,'00000000-0000-0000-0000-000000000001',1200,'RELEASED',FALSE,'FIXTURE',?,NOW(6),NULL)
+                        """)) {
+                    insert.setString(1,UUID.randomUUID().toString());insert.setString(2,decision);insert.executeUpdate();
+                }
+            }
+        }
+        var flyway=Flyway.configure().dataSource(url(schema),"root",MYSQL.getPassword())
+                .locations("classpath:db/migration").target("26").cleanDisabled(true).load();
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(1);
+        try(var connection=rootConnection(schema)) {
+            assertThat(count(connection,"SELECT COUNT(*) FROM purchase_attempt WHERE state='PREPARED' AND qualification_held=TRUE")).isEqualTo(1);
+            assertThat(count(connection,"SELECT COUNT(*) FROM purchase_attempt WHERE state='RELEASED' AND release_decision IN('RETURNED','CANCELED') AND retired_by_epoch IS NULL")).isEqualTo(2);
+            assertThat(count(connection,"SELECT COUNT(*) FROM flash_sale_activity WHERE admission_phase='OPEN' AND redis_initialization_started=TRUE AND rebuild_epoch IS NULL")).isEqualTo(1);
+            assertThat(count(connection,"SELECT COUNT(*) FROM flash_sale_rebuild_audit")).isZero();
+        }
+        assertThat(flyway.migrate().migrationsExecuted).isZero();
+        System.out.println("DAY40 MIGRATION populatedV25ToV26=true preparedPreserved=1 releaseReceiptsPreserved=2 initClaimPreserved=true inventedRetirements=0");
+    }
+
+    @Test
     void changedMigrationIsRejectedWithoutApplyingTheChangedSql() throws Exception {
         var flyway = migrations(schema, "root", MYSQL.getPassword());
         flyway.migrate();

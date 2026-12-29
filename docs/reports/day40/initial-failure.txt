@@ -1,0 +1,35 @@
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.534 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.576 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.63 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.769 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.659 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.79 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 71.96 s -- in dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT
+DAY40 LOST_OPEN redisOpenReplyLost=true sqlStillPaused=true originalEpochResume=true
+DAY40 SECOND_LOSS noInitReplay=true missingCheckpointRemainsPaused=true offlineRecoveryRequired=true
+DAY40 PAUSE newAttemptAdmissionCheckoutBlocked=true oldCheckpointNoEvent=true oldLeaseInvalidated=true retirementReceiptConstraint=true
+DAY40 LOST_INSTALL actualRedisCommitReplyLost=true samePlanChecked=true noSecondInstall=true repeatAfterDebitKeepsZero=true
+DAY40 UNSETTLED provider503Paused=true inventory503Paused=true originalCloseAndReleaseRequired=true confirmedFinalRemaining=1
+DAY40 GUARDS admin401403=true explicitPauseRequired=true allocationMismatchPaused=true
+DAY40 CONCURRENT rebuilders=4 durablePlans=1 installDispatches=1 terminalRetirements=1
+[ERROR] Tests run: 21, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 113.2 s <<< FAILURE! -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+expected: "EPOCH_CHANGED"
+ but was: "UNAVAILABLE"
+expected: 500
+ but was: 503
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.60 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+[ERROR]   FlashSaleRecoveryIT.rebuildAfterActualRedisFlushPreservesPaidAllocationAndFencesOldMqAndCommands:318
+expected: "EPOCH_CHANGED"
+ but was: "UNAVAILABLE"
+[ERROR]   FlashSaleRecoveryIT.sqlCommitFailureAfterRedisInstallRetainsPauseAndResumesWithoutRefilling:366->expect:480 [HTTP DEPENDENCY_UNAVAILABLE]
+expected: 500
+ but was: 503
+[ERROR] Tests run: 43, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Total time:  05:46 min
+[INFO] Finished at: 2026-12-29T14:07:31+08:00
