@@ -12,6 +12,9 @@ if op == 'INIT' and ct == 'none' and st == 'none' then
     redis.call('HSET', KEYS[2], 'epoch', epoch, 'remaining', ARGV[3])
     return {'READY', ARGV[3]}
 end
+-- Fence the old epoch even when its old ledger was lost entirely.
+if (op == 'ADMIT' or op == 'RELEASE' or op == 'LOOKUP')
+    and ct == 'hash' and redis.call('HGET', KEYS[1], 'epoch') ~= epoch then return {'EPOCH_CHANGED', '-1'} end
 if ct ~= 'hash' or st ~= 'hash' then return {'UNAVAILABLE', '-1'} end
 if redis.call('HGET', KEYS[1], 'epoch') ~= epoch or redis.call('HGET', KEYS[2], 'epoch') ~= epoch then
     return {'EPOCH_CHANGED', '-1'}
@@ -28,6 +31,9 @@ if not remaining or remaining < 0 or remaining > total or remaining ~= math.floo
 end
 if op == 'INIT' or op == 'STATUS' then return {'READY', tostring(remaining)} end
 if op ~= 'ADMIT' and op ~= 'LOOKUP' and op ~= 'RELEASE' then return {'UNAVAILABLE', '-1'} end
+if op == 'ADMIT' and (redis.call('HGET',KEYS[1],'gate') or 'OPEN') ~= 'OPEN' then
+    return {'UNAVAILABLE','-1'}
+end
 local attempt, buyer = ARGV[6], ARGV[7]
 if not attempt or not buyer then return {'UNAVAILABLE', '-1'} end
 local field = 'attempt:' .. attempt
