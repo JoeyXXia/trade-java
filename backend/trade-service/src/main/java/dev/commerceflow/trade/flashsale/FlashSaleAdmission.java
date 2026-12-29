@@ -27,6 +27,7 @@ public class FlashSaleAdmission {
     @PostMapping("/api/admin/flash-sales/{id}/admission-initialization")
     @PreAuthorize("hasRole('ADMIN')")
     public View initialize(@PathVariable long id) {
+        sales.requireAdmissionOpen(id);
         var activity = sales.activity(id);
         boolean first = initialization.claim(activity.id(), activity.epoch());
         return view(null, activity, redis.execute(first ? "INIT" : "STATUS", activity, "", ""));
@@ -46,6 +47,7 @@ public class FlashSaleAdmission {
         var attempt = sales.attempt(id);
         var activity = sales.activity(Long.parseLong(attempt.activityId()));
         if (!attempt.epoch().equals(activity.epoch())) throw new Conflict("FLASH_SALE_EPOCH_CHANGED");
+        if ("ADMIT".equals(operation)) sales.requireAdmissionOpen(Long.parseLong(activity.id()));
         return view(attempt.id(), activity, redis.execute(operation, activity, attempt.id(),
                 Long.toString(FlashSaleService.actor())));
     }

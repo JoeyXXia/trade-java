@@ -72,6 +72,8 @@ public class FlashSaleOrderInbox {
             return; // A late delivery cannot resurrect an SQL-sealed intent.
         }
         if(!"QUEUED".equals(attempt.get("state"))) throw new IllegalStateException("Attempt not queued");
+        // Pause is a retryable handoff stop, never a business rejection or an acknowledged lost order.
+        FlashSaleRebuildStore.requireOpen(jdbc,((Number)identity.get("activity_id")).longValue());
         if(rejection!=null) {
             jdbc.update("UPDATE purchase_attempt SET state='REJECTED',failure_code=? WHERE id=?",rejection,id);
         } else {

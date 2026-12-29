@@ -41,6 +41,7 @@ public class FlashSaleOrders {
         Long activity=jdbc.queryForList("SELECT activity_id FROM purchase_attempt WHERE id=? AND buyer_id=?",Long.class,id.toString(),buyer)
                 .stream().findFirst().orElseThrow(Missing::new);
         String current=jdbc.queryForObject("SELECT epoch FROM flash_sale_activity WHERE id=? FOR SHARE",String.class,activity);
+        FlashSaleRebuildStore.requireOpen(jdbc,activity);
         var row=jdbc.queryForMap("SELECT * FROM purchase_attempt WHERE id=? AND buyer_id=? FOR UPDATE",id.toString(),buyer);
         if(!Objects.equals(epoch,current) || !Objects.equals(epoch,row.get("epoch"))) throw new Conflict("FLASH_SALE_EPOCH_CHANGED");
         if(!"PENDING_ADMISSION".equals(row.get("state")) && !"PREPARED".equals(row.get("state"))) {
@@ -58,6 +59,8 @@ public class FlashSaleOrders {
     void enqueue(String id,String epoch,Shipping normalized) {
         if(!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive())
             throw new IllegalStateException("Order handoff requires its SQL transaction");
+        long activity=jdbc.queryForObject("SELECT activity_id FROM purchase_attempt WHERE id=?",Long.class,id);
+        FlashSaleRebuildStore.requireOpen(jdbc,activity);
         String event=UUID.randomUUID().toString();
         String payload;
         try { payload=json.writeValueAsString(Map.of("eventId",event,"schemaVersion",1,"eventType","FLASH_SALE_ORDER_REQUESTED",

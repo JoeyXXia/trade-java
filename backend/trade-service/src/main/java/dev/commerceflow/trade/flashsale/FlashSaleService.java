@@ -35,6 +35,7 @@ public class FlashSaleService {
         this.jdbc = jdbc;
         this.catalog = catalog;
         jdbc.queryForList("SELECT id,epoch FROM flash_sale_activity LIMIT 0");
+        jdbc.queryForList("SELECT admission_phase FROM flash_sale_activity LIMIT 0");
         jdbc.queryForList("SELECT id,active_buyer_id FROM purchase_attempt LIMIT 0");
     }
 
@@ -101,6 +102,7 @@ public class FlashSaleService {
             throw new Missing();
         }
         var activity = activity(activityId, true);
+        FlashSaleRebuildStore.requireOpen(jdbc,activityId);
         var existing = active(activityId, buyer);
         if (!existing.isEmpty()) {
             return sameEpoch(existing.getFirst(), activity);
@@ -163,4 +165,7 @@ public class FlashSaleService {
         var authentication = (JwtAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
         return Long.parseLong(authentication.getToken().getSubject());
     }
+
+    @Transactional(readOnly=true)
+    public void requireAdmissionOpen(long activity) { FlashSaleRebuildStore.requireOpen(jdbc,activity); }
 }

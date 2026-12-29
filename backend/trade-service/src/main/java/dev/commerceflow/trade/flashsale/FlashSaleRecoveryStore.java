@@ -32,6 +32,7 @@ public class FlashSaleRecoveryStore {
         var identities=jdbc.queryForList("SELECT activity_id FROM purchase_attempt WHERE id=? AND buyer_id=?",Long.class,id.toString(),buyer);
         if(identities.isEmpty()) throw new Missing();
         String epoch=jdbc.queryForObject("SELECT epoch FROM flash_sale_activity WHERE id=? FOR SHARE",String.class,identities.getFirst());
+        FlashSaleRebuildStore.requireOpen(jdbc,identities.getFirst());
         var row=jdbc.queryForMap("SELECT state,epoch,receiver,address FROM purchase_attempt WHERE id=? FOR UPDATE",id.toString());
         if(!Objects.equals(epoch,row.get("epoch"))) throw new Conflict("FLASH_SALE_EPOCH_CHANGED");
         if(row.get("receiver")!=null && (!shipping.receiver().equals(row.get("receiver")) || !shipping.address().equals(row.get("address"))))
@@ -70,6 +71,8 @@ public class FlashSaleRecoveryStore {
     private Map<String,Object> lock(Claim claim) {
         jdbc.queryForList("SELECT id FROM app_user WHERE id=? FOR UPDATE",Long.class,claim.buyer());
         String epoch=jdbc.queryForObject("SELECT epoch FROM flash_sale_activity WHERE id=? FOR UPDATE",String.class,claim.activity());
+        String phase=jdbc.queryForObject("SELECT admission_phase FROM flash_sale_activity WHERE id=?",String.class,claim.activity());
+        if(Set.of("INSTALLING","INSTALLED").contains(phase)) return null;
         var rows=jdbc.queryForList("SELECT * FROM purchase_attempt WHERE id=? AND recovery_token=? AND recovery_until>NOW(6) FOR UPDATE",claim.id(),claim.token());
         if(rows.isEmpty()) return null;
         var row=rows.getFirst();

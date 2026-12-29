@@ -19,7 +19,7 @@ public class AdmissionInitialization {
     public boolean claim(String activity, String epoch) {
         return jdbc.update("""
                 UPDATE flash_sale_activity SET redis_initialization_started=TRUE
-                WHERE id=? AND epoch=? AND redis_initialization_started=FALSE
+                WHERE id=? AND epoch=? AND redis_initialization_started=FALSE AND admission_phase='OPEN'
                 """, activity, epoch) == 1;
     }
 }
