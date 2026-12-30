@@ -1,0 +1,88 @@
+{
+  "source": "462d951db2d487d4a18a0b60b7d40c486913c043",
+  "run": 52704107505,
+  "attempt": 1,
+  "updated_at": "2026-12-30T08:16:49Z",
+  "rounds": [
+    {
+      "round": 1,
+      "real_it": 212,
+      "ordinary": 14,
+      "classes": 38,
+      "load": [
+        {
+          "callers": 100,
+          "accepted": 10,
+          "expectedRejected": 90,
+          "httpErrors": 0,
+          "observationMs": 30461.515172,
+          "confirmedOrders": 4,
+          "released": 6,
+          "unresolved": 0
+        },
+        {
+          "callers": 200,
+          "accepted": 10,
+          "expectedRejected": 190,
+          "httpErrors": 0,
+          "observationMs": 30465.794594,
+          "confirmedOrders": 4,
+          "released": 6,
+          "unresolved": 0
+        },
+        {
+          "callers": 500,
+          "accepted": 18,
+          "expectedRejected": 482,
+          "httpErrors": 0,
+          "observationMs": 30910.398957,
+          "confirmedOrders": 4,
+          "released": 14,
+          "unresolved": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "real_it": 212,
+      "ordinary": 14,
+      "classes": 38,
+      "load": [
+        {
+          "callers": 100,
+          "accepted": 6,
+          "expectedRejected": 94,
+          "httpErrors": 0,
+          "observationMs": 30549.645752,
+          "confirmedOrders": 4,
+          "released": 2,
+          "unresolved": 0
+        },
+        {
+          "callers": 200,
+          "accepted": 8,
+          "expectedRejected": 192,
+          "httpErrors": 0,
+          "observationMs": 30632.768053,
+          "confirmedOrders": 4,
+          "released": 4,
+          "unresolved": 0
+        },
+        {
+          "callers": 500,
+          "accepted": 16,
+          "expectedRejected": 484,
+          "httpErrors": 0,
+          "observationMs": 30872.612885,
+          "confirmedOrders": 4,
+          "released": 12,
+          "unresolved": 0
+        }
+      ]
+    }
+  ],
+  "warnings": {
+    "scheduled_error_matching_lines": 38,
+    "closed_connection_matching_lines": 166
+  }
+}

@@ -1,0 +1,60 @@
+Day41 final remote verification;recorded 2026-12-30T20:10:52.478923+08:00.
+Source 462d951db2d487d4a18a0b60b7d40c486913c043;run52704107505 attempt1 completed/success.
+https://github.com/JoeyXXia/trade-java/actions/runs/52704107505
+created_at 2026-12-30T07:34:34Z;updated_at 2026-12-30T08:16:49Z (UTC).
+Two full reactors,each212 real IT+14 ordinary;zero failures/errors/skips,class-level counts checked.
+Day41 raw rounds are preserved independently in ci-round-1 and ci-round-2;not replaced by local results.
+Raw warning matching lines:{"scheduled_error_matching_lines": 38, "closed_connection_matching_lines": 166};not distinct incidents,no fix claimed.
+Old inventory pressure outcomes below remain measured limitations even if CI is green.
+No production capacity/SLA or unique root-cause conclusion from small-quota loopback data.
+
+Checks excerpts:
+2026-12-30T07:35:50.6827435Z [INFO] BUILD SUCCESS
+2026-12-30T07:35:50.6829187Z [INFO] Total time:  45.280 s
+2026-12-30T07:35:55.2855272Z 4 moderate severity vulnerabilities
+2026-12-30T07:36:03.1833585Z  Test Files  10 passed (10)
+2026-12-30T07:36:03.1834685Z       Tests  33 passed (33)
+2026-12-30T07:36:12.5676916Z ✓ built in 5.34s
+2026-12-30T07:36:13.0842006Z 4 moderate severity vulnerabilities
+
+Integration excerpts(UTC timestamps):
+2026-12-30T07:45:59.5474652Z [INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 83.20 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-30T07:53:03.0783866Z DAY41 LOAD callers=100 accepted=10 confirmed=4 rejected=90 errors=0 unresolved=0
+2026-12-30T07:53:34.0035123Z DAY41 LOAD callers=200 accepted=10 confirmed=4 rejected=190 errors=0 unresolved=0
+2026-12-30T07:54:05.5820919Z DAY41 LOAD callers=500 accepted=18 confirmed=4 rejected=482 errors=0 unresolved=0
+2026-12-30T07:54:07.4231217Z DAY41 BACKLOG initial=23 concurrentNew=20 inserted=1 cap=24 sameBuyerOriginal=true afterOneOrderNewSlot=true
+2026-12-30T07:54:07.5562664Z DAY41 GATE busy429BeforeMutation=true retryAfter=1 anonymousAndBadJwt401=true beforeAccountLookup=true disabled401WhenAvailable=true reads200=true permitsReturned=true
+2026-12-30T07:54:07.7897617Z DAY41 DB_FAIL realConstraintFailure=true noIntentCommitted=true permitsReturned=true originalBuyerRetry=true
+2026-12-30T07:55:49.2438016Z DAY10 concurrency=100 capacity=25 elapsedMs=543.422 p50Ms=396.442 p95Ms=526.138 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}
+2026-12-30T07:55:49.4324515Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}
+2026-12-30T07:55:49.4325928Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true
+2026-12-30T07:55:50.8451927Z DAY10 concurrency=200 capacity=50 elapsedMs=1015.668 p50Ms=635.661 p95Ms=984.614 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}
+2026-12-30T07:55:51.2366644Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}
+2026-12-30T07:55:51.2393926Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true
+2026-12-30T07:55:54.6481874Z DAY10 concurrency=500 capacity=125 elapsedMs=3023.776 p50Ms=2411.030 p95Ms=3000.312 outcomes={INSUFFICIENT_STOCK=343, POOL_TIMEOUT=32, RESERVED=125}
+2026-12-30T07:55:55.9156835Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-30T07:55:55.9157349Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-30T07:57:08.1972949Z [INFO] Tests run: 196, Failures: 0, Errors: 0, Skipped: 0
+2026-12-30T07:57:08.2070761Z [INFO] BUILD SUCCESS
+2026-12-30T07:57:08.2071682Z [INFO] Total time:  19:40 min
+2026-12-30T07:57:08.2071990Z [INFO] Finished at: 2026-12-30T07:57:08Z
+2026-12-30T08:04:48.8497316Z [INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 87.17 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-30T08:12:21.8538566Z DAY41 LOAD callers=100 accepted=6 confirmed=4 rejected=94 errors=0 unresolved=0
+2026-12-30T08:12:53.1810402Z DAY41 LOAD callers=200 accepted=8 confirmed=4 rejected=192 errors=0 unresolved=0
+2026-12-30T08:13:25.4247872Z DAY41 LOAD callers=500 accepted=16 confirmed=4 rejected=484 errors=0 unresolved=0
+2026-12-30T08:13:27.4996168Z DAY41 BACKLOG initial=23 concurrentNew=20 inserted=1 cap=24 sameBuyerOriginal=true afterOneOrderNewSlot=true
+2026-12-30T08:13:27.6327222Z DAY41 GATE busy429BeforeMutation=true retryAfter=1 anonymousAndBadJwt401=true beforeAccountLookup=true disabled401WhenAvailable=true reads200=true permitsReturned=true
+2026-12-30T08:13:27.8614772Z DAY41 DB_FAIL realConstraintFailure=true noIntentCommitted=true permitsReturned=true originalBuyerRetry=true
+2026-12-30T08:15:17.5235064Z DAY10 concurrency=100 capacity=25 elapsedMs=1270.209 p50Ms=1113.163 p95Ms=1252.778 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}
+2026-12-30T08:15:18.4973623Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}
+2026-12-30T08:15:18.4974376Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true
+2026-12-30T08:15:19.8256125Z DAY10 concurrency=200 capacity=50 elapsedMs=887.648 p50Ms=575.645 p95Ms=852.547 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}
+2026-12-30T08:15:20.6261359Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}
+2026-12-30T08:15:20.6262126Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true
+2026-12-30T08:15:23.7303378Z DAY10 concurrency=500 capacity=125 elapsedMs=2597.773 p50Ms=1657.244 p95Ms=2504.691 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-30T08:15:25.3318257Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-30T08:15:25.3693251Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-30T08:16:45.5971167Z [INFO] Tests run: 196, Failures: 0, Errors: 0, Skipped: 0
+2026-12-30T08:16:45.6037242Z [INFO] BUILD SUCCESS
+2026-12-30T08:16:45.6038420Z [INFO] Total time:  19:36 min
+2026-12-30T08:16:45.6038934Z [INFO] Finished at: 2026-12-30T08:16:45Z
