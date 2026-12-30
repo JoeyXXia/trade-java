@@ -1,0 +1,75 @@
+Day40 final remote verification; recorded 2026-12-30 Asia/Shanghai.
+Source404fdbabaa4b1187e447c6a8188d6888e62e2010; run52514465095 attempt1 completed/success.
+https://github.com/JoeyXXia/trade-java/actions/runs/52514465095
+created_at2026-12-29T11:50:42Z; updated_at2026-12-29T12:29:48Z (20:29:48 Asia/Shanghai).
+checks162468064890 success; integration162468810795 success.
+Two full reactors19:03 and17:29; each Trade192/Inventory8/Provider8 real IT(208) +14 ordinary. Every class has0 failures/errors/skips.
+New recovery21 cases94.69/90.90s; migration7 includes populated V25-toV26 upgrade; real standalone Redis/MQ/Inventory/provider.
+Frontend10 files33 tests,build5.98s,high audit threshold passed;4 moderate findings retained.
+Old inventory500 gradient round1 RESERVED125/INSUFFICIENT_STOCK208/POOL_TIMEOUT167; round2 RESERVED92/INSUFFICIENT_STOCK22/POOL_TIMEOUT386. Round2 at200: RESERVED50/INSUFFICIENT_STOCK114/POOL_TIMEOUT36. Both500 rounds all successful unique reservations(125/92) released and balances reconciled. These failures are measured limits, not erased by green CI. No Day40 flash-sale capacity/SLA test or cause attribution.
+Raw matching warning lines: scheduled task error=31; closed connection=160. Counts are raw lines,not distinct incidents; no fix claimed.
+
+Checks excerpts (ANSI removed):
+2026-12-29T11:51:41.1755649Z [INFO] BUILD SUCCESS
+2026-12-29T11:51:41.1757574Z [INFO] Total time:  40.391 s
+2026-12-29T11:51:45.9891490Z 4 moderate severity vulnerabilities
+2026-12-29T11:51:53.3075651Z  Test Files  10 passed (10)
+2026-12-29T11:51:53.3076932Z       Tests  33 passed (33)
+2026-12-29T11:52:03.5938646Z ✓ built in 5.98s
+2026-12-29T11:52:04.2478566Z 4 moderate severity vulnerabilities
+
+Integration excerpts (UTC timestamps):
+2026-12-29T11:54:15.3504982Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T11:54:43.5905115Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T11:56:29.9091538Z DAY40 CLUSTER sameSlotRebuild=true reconciledZeroNotFull=true oldReleaseFenced=true
+2026-12-29T12:02:00.5429205Z DAY40 LOST_OPEN redisOpenReplyLost=true sqlStillPaused=true originalEpochResume=true
+2026-12-29T12:02:02.9980873Z DAY40 SECOND_LOSS noInitReplay=true missingCheckpointRemainsPaused=true offlineRecoveryRequired=true
+2026-12-29T12:02:04.1467333Z DAY40 PAUSE newAttemptAdmissionCheckoutBlocked=true oldCheckpointNoEvent=true oldLeaseInvalidated=true retirementReceiptConstraint=true
+2026-12-29T12:02:06.1795955Z DAY40 LOST_INSTALL actualRedisCommitReplyLost=true samePlanChecked=true noSecondInstall=true repeatAfterDebitKeepsZero=true
+2026-12-29T12:02:07.9237659Z DAY40 FLUSH realFlushDb=true paidAllocation=1 rebuiltRemaining=1 paidRecoveryQueueCleared=true oldMqOrders=0 oldAdmitReleaseInitFenced=true repeatDoesNotRefill=true
+2026-12-29T12:02:09.5936629Z DAY40 UNSETTLED provider503Paused=true inventory503Paused=true originalCloseAndReleaseRequired=true confirmedFinalRemaining=1
+2026-12-29T12:02:25.3395743Z DAY40 SQL_FAIL redisInstalledBeforeSql=true sqlPauseRetained=true retryOriginalSnapshot=true lateRealMqSealed=true
+2026-12-29T12:02:26.7374179Z DAY40 GUARDS admin401403=true explicitPauseRequired=true allocationMismatchPaused=true
+2026-12-29T12:02:27.5395726Z DAY40 CONCURRENT rebuilders=4 durablePlans=1 installDispatches=1 terminalRetirements=1
+2026-12-29T12:02:32.9447041Z [INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 94.69 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-29T12:08:34.5526424Z DAY40 MIGRATION populatedV25ToV26=true preparedPreserved=1 releaseReceiptsPreserved=2 initClaimPreserved=true inventedRetirements=0
+2026-12-29T12:10:29.5646868Z DAY10 concurrency=100 capacity=25 elapsedMs=706.943 p50Ms=541.315 p95Ms=680.097 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}
+2026-12-29T12:10:29.8415193Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}
+2026-12-29T12:10:29.8416401Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true
+2026-12-29T12:10:31.8665011Z DAY10 concurrency=200 capacity=50 elapsedMs=1506.365 p50Ms=911.033 p95Ms=1474.853 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}
+2026-12-29T12:10:32.7566923Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}
+2026-12-29T12:10:32.7598219Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true
+2026-12-29T12:10:36.1702277Z DAY10 concurrency=500 capacity=125 elapsedMs=3029.430 p50Ms=2766.879 p95Ms=3000.804 outcomes={INSUFFICIENT_STOCK=208, POOL_TIMEOUT=167, RESERVED=125}
+2026-12-29T12:10:38.6721630Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-29T12:10:38.6897418Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-29T12:12:14.7713391Z [INFO] Tests run: 192, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T12:12:14.7775482Z [INFO] BUILD SUCCESS
+2026-12-29T12:12:14.7776519Z [INFO] Total time:  19:03 min
+2026-12-29T12:12:14.7776838Z [INFO] Finished at: 2026-12-29T12:12:14Z
+2026-12-29T12:12:41.6010704Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T12:13:01.3998873Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T12:14:30.8871636Z DAY40 CLUSTER sameSlotRebuild=true reconciledZeroNotFull=true oldReleaseFenced=true
+2026-12-29T12:19:47.6014336Z DAY40 LOST_OPEN redisOpenReplyLost=true sqlStillPaused=true originalEpochResume=true
+2026-12-29T12:19:51.2322518Z DAY40 SECOND_LOSS noInitReplay=true missingCheckpointRemainsPaused=true offlineRecoveryRequired=true
+2026-12-29T12:19:51.9818228Z DAY40 PAUSE newAttemptAdmissionCheckoutBlocked=true oldCheckpointNoEvent=true oldLeaseInvalidated=true retirementReceiptConstraint=true
+2026-12-29T12:19:53.8361939Z DAY40 LOST_INSTALL actualRedisCommitReplyLost=true samePlanChecked=true noSecondInstall=true repeatAfterDebitKeepsZero=true
+2026-12-29T12:19:55.6459567Z DAY40 FLUSH realFlushDb=true paidAllocation=1 rebuiltRemaining=1 paidRecoveryQueueCleared=true oldMqOrders=0 oldAdmitReleaseInitFenced=true repeatDoesNotRefill=true
+2026-12-29T12:19:57.2452287Z DAY40 UNSETTLED provider503Paused=true inventory503Paused=true originalCloseAndReleaseRequired=true confirmedFinalRemaining=1
+2026-12-29T12:20:12.5646090Z DAY40 SQL_FAIL redisInstalledBeforeSql=true sqlPauseRetained=true retryOriginalSnapshot=true lateRealMqSealed=true
+2026-12-29T12:20:14.2637838Z DAY40 GUARDS admin401403=true explicitPauseRequired=true allocationMismatchPaused=true
+2026-12-29T12:20:15.1780921Z DAY40 CONCURRENT rebuilders=4 durablePlans=1 installDispatches=1 terminalRetirements=1
+2026-12-29T12:20:19.7443175Z [INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 90.90 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-29T12:25:57.3250715Z DAY40 MIGRATION populatedV25ToV26=true preparedPreserved=1 releaseReceiptsPreserved=2 initClaimPreserved=true inventedRetirements=0
+2026-12-29T12:28:09.4483801Z DAY10 concurrency=100 capacity=25 elapsedMs=1639.015 p50Ms=1307.122 p95Ms=1620.754 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}
+2026-12-29T12:28:10.0966233Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}
+2026-12-29T12:28:10.0967422Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true
+2026-12-29T12:28:13.8520707Z DAY10 concurrency=200 capacity=50 elapsedMs=3024.857 p50Ms=2466.024 p95Ms=3000.806 outcomes={INSUFFICIENT_STOCK=114, POOL_TIMEOUT=36, RESERVED=50}
+2026-12-29T12:28:15.8377706Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}
+2026-12-29T12:28:15.8378482Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true
+2026-12-29T12:28:20.3575550Z DAY10 concurrency=500 capacity=125 elapsedMs=3174.687 p50Ms=3000.362 p95Ms=3000.725 outcomes={INSUFFICIENT_STOCK=22, POOL_TIMEOUT=386, RESERVED=92}
+2026-12-29T12:28:22.7595345Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-29T12:28:22.7957290Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=92 allOrdersReleased=true balancesReconciled=true
+2026-12-29T12:29:44.9722023Z [INFO] Tests run: 192, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T12:29:44.9797200Z [INFO] BUILD SUCCESS
+2026-12-29T12:29:44.9798363Z [INFO] Total time:  17:29 min
+2026-12-29T12:29:44.9798860Z [INFO] Finished at: 2026-12-29T12:29:44Z
