@@ -1,0 +1,29 @@
+Day41 final local verification,timezone Asia/Shanghai.
+MAVEN_USER_HOME=.tools/maven-user;JDK21.0.13,pinned Maven3.9.11.
+Command: ./mvnw.cmd -B -ntp -Pintegration -Dit.test=FlashSaleLoadIT,FlashSaleAdmissionIT,FlashSaleAttemptsIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+Final20 real IT (load4,Lua8,intent8)+14 ordinary;zero failures/errors/skips.
+Load numbers are from one same-host short-burst experiment with4 concurrent writes/24 backlog/quota4/50ms scans,not default8/128 capacity or SLA.
+Prior failed runs and36 connection errors remain separate evidence.
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.439 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.864 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.178 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.683 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 43.14 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.79 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT
+DAY41 LOAD callers=100 accepted=4 confirmed=4 rejected=96 errors=0 unresolved=0
+DAY41 LOAD callers=200 accepted=4 confirmed=4 rejected=196 errors=0 unresolved=0
+DAY41 LOAD callers=500 accepted=4 confirmed=4 rejected=496 errors=0 unresolved=0
+DAY41 BACKLOG initial=23 concurrentNew=20 inserted=1 cap=24 sameBuyerOriginal=true afterOneOrderNewSlot=true
+DAY41 GATE busy429BeforeMutation=true retryAfter=1 anonymousAndBadJwt401=true beforeAccountLookup=true disabled401WhenAvailable=true reads200=true permitsReturned=true
+DAY41 DB_FAIL realConstraintFailure=true noIntentCommitted=true permitsReturned=true originalBuyerRetry=true
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 122.6 s -- in dev.commerceflow.trade.infrastructure.FlashSaleLoadIT
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  03:50 min
+[INFO] Finished at: 2026-12-30T15:28:14+08:00

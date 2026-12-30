@@ -1,0 +1,26 @@
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.447 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.918 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.898 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.695 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 41.63 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.86 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT
+DAY41 LOAD callers=100 accepted=4 confirmed=4 rejected=96 errors=0 unresolved=0
+DAY41 LOAD callers=200 accepted=4 confirmed=4 rejected=196 errors=0 unresolved=0
+DAY41 BACKLOG initial=23 concurrentNew=20 inserted=1 cap=24 sameBuyerOriginal=true afterOneOrderNewSlot=true
+DAY41 GATE busy429BeforeMutation=true retryAfter=1 anonymousAndBadJwt401=true beforeAccountLookup=true disabled401WhenAvailable=true reads200=true permitsReturned=true
+DAY41 DB_FAIL realConstraintFailure=true noIntentCommitted=true permitsReturned=true originalBuyerRetry=true
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 151.1 s <<< FAILURE! -- in dev.commerceflow.trade.infrastructure.FlashSaleLoadIT
+expected: 0
+ but was: 36
+[ERROR]   FlashSaleLoadIT.measureActualHttpBurstsAndNaturalAsyncCompletionAt100200500:85 [unexpected HTTP/transport outcomes; see raw measurement]
+expected: 0
+ but was: 36
+[ERROR] Tests run: 20, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Total time:  04:21 min
+[INFO] Finished at: 2026-12-30T15:21:13+08:00

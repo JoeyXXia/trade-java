@@ -1,0 +1,15 @@
+{
+  "format": "SHA256 of LF-normalized file bytes",
+  "files": {
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleLoadPolicy.java": "32a9b77e3f98cbee2d873e293831fa51edc972587c6f7e39b41999fd5f8cccbd",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleEntryFilter.java": "2c367f6e2b160ff5824b0d626e8e0574169dd17aea107fcdbaf4843cab1bdfcb",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleLoadErrors.java": "b7b1346682c70a7c6b144173457be6eeaf8fe19f306a268a4be9b1fdbe31a8c3",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleService.java": "5a2c4cde0031d1a43f0b6a0221e4f2f40ea6b0824295d77f5ce3acce7285301c",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/identity/SecurityConfiguration.java": "5fa7e8fcaa2b9eb69a0ac46b1f2d5739f06ce23326c5cf7454968b61fa7a81ac",
+    "backend/trade-service/src/main/resources/application-flash-sale-admission.yml": "2d5cc63ccb8cdb5823b1e79f28785205d3886c325bb5b47be565da7eb4923138",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleLoadIT.java": "d37474cb8997cdc1c6176542de19d613dcb7268d70af35e57b1aec7515ac33aa",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleAdmissionIT.java": "73f044b3f02425aa64785f943c74ccb60d107cb1cc63a466cd2aadda828fa5b6",
+    ".github/workflows/ci.yml": "554574637e50868781c98b9211c90a0bf4d0320d6500eeba1138e4f730f8076a",
+    "scripts/summarize-day41-load.py": "c20add87a458069ff20363aa6a64a2a9f13998a448bc3545ec526f6ccb8eb56f"
+  }
+}

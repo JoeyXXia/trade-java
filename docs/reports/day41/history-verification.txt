@@ -1,0 +1,12 @@
+Day41 pre-publication remote history read verification,2026-12-30.
+Day40 document CI52650219344 completed/success; checks162933401447/integration162934003523 success.
+8a2d4d4584a4d4c02619dc4f47f0376095e4966d	refs/heads/main
+f3ba960d6bf33d429173a84f54df9044034213bb	refs/tags/v0.2
+8fab2bde86b0ce7e1b151e4cf60711ed2e4fbe84	refs/tags/v0.2^{}
+4f9a348ae7e25d1ed98a963d834c402c00384f71	refs/tags/v0.3
+b27f29695d4801cff45988ad501fa75618ff2370	refs/tags/v0.3^{}
+5be735ac614956738c152f264bc574dff7f1c1ad	refs/tags/v0.4
+9ab815329dee6e37f22d877d90efc8407c47812a	refs/tags/v0.4^{}
+e73167509efebf651592a7dce69b548f7f924b3f	refs/tags/v0.5
+5ef3c1bf495474120702dfa1f2f7b8df52b2cc21	refs/tags/v0.5^{}
+All four annotated tag objects/targets match local history;no tag changes.

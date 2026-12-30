@@ -1,0 +1,9 @@
+[ERROR] /H:/codex/��Ŀ/java-trade/backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleLoadIT.java:[210,25] ��HttpRequest�����ò���ȷ
+[ERROR] /H:/codex/��Ŀ/java-trade/backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleLoadIT.java:[211,107] ��HttpRequest�����ò���ȷ
+[ERROR] /H:/codex/��Ŀ/java-trade/backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleLoadIT.java:[241,25] ��HttpHeaders�����ò���ȷ
+[INFO] BUILD FAILURE
+[INFO] Total time:  23.308 s
+[INFO] Finished at: 2026-12-30T15:05:18+08:00
+[ERROR] /H:/codex/��Ŀ/java-trade/backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleLoadIT.java:[210,25] ��HttpRequest�����ò���ȷ
+[ERROR] /H:/codex/��Ŀ/java-trade/backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleLoadIT.java:[211,107] ��HttpRequest�����ò���ȷ
+[ERROR] /H:/codex/��Ŀ/java-trade/backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleLoadIT.java:[241,25] ��HttpHeaders�����ò���ȷ
