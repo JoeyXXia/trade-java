@@ -3,3 +3,8 @@ commerceflow:
     host: ${REDIS_HOST:127.0.0.1}
     port: ${REDIS_PORT:16379}
     password: ${REDIS_PASSWORD}
+    max-concurrent-writes: ${FLASH_SALE_MAX_CONCURRENT_WRITES:8}
+    max-pending-attempts: ${FLASH_SALE_MAX_PENDING_ATTEMPTS:128}
+server:
+  tomcat:
+    accept-count: ${FLASH_SALE_ACCEPT_COUNT:512}

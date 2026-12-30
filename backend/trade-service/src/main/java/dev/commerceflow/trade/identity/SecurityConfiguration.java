@@ -35,14 +35,21 @@ public class SecurityConfiguration {
 
     @Bean SecurityFilterChain securityFilterChain(HttpSecurity http,
             ObjectProvider<org.springframework.security.oauth2.jwt.JwtDecoder> decoders,
-            ObjectProvider<UserRepository> repositories) throws Exception {
+            ObjectProvider<UserRepository> repositories,
+            ObjectProvider<dev.commerceflow.trade.flashsale.FlashSaleLoadPolicy> flashSalePolicies) throws Exception {
         // Bearer header / refresh JSON body only; no browser auth cookies or sessions.
         var decoder = decoders.getIfAvailable();
         if (decoder != null) {
             http.oauth2ResourceServer(rs -> rs.jwt(jwt -> jwt.decoder(decoder))
                 .authenticationEntryPoint((req,res,ex) -> unauthorized(res)));
-            http.addFilterAfter(new ActiveUserFilter(repositories.getObject()),
-                org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class);
+            var policy=flashSalePolicies.getIfAvailable();
+            if(policy==null) http.addFilterAfter(new ActiveUserFilter(repositories.getObject()),
+                    org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class);
+            else {
+                http.addFilterAfter(new dev.commerceflow.trade.flashsale.FlashSaleEntryFilter(policy),
+                        org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class);
+                http.addFilterAfter(new ActiveUserFilter(repositories.getObject()),dev.commerceflow.trade.flashsale.FlashSaleEntryFilter.class);
+            }
         }
         return http.csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

@@ -29,7 +29,9 @@ import org.testcontainers.junit.jupiter.*;
 
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+// This suite isolates the existing 12-caller Lua/replay contract; the bounded entrance is measured separately.
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties="commerceflow.admission.max-concurrent-writes=16")
 @ActiveProfiles({"database", "flash-sale-admission"})
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Testcontainers

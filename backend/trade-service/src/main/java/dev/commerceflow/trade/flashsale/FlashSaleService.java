@@ -30,10 +30,12 @@ import static dev.commerceflow.trade.flashsale.FlashSaleTypes.*;
 public class FlashSaleService {
     private final JdbcTemplate jdbc;
     private final CatalogAvailability catalog;
+    private final FlashSaleLoadPolicy loadPolicy;
 
-    public FlashSaleService(JdbcTemplate jdbc, CatalogAvailability catalog) {
+    public FlashSaleService(JdbcTemplate jdbc, CatalogAvailability catalog,FlashSaleLoadPolicy policy) {
         this.jdbc = jdbc;
         this.catalog = catalog;
+        this.loadPolicy=policy;
         jdbc.queryForList("SELECT id,epoch FROM flash_sale_activity LIMIT 0");
         jdbc.queryForList("SELECT admission_phase FROM flash_sale_activity LIMIT 0");
         jdbc.queryForList("SELECT id,active_buyer_id FROM purchase_attempt LIMIT 0");
@@ -86,7 +88,7 @@ public class FlashSaleService {
                        CASE WHEN CURRENT_TIMESTAMP(6)<starts_at THEN 'UPCOMING'
                             WHEN CURRENT_TIMESTAMP(6)>=ends_at THEN 'ENDED' ELSE 'OPEN' END window_state
                 FROM flash_sale_activity WHERE id=?
-                """ + (lock ? " FOR SHARE" : ""), (row, index) -> new Activity(row.getString("id"),
+                """ + (lock ? " FOR UPDATE" : ""), (row, index) -> new Activity(row.getString("id"),
                 row.getString("title"), row.getString("sku_id"), row.getString("sale_price_cents"),
                 row.getInt("total_quantity"), row.getInt("per_user_limit"),
                 row.getTimestamp("starts_at").toInstant().toString(), row.getTimestamp("ends_at").toInstant().toString(),
@@ -110,6 +112,10 @@ public class FlashSaleService {
         if (!"OPEN".equals(activity.window())) {
             throw new Conflict("UPCOMING".equals(activity.window()) ? "FLASH_SALE_NOT_STARTED" : "FLASH_SALE_ENDED");
         }
+        // The activity X lock serializes count+insert across instances. Existing attempts returned above consume no new slot.
+        if(jdbc.queryForObject("""
+                SELECT COUNT(*) FROM purchase_attempt WHERE activity_id=? AND qualification_held=TRUE AND order_id IS NULL
+                """,Integer.class,activityId)>=loadPolicy.maxPending()) throw new FlashSaleLoadPolicy.QueueFull();
         // The unique active buyer arbitrates concurrent requests without a prior gap lock.
         jdbc.update("""
                 INSERT INTO purchase_attempt(id,activity_id,buyer_id,epoch,sale_price_cents)
