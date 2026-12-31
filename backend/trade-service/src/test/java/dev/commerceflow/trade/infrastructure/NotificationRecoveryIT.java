@@ -57,7 +57,12 @@ class NotificationRecoveryIT {
         // Explicit seek models an old delivery returning after durable handoff (including lost ACK).
         var duplicate=OutboxRelayIT.transport.consumer(OutboxRelayIT.GROUP);
         try{
-            var worker=new NotificationConsumer(duplicate,queue,inbox);worker.enableRecovery(recovery);worker.start();duplicate.seek(queue,originalOffset);
+            // Assign and pause BEFORE start: no background pull may race the test's initial rewind.
+            // Keep the real original broker offset, production poll budgets and the existing15s assertion.
+            duplicate.assign(List.of(queue));duplicate.pause(List.of(queue));duplicate.start();
+            assertTrue(duplicate.fetchMessageQueues(OutboxRelayIT.TOPIC).contains(queue));
+            duplicate.seek(queue,originalOffset);duplicate.resume(List.of(queue));
+            var worker=new NotificationConsumer(duplicate,queue,inbox);worker.enableRecovery(recovery);
             OutboxDatabaseFixture.await(()->{try{return worker.pollOnce()>0;}catch(Exception e){throw new RuntimeException(e);}});
             assertEquals("DEAD",state());assertEquals(0,count("notification_inbox"));assertEquals(0,count("order_notification"));
         }finally{duplicate.shutdown();}

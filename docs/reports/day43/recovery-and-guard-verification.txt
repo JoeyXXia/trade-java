@@ -1,0 +1,71 @@
+Day43 follow-up after failed remote run52961445086.
+Original driver repro before source edit:8realIT+17ordinary,2:43,20:29:14;not reproduced locally.
+Ordered driver:8realIT+17ordinary,2:23,20:32:07;original15s/assertions/offset/body unchanged.
+Typed port guard and alias-negative:17ordinary,47.366s,20:33:10.
+Commands: integration select NotificationRecoveryIT;then ordinary verify.
+
+Local log:day43-recovery-repro.log
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.503 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.126 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.077 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.677 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in dev.commerceflow.trade.observability.MetricsConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+DAY25 CRASH realSqlCommitted=true markLost=true realLeaseExpired=true recovered=true notification=1
+DAY25 AUDIT failedAuditRollsBack=true replayBudget3Enforced=true
+DAY25 ORDER gapRetained=true originalIdentityRecovered=true watermark=2 staleVersionNoRegression=true closedOrderUnchanged=true
+DAY25 POISON attempts=3 dead=true laterAutomaticAttempts=0 metadataOnly=true
+DAY25 T09 realBroker=true failedSqlRetainedBeforeOffset=true retainedRedeliveryCannotBypassDead=true deadLetterReplayed=true originalBodyAndId=true audit=1 notifications=1
+DAY25 MIGRATION legacyInboxPreserved=true mappedWatermark=6 noHistoricalContinuityClaim=true
+DAY25 AUTH buyerDenied=true adminMetadataAllowed=true unusableBodyCannotReplay=true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 110.5 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:43 min
+[INFO] Finished at: 2026-12-31T20:29:14+08:00
+
+Local log:day43-recovery-fixed.log
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.402 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.226 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.273 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.663 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in dev.commerceflow.trade.observability.MetricsConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+DAY25 CRASH realSqlCommitted=true markLost=true realLeaseExpired=true recovered=true notification=1
+DAY25 AUDIT failedAuditRollsBack=true replayBudget3Enforced=true
+DAY25 ORDER gapRetained=true originalIdentityRecovered=true watermark=2 staleVersionNoRegression=true closedOrderUnchanged=true
+DAY25 POISON attempts=3 dead=true laterAutomaticAttempts=0 metadataOnly=true
+DAY25 T09 realBroker=true failedSqlRetainedBeforeOffset=true retainedRedeliveryCannotBypassDead=true deadLetterReplayed=true originalBodyAndId=true audit=1 notifications=1
+DAY25 MIGRATION legacyInboxPreserved=true mappedWatermark=6 noHistoricalContinuityClaim=true
+DAY25 AUTH buyerDenied=true adminMetadataAllowed=true unusableBodyCannotReplay=true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 109.4 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:23 min
+[INFO] Finished at: 2026-12-31T20:32:07+08:00
+
+Local log:day43-guard-verify.log
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.519 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.458 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.386 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.692 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in dev.commerceflow.trade.observability.MetricsConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  47.366 s
+[INFO] Finished at: 2026-12-31T20:33:10+08:00

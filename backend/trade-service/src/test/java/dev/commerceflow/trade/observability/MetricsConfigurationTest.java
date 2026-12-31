@@ -15,6 +15,8 @@ class MetricsConfigurationTest {
                 .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("loopback");
         assertThatThrownBy(()->new MetricsConfiguration(env().withProperty("management.server.port","8080")))
                 .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("Separate");
+        assertThatThrownBy(()->new MetricsConfiguration(env().withProperty("management.server.port","08080")))
+                .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("Separate");
     }
     @Test void identityTagsCannotCreateSeriesWhileJvmPoolLabelsRemainUsable() throws Exception {
         var config=new MetricsConfiguration(env());

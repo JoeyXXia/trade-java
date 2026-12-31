@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-31T20:34:17.765386+08:00",
+  "failedRemoteSource": "4f10de5259a2a5a9008711be20690cc79063c617",
+  "changedRuntimeTestConfigPaths": [
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/observability/MetricsConfiguration.java",
+    "backend/payment-simulator/src/main/java/dev/commerceflow/payment/observability/MetricsConfiguration.java",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/observability/MetricsConfiguration.java",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/NotificationRecoveryIT.java",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/observability/MetricsConfigurationTest.java"
+  ],
+  "sourceSha256LfNormalized": {
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/observability/MetricsConfiguration.java": "21545f03df4240b69ba16444c208dc99ac565a0dcd7b69b830c9c5feef2908f8",
+    "backend/payment-simulator/src/main/java/dev/commerceflow/payment/observability/MetricsConfiguration.java": "37b9cc71f61f885cc226e4e9a8746db76b59e6c5a63d6e626ee370d067a25be4",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/observability/MetricsConfiguration.java": "7c2e9fde120a0b685652d4a1673354e0f29c3345b91ca5e9ee68dabde8e24bcc",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/NotificationRecoveryIT.java": "309acefcd6985656bd54d59fbdbebbd3cec2e9e4ea0b394f8befb611a0ff4f5a",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/observability/MetricsConfigurationTest.java": "5455657d753a7c303beba98713e4e9a4ef9c921f9ea073655698c48b7ac5af7f"
+  },
+  "productionConsumerUnchanged": true,
+  "pollAndAssertionBudgetsUnchanged": true,
+  "uniqueRemoteRootCauseProven": false,
+  "localOriginalDriverRealIT": 8,
+  "localFixedDriverRealIT": 8,
+  "ordinary": 17
+}

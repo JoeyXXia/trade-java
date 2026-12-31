@@ -14,8 +14,9 @@ public class MetricsConfiguration {
     public MetricsConfiguration(Environment env) throws Exception {
         if(!InetAddress.getByName(env.getRequiredProperty("management.server.address")).isLoopbackAddress())
             throw new IllegalArgumentException("Diagnostic socket must remain loopback-only");
-        String port=env.getRequiredProperty("management.server.port");
-        if(!"0".equals(port) && port.equals(env.getProperty("server.port","8080")))
+        int port=env.getRequiredProperty("management.server.port",Integer.class);
+        int businessPort=env.getProperty("server.port",Integer.class,8080);
+        if(port!=0 && port==businessPort)
             throw new IllegalArgumentException("Separate diagnostic socket required");
     }
     @Bean MeterFilter noBusinessIdentityLabels() {

@@ -34,4 +34,14 @@
 
 暂停后补充 Trade/provider 默认 `/actuator/prometheus` 明确404断言；原命令曾因自动审批额度不足未执行，用户“继续”后按原审批流程重试。普通verify于 **20:03:22** 通过17项，34.280秒，生产代码与第六轮相同，仅补强默认关闭断言。[默认复验](../reports/day43/default-verification.txt)独立保留。Compose配置检查和锁定Prometheus promtool语法检查也通过，无长期部署或数据卷删除动作。
 
-本机必要验收已通过，远程完整两轮CI仍待提交后取得真实结果；没有预填远程通过。未接入W3C spans/支付全链追踪、跨主机鉴权、浏览器视觉验收或生产容量认证；这些边界与历史限制在运行说明保留。个人复现与 v0.1 仍单列，本轮不提前 Day44。
+## 远程首轮与重放驱动核对
+
+三组正常推送为 `c28205690eabd776f76d896a8e38fd544a45f143` 导出/关联、`22cd3c447581169959739970a5992a0b996c7d63` 监控部署、`4f10de5259a2a5a9008711be20690cc79063c617` 测试/本机证据。[CI52961445086](https://github.com/JoeyXXia/trade-java/actions/runs/52961445086) attempt1 checks163974996107通过，但integration163975662504失败，updated_at为2026-12-31T12:24:20Z（北京时间20:24:20）。首轮完整reactor16:17，Trade197中1失败、0错误/跳过，第二轮未开始，不能算整体验收完成。
+
+新增Day43场景在该Linux作业实际通过，三个目标、Grafana8面板/查询、失败订单trace/原回执及NaN负例均有[日志证据](../reports/day43/ci-initial-recovery-failure.txt)。失败为既有 NotificationRecoveryIT.realBrokerDeadLetterReplayKeepsIdentityAndSingleBusinessEffect 第61行：新消费者启动后seek旧offset，再等待15秒未取到重投。该窗口还未进入Inbox的业务处理；同时出现的历史数据库回收告警不能被当作此失败唯一原因。
+
+原序列本机于20:29:14定向复验8项真实IT及17普通全部通过，2:43，未复现超时。核对锁定 [RocketMQ5.3.1客户端实现](https://github.com/apache/rocketmq/blob/rocketmq-all-5.3.1/client/src/main/java/org/apache/rocketmq/client/impl/consumer/DefaultLitePullConsumerImpl.java)，assign支持启动前配置，后台拉取与seek存在并发执行窗口。只调整该测试驱动为先assign并pause、再start、核原队列、seek原真实offset、最后resume，避免测试的首次拉取先于定位；不更改生产消费者、轮询/退避、15秒条件、消息原字节/ID或DEAD禁止直入Inbox及单次效果断言。未取得失败时拉取线程与Broker快照，不声称这是唯一根因或生产消息恢复已因此修复。
+
+新驱动于20:32:07完成真实8项恢复IT及17普通，零失败/错误/跳过，用时2:23；恢复类109.4秒。另把三服务诊断口与业务口的比较改成整数，补08080与8080表示相同端口的拒绝负例，避免文本表示影响独立端口校验；普通17项于20:33:10通过，47.366秒。相对首个受测源，运行/部署/前端路径只变更3个端口配置检查类及2个测试文件，没有修改生产消费者、调用预算、指标口径、业务状态或镜像。[实际复验摘录](../reports/day43/recovery-and-guard-verification.txt)和[五文件指纹及边界](../reports/day43/post-ci-fix-verification.json)保留。
+
+本机必要观测和修正验收已通过；新的两轮远程完整验收在取得结果后追加，未预填通过。未接入W3C spans/支付全链追踪、跨主机鉴权、浏览器视觉验收或生产容量认证；这些边界与历史限制在运行说明保留。个人复现与 v0.1 仍单列，本轮不提前 Day44。

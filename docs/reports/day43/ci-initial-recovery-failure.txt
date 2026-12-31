@@ -1,0 +1,17 @@
+Source4f10de5259a2a5a9008711be20690cc79063c617 run52961445086 attempt1.
+Checks163974996107 succeeded; integration163975662504 failed; second full reactor did not start.
+Real Linux monitoring and failed-order trace assertions passed. Failure is existing dead-letter redelivery wait at NotificationRecoveryIT line61 (15s), before the retained-message branch invokes Inbox.
+No full CI pass or unique root cause is claimed. Selected actual log lines:
+
+2026-12-31T12:10:30.1813923Z DAY43 MONITORING realPrometheus=true targetsUp=3 durableQueueSeries=6 realGrafana=true provisionedPanels=8 datasourceQuery=true publishedLoopbackOnly=true collectorHost=host.testcontainers.internal
+2026-12-31T12:10:30.5814683Z DAY43 TRACE trace=30930c35-591d-4639-ac6b-7184a23c3ef2 realMq=true failedOrder=RESERVATION_FAILED inventoryReceiptSameTrace=true diagnosticMain404=true labelsBounded=true snapshotFailureNaN=true
+2026-12-31T12:11:49.0419589Z [INFO] Running dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+2026-12-31T12:13:20.0845449Z [ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 91.04 s <<< FAILURE! -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+2026-12-31T12:13:20.0847780Z [ERROR] dev.commerceflow.trade.infrastructure.NotificationRecoveryIT.realBrokerDeadLetterReplayKeepsIdentityAndSingleBusinessEffect -- Time elapsed: 21.57 s <<< FAILURE!
+2026-12-31T12:13:20.0874303Z org.opentest4j.AssertionFailedError: Database condition not reached within 15s
+2026-12-31T12:13:20.0887177Z 	at dev.commerceflow.trade.infrastructure.NotificationRecoveryIT.realBrokerDeadLetterReplayKeepsIdentityAndSingleBusinessEffect(NotificationRecoveryIT.java:61)
+2026-12-31T12:24:14.2728597Z [ERROR]   NotificationRecoveryIT.realBrokerDeadLetterReplayKeepsIdentityAndSingleBusinessEffect:61 Database condition not reached within 15s
+2026-12-31T12:24:14.2729703Z [ERROR] Tests run: 197, Failures: 1, Errors: 0, Skipped: 0
+2026-12-31T12:24:14.2780616Z [INFO] BUILD FAILURE
+2026-12-31T12:24:14.2781315Z [INFO] Total time:  16:17 min
+2026-12-31T12:24:14.2781585Z [INFO] Finished at: 2026-12-31T12:24:14Z
