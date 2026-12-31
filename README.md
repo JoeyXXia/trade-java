@@ -138,3 +138,5 @@ Day32 的同机 Nacos 发现、Feign 调用和库存命令恢复见 [运行说�
 预扣中断恢复、可靠 checkout 和确认后的幂等回补见 [Day39 进度](docs/progress/day-39.md)及 [运行说明](docs/runbooks/day39-flash-sale-recovery.md)。Redis 丢失后的持久暂停、对账和新 epoch 重建见 [Day40 进度](docs/progress/day-40.md)及 [运行说明](docs/runbooks/day40-redis-rebuild.md)。
 
 秒杀入口并发保护、持久积压背压及真实分档数据见 [Day41 进度](docs/progress/day-41.md)、[运行说明](docs/runbooks/day41-flash-sale-load.md)和[本机实测表格](docs/reports/day41/local/load-report.md)。报告区分受理、库存确认成单、预期拒绝、系统错误与未决结果。
+
+第六周 Lua 状态、原号恢复、确认后回补与新 epoch 的故障窗口见 [Day42 复盘](docs/architecture/week6-flash-sale-correctness.md)、[反例复现](docs/runbooks/day42-review.md)及[工程 v0.6 说明](docs/releases/v0.6-engineering.md)。实际验收和版本发布状态以 [Day42 进度](docs/progress/day-42.md)为准。
