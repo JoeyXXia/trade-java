@@ -1,0 +1,194 @@
+{
+  "uid": "commerceflow-day43",
+  "title": "CommerceFlow transaction and worker health",
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": false,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Scrape availability",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"commerceflow\"}",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP error rate",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(application) (rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "JVM heap bytes",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(application) (jvm_memory_used_bytes{area=\"heap\"})",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Hikari active connections",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "hikaricp_connections_active",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Durable backlog / dead letters",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "commerceflow_backlog",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Oldest pending age (seconds)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "commerceflow_backlog_oldest_seconds",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Snapshot availability / failures",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "commerceflow_snapshot_available",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Order state counts",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "commerceflow-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "commerceflow_orders",
+          "legendFormat": "{{application}} {{queue}} {{state}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      }
+    }
+  ],
+  "tags": [
+    "commerceflow"
+  ],
+  "timezone": "browser"
+}

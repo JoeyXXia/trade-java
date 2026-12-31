@@ -41,6 +41,7 @@ jobs:
           docker compose --env-file deploy/versions.env -f deploy/inventory/compose.yml config --quiet
           NACOS_AUTH_TOKEN=ci-config-validation-only NACOS_AUTH_IDENTITY_KEY=ci-local NACOS_AUTH_IDENTITY_VALUE=ci-config-validation-only docker compose --env-file deploy/versions.env -f deploy/discovery/compose.yml config --quiet
           docker compose --env-file deploy/versions.env -f deploy/mq/compose.yml config --quiet
+          GRAFANA_ADMIN_PASSWORD=ci-config-validation-only docker compose --env-file deploy/versions.env -f deploy/observability/compose.yml config --quiet
       - name: Bootstrap pinned Maven with bounded retries
         shell: bash
         env:
@@ -138,5 +139,6 @@ jobs:
             backend/**/target/surefire-reports/
             .tools/ci/*.txt
             backend/trade-service/target/day41-flash-sale-load.json
+            backend/trade-service/target/day43-metrics.prom
           if-no-files-found: warn
           retention-days: 7
