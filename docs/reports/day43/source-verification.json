@@ -1,0 +1,139 @@
+{
+  "recordedAt": "2026-12-31T20:05:03.271890+08:00",
+  "base": "23d6a5ef515a47779c91c0674f659dfa8b399253",
+  "ordinary": 17,
+  "realIT": 15,
+  "classResults": [
+    {
+      "name": "dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.payment.HealthEndpointTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.trade.HealthEndpointTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.trade.identity.TraceFilterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.trade.inventory.InventoryCallPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.trade.observability.MetricsConfigurationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.trade.payments.PaymentProtocolTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "dev.commerceflow.trade.infrastructure.NotificationInboxIT",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "exportedLabelKeys": [
+    "action",
+    "application",
+    "area",
+    "authentication_failure_type",
+    "authentication_method",
+    "authentication_request_type",
+    "authentication_result_type",
+    "cause",
+    "client_name",
+    "compiler",
+    "error",
+    "exception",
+    "gc",
+    "id",
+    "level",
+    "main_application_class",
+    "method",
+    "name",
+    "outcome",
+    "path",
+    "pool",
+    "queue",
+    "runtime",
+    "spring_security_authentication_type",
+    "spring_security_authorization_decision",
+    "spring_security_filterchain_position",
+    "spring_security_filterchain_size",
+    "spring_security_object",
+    "spring_security_reached_filter_name",
+    "spring_security_reached_filter_section",
+    "state",
+    "status",
+    "uri",
+    "vendor",
+    "version"
+  ],
+  "sourceSha256LfNormalized": {
+    ".github/workflows/ci.yml": "961ed594bf2a124f616ca30e7d58636f4ddc09b6a1cb7975ac91f2062a9d9314",
+    "backend/inventory-service/pom.xml": "666d1cc789e123cc8dc5cd8a72667aa5448490ec5724e4dfe2494ce27013b412",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/InventoryCommandController.java": "1a22109cbe860aae1ef07ae7e4e05682c470bbd951ac17af085bf1d1dc7e384e",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/observability/InventoryTraceFilter.java": "d0ce6861ce4c53e088e95def349f9597fd3821e59bf11ab0ce04f625e711567e",
+    "backend/inventory-service/src/main/java/dev/commerceflow/inventory/observability/MetricsConfiguration.java": "f1d163961ac11319a846fb5c57650bd84e4e77f21fbe82892226c21dd3528a35",
+    "backend/inventory-service/src/main/resources/application-observability.yml": "2618b472972fba3e4310e5c690ccd25d1b760b8aaa891ae8a4c6f5ae680e344f",
+    "backend/payment-simulator/pom.xml": "74b53c2de62b06c615a0564afef1d5a19a03bc8135d6f4797b8bf3029a664470",
+    "backend/payment-simulator/src/main/java/dev/commerceflow/payment/observability/MetricsConfiguration.java": "8c6728f9df900e00980e4731900a60966c77ab687a1277cfcdfeccf1f68b71e1",
+    "backend/payment-simulator/src/main/resources/application-observability.yml": "246dbf1e1f61262724d7be81c84896634a0e39ccbba58fe9a2a55ec6caa1d915",
+    "backend/payment-simulator/src/test/java/dev/commerceflow/payment/HealthEndpointTest.java": "5dacd87efb29ce98cfae8af3a43cb89497fb29b88ea4beb258986b7f63128878",
+    "backend/trade-service/pom.xml": "4fe3562aa34757ee81c0af3a49700daeed29f892cebd8d38e8f1dec5b414db0c",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/flashsale/FlashSaleOrderInbox.java": "dca855d55a1ad6b173c7ec6f62a8b590c93dcbf3bbd369373f37df2b071296d1",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/identity/TraceIds.java": "c37ac7598577ae8a921983f868a94c86632f630a7f3f7674c030b50ecc5bad4d",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/inventory/InventoryReservationRelay.java": "561de3ca7e807b8f25fedaae95effc5e0c35644b43019616b5c142b61cddd678",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/messaging/NotificationInbox.java": "0bd0d686a00925e92d914a0d674f5ac960e80561f01fc66b9754f647cbcbf1c3",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/observability/MetricsConfiguration.java": "0223e3cf7b706c7b08c6941450c7187d27cf10fde07e9288203ef84f24cd3276",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/observability/TradeMetrics.java": "e43b03e34428b67724911524d4b305d61c7666c6e5dbe9b6a517a1a560e0a8a9",
+    "backend/trade-service/src/main/resources/application-observability.yml": "d5690930866032c72b21fad5e0225d83659e213e34c3cbf98a8e9a9f4ba4ba62",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/HealthEndpointTest.java": "9624f65a0cd5389b319fe9926aaf75f510c3b6ba94a54d94c629f0627297d946",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleOrdersIT.java": "69d17368fd63fdcb2be105a3484090b50d100171413127918d00e43770589f75",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/MonitoringProbe.java": "ca720eca2dee144d4466c41d8d088ea91159ad1b7c344b4c2ba61e6fdf949411",
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/observability/MetricsConfigurationTest.java": "937c7974c9903f888f008ab53434441aee9b5843ab56c6e10a54bd1dd0ceef15",
+    "deploy/observability/compose.yml": "b1edbc1d202dd8a8ec35e11b29a8f21dfd3f77e643ef81c53e8e83934f01bc87",
+    "deploy/observability/grafana/dashboards/commerceflow.json": "910b7a4fd2f820d2ff61a8bd98c89b67933d98e241220e5e8a069d6896613f5d",
+    "deploy/observability/grafana/provisioning/dashboards/commerceflow.yml": "719093db158b5d64e0624ffc21b7c1dcedf6233425cea0ffc29ba09156525d6e",
+    "deploy/observability/grafana/provisioning/datasources/prometheus.yml": "b2c24cd1830b1bcd4eed58308825fc549952a8755ba6ed5da1612162ec3832da",
+    "deploy/observability/prometheus.yml": "dbf776f6d192a9e0b0f5ada023316f3923e186683b5ece0237bee70a62cc2540",
+    "deploy/versions.env": "24ea60704899c9e34a18f530b0672e02af50533a93feefb1fc8d2f4ef1c875a9"
+  },
+  "scope": "functional observability and real collector validation, not capacity/SLA measurement"
+}

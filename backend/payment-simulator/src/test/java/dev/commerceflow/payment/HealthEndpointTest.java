@@ -22,5 +22,6 @@ class HealthEndpointTest {
     void diagnosticsAreNotExposed() {
         assertThat(http.getForEntity("/actuator/env", String.class).getStatusCode().value()).isEqualTo(404);
         assertThat(http.getForEntity("/actuator/beans", String.class).getStatusCode().value()).isEqualTo(404);
+        assertThat(http.getForEntity("/actuator/prometheus", String.class).getStatusCode().value()).isEqualTo(404);
     }
 }

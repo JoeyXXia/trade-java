@@ -1,0 +1,34 @@
+Day43 selected real-engine verification
+Command: mvnw -B -ntp -Pintegration -Dit.test=FlashSaleOrdersIT,NotificationInboxIT -Dfailsafe.failIfNoSpecifiedTests=false verify
+Selected15 realIT (FlashSaleOrders8 incl new1 / NotificationInbox7), ordinary17; no mocks/skips replace engines.
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.447 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.812 s -- in dev.commerceflow.payment.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.996 s -- in dev.commerceflow.trade.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.686 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in dev.commerceflow.trade.observability.MetricsConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+DAY38 UNKNOWN remoteCommittedReplyLost=true waitingBeforeConfirmation=true sameCommandConfirmed=true stockEffects=1
+DAY38 QUOTA redisAdmitted=2 databaseQuota=1 sqlOrders=1 rejected=1 allocated=1 remoteReserved=1
+DAY38 CONSUMER rollbackOrdersQuotaInbox=true realQueueRewound=true retryOrders=1
+DAY43 MONITORING realPrometheus=true targetsUp=3 durableQueueSeries=6 realGrafana=true provisionedPanels=8 datasourceQuery=true publishedLoopbackOnly=true collectorHost=host.docker.internal
+DAY43 TRACE trace=100b1256-8675-4dfe-b48c-ae083c043b26 realMq=true failedOrder=RESERVATION_FAILED inventoryReceiptSameTrace=true diagnosticMain404=true labelsBounded=true snapshotFailureNaN=true
+DAY38 GUARDS ownerOnly=true shippingImmutable=true changedEnvelopeRejected=true oldEpochRejected=true
+DAY38 MQ repeatedRealMessages=true queuedBeforeOrder=true sqlOrders=1 inbox=1 activityPrice=1200 remoteReserved=1 final=PENDING_PAYMENT
+DAY38 HANDOFF insertFailureRolledBackStateAndOutbox=true originalAttemptRetried=true sqlOrders=1
+DAY38 STOCK sqlOrders=2 physical=1 reserved=1 payableOrders=1 failedOrders=1 quotaHeldConservatively=2
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 110.1 s -- in dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT
+DAY24 SCHEDULE explicitProfiles=true realBroker=true notification=1
+DAY24 OFFSET failedMessageReplayed=true laterNotificationAbsent=true noOffsetSkipped=true
+DAY24 ROLLBACK inbox=0 notification=0 retryBoth=1
+DAY24 UNIQUE inboxEvents=2 notifications=1 changedBodyRejected=true
+DAY24 CONCURRENT workers=6 inbox=2 notifications=1
+DAY24 T09 realBrokerReplay=true sameEventId=true sameOffset=true sqlCommittedBeforeLostAck=true notifications=1 brokerOffsetCommitted=true
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.31 s -- in dev.commerceflow.trade.infrastructure.NotificationInboxIT
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  03:13 min
+[INFO] Finished at: 2026-12-31T15:17:09+08:00

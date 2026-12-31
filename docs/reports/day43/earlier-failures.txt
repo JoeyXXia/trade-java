@@ -1,0 +1,9 @@
+Day43 actual earlier failures, retained separately from final green verification.
+1 .tools/day43-build.log: compile failure NotificationInbox previous variable duplicated;40.718s,14:57:43.
+2 .tools/day43-verification-2.log: test compile failure Network import collision;28.174s,15:02:18.
+3 .tools/day43-verification-3.log:8IT,1failure0errors0skips;14ordinary passed;2:08,15:05:05. Management Prometheus404 because SpringBootTest disables non-memory exporters by default; real MQ/Inventory trace checks passed before failure. Added AutoConfigureObservability per Boot3.5 docs; did not relax404 assertion.
+4 .tools/day43-verification-4.log: test compile failure SimpleMeterRegistry not AutoCloseable;23.166s,15:07:27. Explicit finally close; no library upgrade.
+5 .tools/day43-verification-5.log:15IT,1failure0errors0skips;17ordinary passed;2:53,15:11:08. Actual export contained per-attempt UUID in http_client_requests* uri labels. Added client observation convention before meter creation; denied unsafe URI and capped client/server routes. Also observed snapshotUNAVAILABLE; inventory_saga_outbox has no created_at. Defined inventory queue age from its local order.created_at, explicitly not command enqueue age. Kept unknown=NaN behavior. Full failed log remains local because assertion output includes ephemeral fixture credentials; no credentials archived here.
+Representative unsafe metric (UUID intentionally redacted):
+http_client_requests_seconds_count{application="trade-service",client_name="localhost",method="POST",uri="/api/flash-sale-attempts/<uuid>/orders",...} 1
+6 .tools/day43-verification-6.log: final complete selected15IT+17ordinary green3:13,15:17:09. Real Prometheus3 targets; real Grafana8panels/all queries/datasource query; real MQ and Inventory traces; SQL failure NaN; normal scope in runbook. Original failure logs are not claimed fixed capacity or future HA/SLA.

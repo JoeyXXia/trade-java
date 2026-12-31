@@ -36,11 +36,13 @@ import org.testcontainers.junit.jupiter.*;
 import static org.assertj.core.api.Assertions.*;
 
 @SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT,properties={
+        "management.server.port=0","commerceflow.observability.snapshot-delay-ms=600000",
         "commerceflow.inventory.pilot-enabled=true","commerceflow.inventory.delay-ms=600000",
         "commerceflow.inventory.expiry-delay-ms=600000","commerceflow.flash-sale.delay-ms=600000"})
-@ActiveProfiles({"database","inventory-saga","flash-sale-admission","flash-sale-orders"})
+@ActiveProfiles({"database","inventory-saga","flash-sale-admission","flash-sale-orders","observability"})
 @DirtiesContext(classMode=DirtiesContext.ClassMode.AFTER_CLASS)
 @Testcontainers
+@org.springframework.boot.test.autoconfigure.actuate.observability.AutoConfigureObservability
 class FlashSaleOrdersIT {
     private static final String PASSWORD="fixture-password-123", TOKEN=token(), REDIS_PASSWORD=UUID.randomUUID().toString();
     private static String token() {
@@ -51,6 +53,9 @@ class FlashSaleOrdersIT {
     @Container static final GenericContainer<?> REDIS=new GenericContainer<>(TestImages.locked("REDIS_IMAGE","redis"))
             .withExposedPorts(6379).withCommand("redis-server","--requirepass",REDIS_PASSWORD);
     private static Process inventoryProcess;
+    @org.springframework.boot.test.web.server.LocalManagementPort int managementPort;
+    @Autowired io.micrometer.core.instrument.MeterRegistry registry;
+    @Autowired dev.commerceflow.trade.observability.TradeMetrics metrics;
     private static HttpServer bridge;
     private static final AtomicBoolean DROP_REPLY=new AtomicBoolean();
     private static JdbcTemplate inventory;
@@ -76,7 +81,7 @@ class FlashSaleOrdersIT {
         Path log=module.resolve("target/day38-inventory-it.log");
         String executable=System.getProperty("os.name").startsWith("Windows")?"java.exe":"java";
         var builder=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin",executable).toString(),"-jar",
-                module.resolve("target/inventory-service-0.1.0-SNAPSHOT.jar").toString(),"--server.port=0")
+                module.resolve("target/inventory-service-0.1.0-SNAPSHOT.jar").toString(),"--server.port=0","--spring.profiles.active=observability","--management.server.port=0")
                 .redirectErrorStream(true).redirectOutput(log.toFile());
         builder.environment().put("INVENTORY_DB_URL",INVENTORY.getJdbcUrl());
         builder.environment().put("INVENTORY_DB_USER",INVENTORY.getUsername());
@@ -97,6 +102,8 @@ class FlashSaleOrdersIT {
                 String path=exchange.getRequestURI().getRawPath();
                 var request=HttpRequest.newBuilder(URI.create("http://127.0.0.1:"+actualPort+path)).timeout(Duration.ofSeconds(5))
                         .header("Authorization",exchange.getRequestHeaders().getFirst("Authorization"));
+                String trace=exchange.getRequestHeaders().getFirst("X-Trace-Id");
+                if(trace!=null) request.header("X-Trace-Id",trace);
                 boolean post="POST".equals(exchange.getRequestMethod());
                 if(post) request.header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofByteArray(exchange.getRequestBody().readAllBytes()));
                 var response=client.send(request.build(),HttpResponse.BodyHandlers.ofByteArray());
@@ -254,6 +261,64 @@ class FlashSaleOrdersIT {
         assertThat(result(buyer,attempt).path("failureCode").asText()).isEqualTo("FLASH_SALE_EPOCH_CHANGED");
         assertThat(orderCount(buyer)).isZero();
         System.out.println("DAY38 GUARDS ownerOnly=true shippingImmutable=true changedEnvelopeRejected=true oldEpochRejected=true");
+    }
+
+
+    @Test void failedOrderHasOneSafeTraceAcrossMqAndInventoryAndScrapesWithoutIdentityLabels() throws Exception {
+        String sale=activity(1), attempt=admitted(buyer,sale);
+        inventory.update("UPDATE inventory_stock SET physical=0 WHERE sku_id=?",sku);
+        var response=submit(buyer,attempt,shipping());expect(response,202);
+        String trace=response.getHeaders().getFirst("X-Trace-Id");
+        assertThat(UUID.fromString(trace).toString()).isEqualTo(trace);
+        assertThat(json.readTree((String)event(attempt).get("payload")).path("traceId").asText()).isEqualTo(trace);
+        var capture=new ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent>() {
+            @Override protected void append(ch.qos.logback.classic.spi.ILoggingEvent event) {
+                event.prepareForDeferredProcessing();super.append(event);
+            }
+        };capture.start();
+        var consumerLogger=(ch.qos.logback.classic.Logger)org.slf4j.LoggerFactory.getLogger(FlashSaleOrderInbox.class);
+        var relayLogger=(ch.qos.logback.classic.Logger)org.slf4j.LoggerFactory.getLogger(InventoryReservationRelay.class);
+        consumerLogger.addAppender(capture);relayLogger.addAppender(capture);
+        try { awaitProcessed(attempt);settleInventory(); }
+        finally { consumerLogger.detachAppender(capture);relayLogger.detachAppender(capture);capture.stop(); }
+        assertThat(capture.list.stream().filter(e->trace.equals(e.getMDCPropertyMap().get("traceId")))
+                .map(ch.qos.logback.classic.spi.ILoggingEvent::getFormattedMessage).toList())
+                .anyMatch(m->m.contains("phase=flash_sale_consume"))
+                .anyMatch(m->m.contains("phase=inventory_dispatch"));
+        long order=jdbc.queryForObject("SELECT order_id FROM purchase_attempt WHERE id=?",Long.class,attempt);
+        assertThat(result(buyer,attempt).path("orderState").asText()).isEqualTo("RESERVATION_FAILED");
+        var saved=jdbc.queryForMap("SELECT trace_id,result FROM inventory_saga_outbox WHERE order_id=?",order);
+        assertThat(saved.get("trace_id")).isEqualTo(trace);
+        assertThat(json.readTree((String)saved.get("result")).path("traceId").asText()).isEqualTo(trace);
+        Path inventoryLog=TestImages.repositoryRoot().resolve("backend/inventory-service/target/day38-inventory-it.log");
+        assertThat(Files.readString(inventoryLog)).contains("trace="+trace,
+                "phase=inventory_http");
+        metrics.refresh();
+        assertThat(registry.get("commerceflow.snapshot.available").gauge().value()).isEqualTo(1);
+        String scrape=http.getForObject("http://127.0.0.1:"+managementPort+"/actuator/prometheus",String.class);
+        assertThat(scrape.contains(TOKEN)||scrape.contains(PASSWORD)).as("scrape must not contain fixture credentials").isFalse();
+        assertThat(scrape).contains("jvm_memory_used_bytes", "hikaricp_connections", "commerceflow_orders", "commerceflow_backlog");
+        assertThat(scrape).doesNotContain(trace,attempt);
+        Files.writeString(TestImages.repositoryRoot().resolve("backend/trade-service/target/day43-metrics.prom"),scrape);
+        assertThat(http.getForEntity("/actuator/prometheus",String.class).getStatusCode().value()).isEqualTo(404);
+        assertThat(http.getForEntity("http://127.0.0.1:"+managementPort+"/actuator/env",String.class).getStatusCode().value()).isEqualTo(404);
+        registry.counter("fixture.identity","orderId",Long.toString(order)).increment();
+        assertThat(registry.find("fixture.identity").meters()).isEmpty();
+        for(var meter:registry.getMeters()) for(var tag:meter.getId().getTags())
+            assertThat(tag.getKey().replace("_", "").toLowerCase()).isNotIn("orderid","userid","traceid","attemptid","eventid","commandid");
+        jdbc.execute("RENAME TABLE notification_failure TO fixture_metrics_failure");
+        try {
+            metrics.refresh();
+            assertThat(registry.get("commerceflow.snapshot.available").gauge().value()).isZero();
+            assertThat(registry.get("commerceflow.backlog").tag("queue","notification_dead").gauge().value()).isNaN();
+            String unavailable=http.getForObject("http://127.0.0.1:"+managementPort+"/actuator/prometheus",String.class);
+            assertThat(unavailable.lines().filter(line->line.startsWith("commerceflow_backlog{") && line.contains("notification_dead")))
+                    .allMatch(line->line.endsWith(" NaN"));
+        } finally { jdbc.execute("RENAME TABLE fixture_metrics_failure TO notification_failure");metrics.refresh(); }
+        assertThat(registry.get("commerceflow.snapshot.available").gauge().value()).isEqualTo(1);
+        MonitoringProbe.verify(managementPort,inventoryLog,json);
+        assertThat(org.slf4j.MDC.get("traceId")).isNull();
+        System.out.println("DAY43 TRACE trace="+trace+" realMq=true failedOrder=RESERVATION_FAILED inventoryReceiptSameTrace=true diagnosticMain404=true labelsBounded=true snapshotFailureNaN=true");
     }
 
     private String activity(int total) throws Exception {

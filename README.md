@@ -140,3 +140,5 @@ Day32 的同机 Nacos 发现、Feign 调用和库存命令恢复见 [运行说�
 秒杀入口并发保护、持久积压背压及真实分档数据见 [Day41 进度](docs/progress/day-41.md)、[运行说明](docs/runbooks/day41-flash-sale-load.md)和[本机实测表格](docs/reports/day41/local/load-report.md)。报告区分受理、库存确认成单、预期拒绝、系统错误与未决结果。
 
 第六周 Lua 状态、原号恢复、确认后回补与新 epoch 的故障窗口见 [Day42 复盘](docs/architecture/week6-flash-sale-correctness.md)、[反例复现](docs/runbooks/day42-review.md)及[工程 v0.6 说明](docs/releases/v0.6-engineering.md)。实际验收和版本发布状态以 [Day42 进度](docs/progress/day-42.md)为准。
+
+可选观测 profile 的独立回环诊断口、低基数指标、HTTP/MQ 请求号关联及真实 Prometheus/Grafana 查询见 [Day43 运行说明](docs/runbooks/day43-observability.md)与[验收记录](docs/progress/day-43.md)。它提供故障证据，不替代库存/资金对账，也不构成生产容量认证。
