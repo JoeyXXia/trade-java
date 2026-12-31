@@ -42,7 +42,9 @@ public final class NotificationInbox {
         java.time.Instant.parse(e.path("occurredAt").textValue());
         long order=Long.parseLong(e.path("orderId").textValue());
         String hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(body));
-        tx.executeWithoutResult(status -> {
+        String previousTrace=org.slf4j.MDC.get("traceId");
+        org.slf4j.MDC.put("traceId",dev.commerceflow.trade.identity.TraceIds.safe(e.path("traceId").asText()));
+        try { tx.executeWithoutResult(status -> {
             // Unique-key insertion serializes concurrent duplicates; existing hashes are never replaced.
             jdbc.update("INSERT INTO notification_inbox(consumer,event_id,payload_hash) VALUES (?,?,?) "
                     + "ON DUPLICATE KEY UPDATE event_id=event_id",CONSUMER,key,hash);
@@ -59,5 +61,7 @@ public final class NotificationInbox {
             }
             jdbc.update("UPDATE notification_progress SET last_version=GREATEST(last_version,?) WHERE consumer=? AND order_id=?",version,CONSUMER,order);
         });
+        org.slf4j.LoggerFactory.getLogger(getClass()).info("phase=notification_consume outcome=COMMITTED");
+        } finally { if(previousTrace==null) org.slf4j.MDC.remove("traceId");else org.slf4j.MDC.put("traceId",previousTrace); }
     }
 }

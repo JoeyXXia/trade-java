@@ -42,7 +42,7 @@ public class FlashSaleOrderInbox {
         try {
             String trace=event.path("traceId").textValue();
             if(trace==null || trace.isBlank() || trace.length()>128) throw new IllegalArgumentException("Invalid event trace");
-            MDC.put("traceId",trace);
+            MDC.put("traceId",dev.commerceflow.trade.identity.TraceIds.safe(trace));
             try { tx.executeWithoutResult(status -> apply(key,text,hash,null)); }
             catch(Rejected failure) { tx.executeWithoutResult(status -> apply(key,text,hash,failure.code)); }
             catch(CatalogTypes.Missing failure) { tx.executeWithoutResult(status -> apply(key,text,hash,"PRODUCT_UNAVAILABLE")); }
@@ -50,6 +50,7 @@ public class FlashSaleOrderInbox {
                 if(!"CATALOG_NOT_SELLABLE".equals(failure.code)) throw failure;
                 tx.executeWithoutResult(status -> apply(key,text,hash,"CATALOG_NOT_SELLABLE"));
             }
+            org.slf4j.LoggerFactory.getLogger(getClass()).info("phase=flash_sale_consume outcome=COMMITTED");
         } finally { if(previous==null) MDC.remove("traceId"); else MDC.put("traceId",previous); }
     }
 

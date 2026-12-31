@@ -1,0 +1,15 @@
+# Opt in. Main HTTP socket keeps business APIs; diagnostics use a loopback-only socket.
+management:
+  server:
+    address: 127.0.0.1
+    port: ${MANAGEMENT_PORT:18080}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+logging:
+  pattern:
+    level: "%5p [trace=%X{traceId:-}]"

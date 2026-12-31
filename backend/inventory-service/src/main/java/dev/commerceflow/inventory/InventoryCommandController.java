@@ -104,20 +104,24 @@ class InventoryCommandController {
         }
         var traces = Collections.list(request.getHeaders("X-Trace-Id"));
         if (traces.isEmpty()) {
-            return UUID.randomUUID();
+            return authenticatedTrace(request,UUID.randomUUID());
         }
         if (traces.size() == 1) {
             String value = traces.getFirst();
             try {
                 var trace = UUID.fromString(value);
                 if (value.equals(trace.toString())) {
-                    return trace;
+                    return authenticatedTrace(request,trace);
                 }
             } catch (IllegalArgumentException ignored) {
                 // Report the same bad request as a noncanonical or repeated trace.
             }
         }
         throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid internal trace");
+    }
+
+    private UUID authenticatedTrace(HttpServletRequest request, UUID trace) {
+        request.setAttribute("inventory.authenticatedTrace",trace);return trace;
     }
 
     private <T> T read(HttpServletRequest request, Class<T> type) throws IOException {

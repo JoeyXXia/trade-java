@@ -47,7 +47,8 @@ public class InventoryReservationRelay {
         if (command == null) {
             return;
         }
-        try (var ignored = MDC.putCloseable("traceId", command.traceId())) {
+        try (var ignored = MDC.putCloseable("traceId", dev.commerceflow.trade.identity.TraceIds.safe(command.traceId()))) {
+            LOG.info("phase=inventory_dispatch outcome=START purpose={}",command.purpose());
             dispatch(command);
         }
     }
@@ -64,21 +65,27 @@ public class InventoryReservationRelay {
             }
         } catch (InterruptedException failure) {
             Thread.currentThread().interrupt();
+            LOG.warn("phase=inventory_dispatch outcome=RETRY cause={}",failure.getClass().getSimpleName());
             saga.retry(command, "INVENTORY_INTERRUPTED");
             return;
         } catch (InventoryCommandTransport.HttpFailure failure) {
+            LOG.warn("phase=inventory_dispatch outcome=RETRY cause={}",failure.getClass().getSimpleName());
             saga.retry(command, "INVENTORY_HTTP_" + failure.status);
             return;
         } catch (InventoryCallPolicy.Deferred failure) {
+            LOG.warn("phase=inventory_dispatch outcome=RETRY cause={}",failure.getClass().getSimpleName());
             saga.retry(command, failure.reason);
             return;
         } catch (IOException failure) {
+            LOG.warn("phase=inventory_dispatch outcome=RETRY cause={}",failure.getClass().getSimpleName());
             saga.retry(command, "INVENTORY_RESPONSE_UNKNOWN");
             return;
         }
         try {
-            saga.apply(command, outcome);
+            boolean recorded=saga.apply(command, outcome);
+            LOG.info("phase=inventory_dispatch outcome={}",recorded?"RECORDED":"STALE");
         } catch (RuntimeException failure) {
+            LOG.warn("phase=inventory_dispatch outcome=RETRY cause={}",failure.getClass().getSimpleName());
             saga.retry(command, "INVENTORY_RESULT_NOT_APPLIED");
         }
     }
