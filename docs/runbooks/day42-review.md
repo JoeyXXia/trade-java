@@ -21,6 +21,6 @@ docker info --format '{{.OSType}} {{.ServerVersion}}'
 
 按 Lua 表逐一解释 NOT_STARTED 不记终局、原号 RETURNED/CANCELED 墓碑、未决时持有 SQL 资格、新 epoch PAUSED 安装及 OPEN 顺序。检查 V22–V26 的 CHECK/唯一键与服务条件一致，所有跨资源调用有持久原 ID 和回执依据。再核对 [Day41 原始报告](../reports/day41/local/load-report.md)与两个 CI 轮次，说明请求分母、预期拒绝和系统错误差别。
 
-Day42 仅提交文档和实际证据；用 Git 比较基线 `5dab80aa5d0fbcaa31e17c3d6c8a37486b19d185` 的 backend/web/deploy/POM/.mvn/.github/scripts 树，须相同。新链接存在、状态表方法名有对应源定义、压测汇总与原 JSON 一致，再记录实际检查结果。
+初始复盘候选仅提交文档和实际证据，backend/web/deploy/POM/.mvn/.github/scripts 树与基线 `5dab80aa5d0fbcaa31e17c3d6c8a37486b19d185` 相同，原始基线记录保留。候选 CI 新发现 ws 高危后，仅允许 web/package-lock.json 中该包的补丁、下载地址和完整性值变化，其余上述路径须与基线相同；前端完整测试、构建和原 high 审计门槛重新通过。新链接存在、状态表方法名有对应源定义、压测汇总与原 JSON 一致，再记录实际检查结果。
 
 v0.6 只在必要真实验收通过后创建注释工程标签，正常推送，不强推或移动任何历史标签。目标与对象用 `git ls-remote --tags origin 'v0.*'` 核对。应用构件继续 SNAPSHOT，不为文档版本批量升依赖。源码/复盘候选 CI、标签 CI 和结项文档 CI 分开记录；未完成的运行保持待确认。第一周学习复现和 v0.1 不补签，用户 PDF/手册与定时配置不在本日修改范围。

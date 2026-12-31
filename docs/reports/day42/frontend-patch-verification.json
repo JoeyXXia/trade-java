@@ -1,0 +1,64 @@
+{
+  "base": "5dab80aa5d0fbcaa31e17c3d6c8a37486b19d185",
+  "changedPackageLockEntries": [
+    "node_modules/ws"
+  ],
+  "before": {
+    "version": "8.23.0",
+    "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.0.tgz",
+    "integrity": "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==",
+    "dev": true,
+    "license": "MIT",
+    "engines": {
+      "node": ">=10.0.0"
+    },
+    "peerDependencies": {
+      "bufferutil": "^4.0.1",
+      "utf-8-validate": ">=5.0.2"
+    },
+    "peerDependenciesMeta": {
+      "bufferutil": {
+        "optional": true
+      },
+      "utf-8-validate": {
+        "optional": true
+      }
+    }
+  },
+  "after": {
+    "version": "8.23.4",
+    "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.4.tgz",
+    "integrity": "sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==",
+    "dev": true,
+    "license": "MIT",
+    "engines": {
+      "node": ">=10.0.0"
+    },
+    "peerDependencies": {
+      "bufferutil": "^4.0.1",
+      "utf-8-validate": ">=5.0.2"
+    },
+    "peerDependenciesMeta": {
+      "bufferutil": {
+        "optional": true
+      },
+      "utf-8-validate": {
+        "optional": true
+      }
+    }
+  },
+  "changedRuntimeTestConfigPaths": [
+    "web/package-lock.json"
+  ],
+  "node": "22.14.0",
+  "npm": "10.9.0",
+  "auditVulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 0,
+    "critical": 0,
+    "total": 4
+  },
+  "claim": "only ws patch in existing jsdom range; no other package or direct version changed"
+}

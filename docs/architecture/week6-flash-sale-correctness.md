@@ -1,6 +1,6 @@
 # 第六周：秒杀正确性与恢复依据
 
-本复盘以 Day41 结项 `5dab80aa5d0fbcaa31e17c3d6c8a37486b19d185` 的实际代码为依据。Day42 只整理并复跑已有反例，不改变业务代码、依赖、迁移、部署或工作流。学习者本人复现与工程验收分开记录。
+本复盘以 Day41 结项 `5dab80aa5d0fbcaa31e17c3d6c8a37486b19d185` 的实际代码为依据。Day42 整理并复跑已有反例，不改变业务代码、迁移、部署或工作流；候选 CI 新发现 ws 高危后，仅补前端开发依赖锁文件的同主版本补丁，见当日进度。学习者本人复现与工程验收分开记录。
 
 ## 四种资源，四种证据
 
@@ -108,7 +108,7 @@ sequenceDiagram
 
 ## 实测口径与性能描述审查
 
-Day42 未重新压测，不新增 QPS、吞吐或 SLA。Day41 原 JSON 保留完整延迟样本与环境：[本机](../reports/day41/local/measurements.json)、[CI1](../reports/day41/ci-round-1/measurements.json)、[CI2](../reports/day41/ci-round-2/measurements.json)。完整表格分别在相同目录的 load-report.md/html。
+Day42 未另设压测实验，不新增 QPS、吞吐或 SLA；完整 CI 会照常重跑既有负载类，结果单独归档，不替换下表 Day41 数据。Day41 原 JSON 保留完整延迟样本与环境：[本机](../reports/day41/local/measurements.json)、[CI1](../reports/day41/ci-round-1/measurements.json)、[CI2](../reports/day41/ci-round-2/measurements.json)。完整表格分别在相同目录的 load-report.md/html。
 
 | Day41 数据集 | 100/200/500 初次受理 | 各档库存确认订单 | 对应预期 429 | 未成单释放 | 系统错误/未决 |
 |---|---|---|---|---|---|

@@ -1,0 +1,29 @@
+Source b41599ded49e43d9bd05ac20c988cca8899de37c
+Run52875607945 attempt1 failed; checks163691510996 failure, integration163692239994 skipped.
+Backend ordinary tests / frontend33 / build passed; high-level audit blocked full integration.
+No full CI success or v0.6 publication claimed from this run.
+
+2026-12-31T01:04:36.2037271Z (node:2148) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T01:05:34.0749009Z [INFO] BUILD SUCCESS
+2026-12-31T01:05:34.0750698Z [INFO] Total time:  49.185 s
+2026-12-31T01:05:34.0751661Z [INFO] Finished at: 2026-12-31T01:05:34Z
+2026-12-31T01:05:35.7190845Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-31T01:05:37.8272357Z 5 vulnerabilities (4 moderate, 1 high)
+2026-12-31T01:05:44.1435296Z  Test Files  10 passed (10)
+2026-12-31T01:05:44.1436161Z       Tests  33 passed (33)
+2026-12-31T01:05:51.9393367Z ✓ built in 4.40s
+2026-12-31T01:05:52.4142303Z glob  9.0.0 - 15.0.3
+2026-12-31T01:05:52.4142689Z Severity: moderate
+2026-12-31T01:05:52.4143477Z Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+2026-12-31T01:05:52.4144931Z Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings - https://github.com/advisories/GHSA-ph72-6qx5-m2gq
+2026-12-31T01:05:52.4148546Z minimatch  7.0.0 - 11.0.7
+2026-12-31T01:05:52.4148886Z Severity: moderate
+2026-12-31T01:05:52.4149536Z minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+2026-12-31T01:05:52.4150739Z minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+2026-12-31T01:05:52.4153670Z ws  8.0.0 - 8.23.1
+2026-12-31T01:05:52.4154019Z Severity: high
+2026-12-31T01:05:52.4154618Z ws: Memory exhaustion DoS via retained backing buffers - https://github.com/advisories/GHSA-rx28-c24h-x234
+2026-12-31T01:05:52.4155795Z ws: DoS via uncaught TypeError when parsing WebSocket frames - https://github.com/advisories/GHSA-w7p6-25gg-jppr
+2026-12-31T01:05:52.4157883Z 5 vulnerabilities (4 moderate, 1 high)
+2026-12-31T01:05:52.4199511Z ##[error]Process completed with exit code 1.
+2026-12-31T01:05:53.1005962Z (node:3199) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.

@@ -1,0 +1,10 @@
+Day42 local frontend verification after ws lockfile patch
+Node22.14.0/npm10.9.0
+Commands: npm ci --ignore-scripts; npm test; npm run build; npm audit --audit-level=high --json
+All command exit codes0. CI separately uses standard npm ci.
+ Test Files  10 passed (10)
+      Tests  33 passed (33)
+   Start at  09:07:57
+   Duration  7.64s (transform 1.27s, setup 0ms, import 10.92s, tests 3.32s, environment 44.64s)
+✓ built in 6.77s
+Audit vulnerabilities: {"info": 0, "low": 0, "moderate": 4, "high": 0, "critical": 0, "total": 4}
