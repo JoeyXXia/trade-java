@@ -1,0 +1,102 @@
+{
+  "namedTestReferences": [
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleAdmissionIT.java",
+      "method": "sqlClaimWithoutRedisInitializationRemainsPaused"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleAdmissionIT.java",
+      "method": "lostInitializationReplyDoesNotRefillAndMissingLedgerFailsClosed"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleAdmissionIT.java",
+      "method": "unknownReplyIsQueriedByTheSameDurableAttemptWithoutAnotherDebit"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "aRealTradeProcessKilledAfterLuaCommitRecoversTheSameDurableCheckout"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleOrdersIT.java",
+      "method": "attemptAndOutboxRollBackTogetherAndRetryKeepsTheOriginalNumber"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleOrdersIT.java",
+      "method": "queuedRequestCreatesOneOrderFromRealRepeatedMessagesAtTheActivityPrice"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleOrdersIT.java",
+      "method": "databaseQuotaRejectsAnExtraAdmittedIntentWithoutCreatingAnotherOrder"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleOrdersIT.java",
+      "method": "actualInventoryShortageNeverBecomesAnOrderReadyForPayment"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "providerAndInventoryUnknownsDoNotReleaseUntilBothClosingAndReleaseAreConfirmed"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "cancellationTombstoneFencesTheStillPendingOriginalReserve"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "aLostReleaseReplyKeepsSqlQualificationUntilTheOriginalReturnIsConfirmed"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "sqlFinalizationFailureDoesNotDoubleReturnTheTokenOrDatabaseAllocation"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "expiredRecoveryLeaseCannotCheckpointOrFinalizeOverANewOwner"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "rebuildAfterActualRedisFlushPreservesPaidAllocationAndFencesOldMqAndCommands"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "unresolvedOrderAndUnknownInventoryKeepRebuildPausedUntilOriginalReleaseReceipt"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "lostInstallReplyCanOnlyQueryTheOriginalPlanAndNeverReinstall"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "sqlCommitFailureAfterRedisInstallRetainsPauseAndResumesWithoutRefilling"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "lostOpenReplyLeavesSqlPausedUntilTheSameInstalledEpochIsConfirmed"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleRecoveryIT.java",
+      "method": "concurrentRebuildersDispatchOnlyOneInstallForTheDurableSnapshot"
+    },
+    {
+      "source": "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/FlashSaleAdmissionClusterIT.java",
+      "method": "realClusterAcceptsSameSlotScriptAndRejectsCrossSlotKeys"
+    }
+  ],
+  "namedReferenceCount": 20,
+  "methodsExist": true,
+  "day41ArithmeticAndConfigurationChecked": true,
+  "performanceAuditScope": [
+    "README.md",
+    "docs/runbooks/day36-41",
+    "docs/reports/day41",
+    "docs/architecture/week6-flash-sale-correctness.md"
+  ],
+  "numericProductionQpsOrSlaClaimsRemoved": 0,
+  "reason": "No unsupported published numeric production QPS/SLA claim found in scoped review. Future targets and historical failures retained.",
+  "notMeasured": [
+    "new QPS/throughput",
+    "default 8/128 capacity",
+    "HA",
+    "end-to-end SLA",
+    "large-activity rebuild lock budget"
+  ]
+}

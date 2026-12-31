@@ -1,0 +1,161 @@
+{
+  "purpose": "Projection of existing Day41 raw data; not a new measurement",
+  "datasets": {
+    "local": {
+      "source": "docs/reports/day41/local/measurements.json",
+      "sha256": "f4e2bac233f04ca65684603ae1f32bc749697f5ab3594502bfde62ccdb5e98ea",
+      "configuration": {
+        "os": "Windows 11",
+        "java": "21.0.13",
+        "processors": 16,
+        "entryConcurrent": 4,
+        "pendingPerActivity": 24,
+        "saleQuotaAndPhysicalStock": 4,
+        "workerDelaysMs": 50,
+        "tomcatAcceptCount": 512
+      },
+      "rounds": [
+        {
+          "callers": 100,
+          "accepted": 4,
+          "expectedRejected": 96,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 0,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.04,
+          "confirmedOrderRateDurableAttempts": 1.0,
+          "observationMs": 1883.9149
+        },
+        {
+          "callers": 200,
+          "accepted": 4,
+          "expectedRejected": 196,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 0,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.02,
+          "confirmedOrderRateDurableAttempts": 1.0,
+          "observationMs": 1044.4352
+        },
+        {
+          "callers": 500,
+          "accepted": 4,
+          "expectedRejected": 496,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 0,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.008,
+          "confirmedOrderRateDurableAttempts": 1.0,
+          "observationMs": 30782.168
+        }
+      ]
+    },
+    "ci-round-1": {
+      "source": "docs/reports/day41/ci-round-1/measurements.json",
+      "sha256": "84036b93b3e26659f8f62004cb299648c2cd05b81024e5d995be5d915657eee6",
+      "configuration": {
+        "os": "Linux",
+        "java": "21.0.13.1",
+        "processors": 4,
+        "entryConcurrent": 4,
+        "pendingPerActivity": 24,
+        "saleQuotaAndPhysicalStock": 4,
+        "workerDelaysMs": 50,
+        "tomcatAcceptCount": 512
+      },
+      "rounds": [
+        {
+          "callers": 100,
+          "accepted": 10,
+          "expectedRejected": 90,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 6,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.04,
+          "confirmedOrderRateDurableAttempts": 0.4,
+          "observationMs": 30461.515172
+        },
+        {
+          "callers": 200,
+          "accepted": 10,
+          "expectedRejected": 190,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 6,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.02,
+          "confirmedOrderRateDurableAttempts": 0.4,
+          "observationMs": 30465.794594
+        },
+        {
+          "callers": 500,
+          "accepted": 18,
+          "expectedRejected": 482,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 14,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.008,
+          "confirmedOrderRateDurableAttempts": 0.2222222222222222,
+          "observationMs": 30910.398957
+        }
+      ]
+    },
+    "ci-round-2": {
+      "source": "docs/reports/day41/ci-round-2/measurements.json",
+      "sha256": "b649dd4cd5d0d63b25e6f9583e116721be596c739938b0868365e32a483fd0e0",
+      "configuration": {
+        "os": "Linux",
+        "java": "21.0.13.1",
+        "processors": 4,
+        "entryConcurrent": 4,
+        "pendingPerActivity": 24,
+        "saleQuotaAndPhysicalStock": 4,
+        "workerDelaysMs": 50,
+        "tomcatAcceptCount": 512
+      },
+      "rounds": [
+        {
+          "callers": 100,
+          "accepted": 6,
+          "expectedRejected": 94,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 2,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.04,
+          "confirmedOrderRateDurableAttempts": 0.6666666666666666,
+          "observationMs": 30549.645752
+        },
+        {
+          "callers": 200,
+          "accepted": 8,
+          "expectedRejected": 192,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 4,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.02,
+          "confirmedOrderRateDurableAttempts": 0.5,
+          "observationMs": 30632.768053
+        },
+        {
+          "callers": 500,
+          "accepted": 16,
+          "expectedRejected": 484,
+          "httpErrors": 0,
+          "confirmedOrders": 4,
+          "released": 12,
+          "unresolved": 0,
+          "confirmedOrderRateAllRequests": 0.008,
+          "confirmedOrderRateDurableAttempts": 0.25,
+          "observationMs": 30872.612885
+        }
+      ]
+    }
+  }
+}

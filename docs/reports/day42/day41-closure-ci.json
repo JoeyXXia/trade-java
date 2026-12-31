@@ -1,0 +1,22 @@
+{
+  "run": 52747711743,
+  "head_sha": "5dab80aa5d0fbcaa31e17c3d6c8a37486b19d185",
+  "status": "completed",
+  "conclusion": "success",
+  "updated_at": "2026-12-30T12:49:04Z",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/52747711743",
+  "jobs": [
+    {
+      "id": 163256546649,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163257165019,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}
