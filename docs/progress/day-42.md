@@ -34,4 +34,14 @@
 
 补丁后的本机前端使用 Node22.14.0/npm10.9.0，10 文件 33 项通过，构建 6.77 秒，high 审计退出 0（0 high/critical、4 moderate）。[前端实际摘录](../reports/day42/frontend-verification.txt)、[单包与三字段差异核验](../reports/day42/frontend-patch-verification.json)和[审计原 JSON](../reports/day42/frontend-audit-after.json)均保留。本机 npm ci 使用 ignore-scripts，远程仍按既有标准 npm ci 另行验收。除 web/package-lock.json 外，backend/web/deploy/POM/.mvn/.github/scripts 与 Day41 基线没有变更；初始文档候选树指纹不被这次补丁覆盖改写。
 
-工程版本及补丁后的远程验收状态将在取得真实结果后追加。第一周本人学习复现与 v0.1 仍待学习者记录。
+## 最终远程验收与 v0.6
+
+修正提交 `ed9afc5fc7ce18f30e703a4d3b6ddea7f239b884` 已正常推送 main。[CI52876297301](https://github.com/JoeyXXia/trade-java/actions/runs/52876297301) attempt1 completed/success，updated_at 为 2026-12-31T01:49:28Z（北京时间 09:49:28），checks163693822097、integration163694428057 均成功。标准 npm ci 后前端 10 文件 33 项、构建 4.05 秒、原 high 审计门槛通过，仍 4 moderate；两轮完整回归分别用时 **19:15 / 18:16**，各 Trade196、Inventory8、Provider8 共 **212 项真实 IT 和 14 项普通检查**，逐类失败/错误/跳过均 0。[逐类计数 JSON](../reports/day42/ci-verification.json)与[实际日志摘录](../reports/day42/ci-final-summary.txt)保留。
+
+完整回归照常执行既有负载类，未另设新压测方案。第一轮 100/200/500 档受理 9/14/19、429 为 91/186/481，第二轮受理 6/12/13、429 为 94/188/487；六档各确认 4 单，分别释放 5/10/15、2/8/9，系统错误/未决均 0。实际原始 JSON 分别在 [本次 CI1](../reports/day42/ci-round-1-load.json)与[本次 CI2](../reports/day42/ci-round-2-load.json)，不会替换复盘引用的 Day41 原文件或当作生产容量证明。
+
+旧库存 500 梯度本次两轮均 125 成功、375 库存不足，成功的 125 个唯一预占订单全部释放对账。本次没有池超时不抹掉 Day41 的 32 次和更早失败；日志仍有 36 行匹配 scheduled task error、162 行匹配 closed connection，行数不是独立事故数，未宣称修复。首次审计失败和集成跳过也保留。
+
+必要验收通过后，于北京时间 **09:51:10 创建并正常推送**注释工程标签 [v0.6](https://github.com/JoeyXXia/trade-java/tree/v0.6)，09:51:15 前已确认远端对象 `d7e94c23bf5458bd6e76d0089faab0c8e9de855d`，peeled 提交为已通过完整 CI 的 `ed9afc5fc7ce18f30e703a4d3b6ddea7f239b884`。v0.2–v0.5 对象与目标再次实核未变。确切 tagger 时间、远端对象和树指纹见[版本证据](../reports/day42/release-evidence.json)。结项只补文档与真实日志，不改已受测的业务、测试、锁文件、部署和工作流。标签触发的独立 [CI52881779316](https://github.com/JoeyXXia/trade-java/actions/runs/52881779316) 目前在途，结项文档 CI 也与上述源码成功分开跟踪，不预填其结果。
+
+Day42 工程及必要验收完成，下次先核对独立检查和在途工作，再推进 Day43；本轮不提前引入监控服务。第一周本人学习复现与 v0.1 仍待学习者记录。PDF/旧手册、.gitignore 和其他定时任务未改动。

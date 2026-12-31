@@ -1,0 +1,217 @@
+Day42 candidate CI verification recorded 2026-12-31T09:50:31.140183+08:00
+Source ed9afc5fc7ce18f30e703a4d3b6ddea7f239b884; run 52876297301 attempt 1 completed/success.
+https://github.com/JoeyXXia/trade-java/actions/runs/52876297301
+Updated_at 2026-12-31T01:49:28Z (UTC).
+Two complete reactors: each212 real IT +14 ordinary; all class-level failures/errors/skips zero.
+Existing load test reran as part of full regression; raw JSON in ci-round-1-load.json / ci-round-2-load.json.
+No new workload or production capacity assertion. Old inventory pool outcomes below are retained limitations.
+Warning matching lines, not incidents: {"scheduledErrorMatchingLines": 36, "closedConnectionMatchingLines": 162}. No lifecycle warning fix claimed.
+
+Checks excerpts:
+2026-12-31T01:10:23.4831888Z [INFO] BUILD SUCCESS
+2026-12-31T01:10:23.4833274Z [INFO] Total time:  41.319 s
+2026-12-31T01:10:27.6150336Z 4 moderate severity vulnerabilities
+2026-12-31T01:10:33.3622763Z  Test Files  10 passed (10)
+2026-12-31T01:10:33.3623338Z       Tests  33 passed (33)
+2026-12-31T01:10:40.5226237Z ✓ built in 4.05s
+2026-12-31T01:10:40.9440355Z 4 moderate severity vulnerabilities
+
+Integration excerpts (UTC):
+2026-12-31T01:12:02.4981156Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.294 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+2026-12-31T01:12:02.5203310Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:12:12.3369825Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.272 s -- in dev.commerceflow.payment.HealthEndpointTest
+2026-12-31T01:12:12.7153543Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:12:49.1045972Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.33 s -- in dev.commerceflow.payment.ProviderIntentsIT
+2026-12-31T01:12:49.4663289Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:13:11.7378901Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.62 s -- in dev.commerceflow.inventory.InventoryServiceIT
+2026-12-31T01:13:12.0741206Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:13:25.5065310Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.753 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+2026-12-31T01:13:25.5612600Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+2026-12-31T01:13:25.6016048Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+2026-12-31T01:13:29.7264924Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.112 s -- in dev.commerceflow.trade.HealthEndpointTest
+2026-12-31T01:13:29.7802385Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:14:11.4552175Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 40.73 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT
+2026-12-31T01:14:27.9525110Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.49 s -- in dev.commerceflow.trade.infrastructure.UserAuthenticationIT
+2026-12-31T01:14:42.6907051Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.73 s -- in dev.commerceflow.trade.infrastructure.CatalogIT
+2026-12-31T01:14:49.5482023Z DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+2026-12-31T01:14:49.5502721Z DAY40 CLUSTER sameSlotRebuild=true reconciledZeroNotFull=true oldReleaseFenced=true
+2026-12-31T01:14:49.5504092Z DAY37 CLUSTER singleMasterAllSlots=true sameSlotEval=ADMITTED crossSlot=CROSSSLOT largeBuyerIdExact=true oldEpochRejected=true replayAfterEnd=true
+2026-12-31T01:14:49.6894043Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.998 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+2026-12-31T01:15:09.8365295Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.15 s -- in dev.commerceflow.trade.infrastructure.CatalogCacheIT
+2026-12-31T01:15:24.2991303Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.46 s -- in dev.commerceflow.trade.infrastructure.AuthorizationIT
+2026-12-31T01:16:05.0220071Z DAY38 UNKNOWN remoteCommittedReplyLost=true waitingBeforeConfirmation=true sameCommandConfirmed=true stockEffects=1
+2026-12-31T01:16:05.7094985Z DAY38 QUOTA redisAdmitted=2 databaseQuota=1 sqlOrders=1 rejected=1 allocated=1 remoteReserved=1
+2026-12-31T01:16:06.3724885Z DAY38 CONSUMER rollbackOrdersQuotaInbox=true realQueueRewound=true retryOrders=1
+2026-12-31T01:16:06.9977842Z DAY38 GUARDS ownerOnly=true shippingImmutable=true changedEnvelopeRejected=true oldEpochRejected=true
+2026-12-31T01:16:07.6460349Z DAY38 MQ repeatedRealMessages=true queuedBeforeOrder=true sqlOrders=1 inbox=1 activityPrice=1200 remoteReserved=1 final=PENDING_PAYMENT
+2026-12-31T01:16:08.3446214Z DAY38 HANDOFF insertFailureRolledBackStateAndOutbox=true originalAttemptRetried=true sqlOrders=1
+2026-12-31T01:16:09.1109184Z DAY38 STOCK sqlOrders=2 physical=1 reserved=1 payableOrders=1 failedOrders=1 quotaHeldConservatively=2
+2026-12-31T01:16:13.5599265Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.26 s -- in dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT
+2026-12-31T01:17:38.8757187Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 85.30 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+2026-12-31T01:19:03.3644583Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 84.50 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+2026-12-31T01:19:03.5976910Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.242 s -- in dev.commerceflow.trade.infrastructure.RedisInfrastructureIT
+2026-12-31T01:19:58.7298905Z DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+2026-12-31T01:19:59.5621594Z DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+2026-12-31T01:20:00.3543258Z DAY40 LOST_OPEN redisOpenReplyLost=true sqlStillPaused=true originalEpochResume=true
+2026-12-31T01:20:01.1077265Z DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+2026-12-31T01:20:01.9568410Z DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+2026-12-31T01:20:02.6817787Z DAY40 SECOND_LOSS noInitReplay=true missingCheckpointRemainsPaused=true offlineRecoveryRequired=true
+2026-12-31T01:20:03.3828366Z DAY40 PAUSE newAttemptAdmissionCheckoutBlocked=true oldCheckpointNoEvent=true oldLeaseInvalidated=true retirementReceiptConstraint=true
+2026-12-31T01:20:04.1278815Z DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+2026-12-31T01:20:05.0826982Z DAY40 LOST_INSTALL actualRedisCommitReplyLost=true samePlanChecked=true noSecondInstall=true repeatAfterDebitKeepsZero=true
+2026-12-31T01:20:06.4617628Z DAY40 FLUSH realFlushDb=true paidAllocation=1 rebuiltRemaining=1 paidRecoveryQueueCleared=true oldMqOrders=0 oldAdmitReleaseInitFenced=true repeatDoesNotRefill=true
+2026-12-31T01:20:07.6752551Z DAY40 UNSETTLED provider503Paused=true inventory503Paused=true originalCloseAndReleaseRequired=true confirmedFinalRemaining=1
+2026-12-31T01:20:08.3316226Z DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+2026-12-31T01:20:17.2382325Z DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+2026-12-31T01:20:18.4222437Z DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+2026-12-31T01:20:19.4695013Z DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+2026-12-31T01:20:20.2076721Z DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+2026-12-31T01:20:21.0589275Z DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+2026-12-31T01:20:21.9927321Z DAY40 SQL_FAIL redisInstalledBeforeSql=true sqlPauseRetained=true retryOriginalSnapshot=true lateRealMqSealed=true
+2026-12-31T01:20:22.7370543Z DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true
+2026-12-31T01:20:23.4000311Z DAY40 GUARDS admin401403=true explicitPauseRequired=true allocationMismatchPaused=true
+2026-12-31T01:20:24.1882310Z DAY40 CONCURRENT rebuilders=4 durablePlans=1 installDispatches=1 terminalRetirements=1
+2026-12-31T01:20:28.5558598Z [INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 84.95 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-31T01:20:58.7099055Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.16 s -- in dev.commerceflow.trade.infrastructure.PaymentFlowIT
+2026-12-31T01:21:28.3489553Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.64 s -- in dev.commerceflow.trade.infrastructure.RefundFlowIT
+2026-12-31T01:21:57.4275266Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.07 s -- in dev.commerceflow.trade.infrastructure.NotificationInboxIT
+2026-12-31T01:22:27.3654981Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.94 s -- in dev.commerceflow.trade.infrastructure.FulfillmentIT
+2026-12-31T01:22:56.1141422Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.75 s -- in dev.commerceflow.trade.infrastructure.ReturnFlowIT
+2026-12-31T01:23:10.5665846Z DAY37 REPLAY requests=8 debits=1 originalRemainingSnapshot=1 currentRemaining=0
+2026-12-31T01:23:11.2285695Z DAY37 REPLY_LOSS actualSocketClosedAfterRedisReply=true http=503 lookup=ADMITTED debits=1
+2026-12-31T01:23:13.9631655Z DAY37 CONCURRENT buyers=12 quota=3 admitted=3 soldOut=9 remaining=0 stableReplay=true orders=0
+2026-12-31T01:23:15.3549079Z DAY37 GUARDS buyerBinding=true noTTL=true wrongTypeBlocked=true redisOutsideSqlTransaction=true
+2026-12-31T01:23:16.6136511Z DAY37 LOSS initializationReplyLost=true sqlClaim=true ledgerDeleted=true refillBlocked=true
+2026-12-31T01:23:16.9319161Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.82 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-31T01:23:33.8824218Z [INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.95 s -- in dev.commerceflow.trade.infrastructure.PricingIT
+2026-12-31T01:24:19.3696169Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.49 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+2026-12-31T01:24:35.8285163Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.45 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT
+2026-12-31T01:25:03.1685069Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.34 s -- in dev.commerceflow.trade.infrastructure.ScanCoordinatorIT
+2026-12-31T01:25:19.6795208Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.51 s -- in dev.commerceflow.trade.infrastructure.OrderCreationIT
+2026-12-31T01:25:33.8272049Z DAY40 MIGRATION populatedV25ToV26=true preparedPreserved=1 releaseReceiptsPreserved=2 initClaimPreserved=true inventedRetirements=0
+2026-12-31T01:25:43.2967863Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.61 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+2026-12-31T01:27:05.6221051Z DAY41 LOAD callers=100 accepted=9 confirmed=4 rejected=91 errors=0 unresolved=0
+2026-12-31T01:27:36.5575152Z DAY41 LOAD callers=200 accepted=14 confirmed=4 rejected=186 errors=0 unresolved=0
+2026-12-31T01:28:08.1966882Z DAY41 LOAD callers=500 accepted=19 confirmed=4 rejected=481 errors=0 unresolved=0
+2026-12-31T01:28:09.7189351Z DAY41 BACKLOG initial=23 concurrentNew=20 inserted=1 cap=24 sameBuyerOriginal=true afterOneOrderNewSlot=true
+2026-12-31T01:28:09.8096010Z DAY41 GATE busy429BeforeMutation=true retryAfter=1 anonymousAndBadJwt401=true beforeAccountLookup=true disabled401WhenAvailable=true reads200=true permitsReturned=true
+2026-12-31T01:28:09.9977537Z DAY41 DB_FAIL realConstraintFailure=true noIntentCommitted=true permitsReturned=true originalBuyerRetry=true
+2026-12-31T01:28:14.4028303Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 151.1 s -- in dev.commerceflow.trade.infrastructure.FlashSaleLoadIT
+2026-12-31T01:29:01.8977300Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 47.50 s -- in dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT
+2026-12-31T01:29:19.1989323Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.30 s -- in dev.commerceflow.trade.infrastructure.OutboxStoreIT
+2026-12-31T01:29:36.7140798Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.51 s -- in dev.commerceflow.trade.infrastructure.RocketMqTransportIT
+2026-12-31T01:29:50.7880926Z DAY10 concurrency=100 capacity=25 elapsedMs=461.623 p50Ms=299.976 p95Ms=440.247 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}
+2026-12-31T01:29:51.0105043Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}
+2026-12-31T01:29:51.0105574Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true
+2026-12-31T01:29:52.2897730Z DAY10 concurrency=200 capacity=50 elapsedMs=946.420 p50Ms=631.363 p95Ms=918.585 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}
+2026-12-31T01:29:52.7899650Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}
+2026-12-31T01:29:52.7900659Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true
+2026-12-31T01:29:55.4928473Z DAY10 concurrency=500 capacity=125 elapsedMs=2312.973 p50Ms=1459.642 p95Ms=2212.333 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-31T01:29:56.5620177Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-31T01:29:56.5620868Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-31T01:30:00.0795907Z [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.36 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationsIT
+2026-12-31T01:30:36.3867604Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.31 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT
+2026-12-31T01:30:50.7981693Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.41 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+2026-12-31T01:31:07.5799364Z [INFO] Tests run: 196, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:31:07.5858228Z [INFO] BUILD SUCCESS
+2026-12-31T01:31:07.5859148Z [INFO] Total time:  19:15 min
+2026-12-31T01:31:07.5859575Z [INFO] Finished at: 2026-12-31T01:31:07Z
+2026-12-31T01:31:10.2844910Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.273 s -- in dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest
+2026-12-31T01:31:10.3102739Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:31:13.9660773Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.800 s -- in dev.commerceflow.payment.HealthEndpointTest
+2026-12-31T01:31:14.3443185Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:31:33.3716314Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.03 s -- in dev.commerceflow.payment.ProviderIntentsIT
+2026-12-31T01:31:33.7213147Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:31:52.4610358Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.03 s -- in dev.commerceflow.inventory.InventoryServiceIT
+2026-12-31T01:31:52.7898752Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:31:56.3765755Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.747 s -- in dev.commerceflow.trade.inventory.InventoryCallPolicyTest
+2026-12-31T01:31:56.4380394Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in dev.commerceflow.trade.payments.PaymentProtocolTest
+2026-12-31T01:31:56.4658097Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in dev.commerceflow.trade.identity.TraceFilterTest
+2026-12-31T01:32:00.4084556Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.930 s -- in dev.commerceflow.trade.HealthEndpointTest
+2026-12-31T01:32:00.4683340Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:32:41.1672656Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 39.64 s -- in dev.commerceflow.trade.infrastructure.OutboxRelayIT
+2026-12-31T01:32:57.8950220Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.72 s -- in dev.commerceflow.trade.infrastructure.UserAuthenticationIT
+2026-12-31T01:33:13.5986266Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.71 s -- in dev.commerceflow.trade.infrastructure.CatalogIT
+2026-12-31T01:33:17.9198642Z DAY39 CLUSTER repeatedReturnCredit=1 oldAdmitSealed=true sameSlot=true
+2026-12-31T01:33:17.9199659Z DAY40 CLUSTER sameSlotRebuild=true reconciledZeroNotFull=true oldReleaseFenced=true
+2026-12-31T01:33:17.9200635Z DAY37 CLUSTER singleMasterAllSlots=true sameSlotEval=ADMITTED crossSlot=CROSSSLOT largeBuyerIdExact=true oldEpochRejected=true replayAfterEnd=true
+2026-12-31T01:33:18.0662735Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.465 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT
+2026-12-31T01:33:38.1239284Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.06 s -- in dev.commerceflow.trade.infrastructure.CatalogCacheIT
+2026-12-31T01:33:52.7088944Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.59 s -- in dev.commerceflow.trade.infrastructure.AuthorizationIT
+2026-12-31T01:34:33.1306898Z DAY38 UNKNOWN remoteCommittedReplyLost=true waitingBeforeConfirmation=true sameCommandConfirmed=true stockEffects=1
+2026-12-31T01:34:33.8114231Z DAY38 QUOTA redisAdmitted=2 databaseQuota=1 sqlOrders=1 rejected=1 allocated=1 remoteReserved=1
+2026-12-31T01:34:34.4835062Z DAY38 CONSUMER rollbackOrdersQuotaInbox=true realQueueRewound=true retryOrders=1
+2026-12-31T01:34:35.1082212Z DAY38 GUARDS ownerOnly=true shippingImmutable=true changedEnvelopeRejected=true oldEpochRejected=true
+2026-12-31T01:34:35.7581968Z DAY38 MQ repeatedRealMessages=true queuedBeforeOrder=true sqlOrders=1 inbox=1 activityPrice=1200 remoteReserved=1 final=PENDING_PAYMENT
+2026-12-31T01:34:36.4468489Z DAY38 HANDOFF insertFailureRolledBackStateAndOutbox=true originalAttemptRetried=true sqlOrders=1
+2026-12-31T01:34:37.1883260Z DAY38 STOCK sqlOrders=2 physical=1 reserved=1 payableOrders=1 failedOrders=1 quotaHeldConservatively=2
+2026-12-31T01:34:38.6280676Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.90 s -- in dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT
+2026-12-31T01:36:06.3673814Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 87.75 s -- in dev.commerceflow.trade.infrastructure.NotificationRecoveryIT
+2026-12-31T01:37:22.7711063Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 76.41 s -- in dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT
+2026-12-31T01:37:23.0397183Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.268 s -- in dev.commerceflow.trade.infrastructure.RedisInfrastructureIT
+2026-12-31T01:38:17.6041229Z DAY39 PAID actualProviderPaid=true noTokenReturn=true noQualificationReturn=true successLeavesRecoveryQueue=true
+2026-12-31T01:38:18.4419460Z DAY39 LATE_RESERVE cancelReceiptBeforeReturn=true delayedReserveRejected=true releasedOrderNotRevived=true
+2026-12-31T01:38:19.2346815Z DAY40 LOST_OPEN redisOpenReplyLost=true sqlStillPaused=true originalEpochResume=true
+2026-12-31T01:38:19.9194236Z DAY39 FENCING expiredOwnerCheckpoint=false expiredOwnerFinalize=false currentOwnerEventCount=1
+2026-12-31T01:38:20.7765160Z DAY39 CHECKPOINT preparedBeforeLua=true sqlFailureRetained=true concurrentScans=8 eventCount=1 orders=1 stockEffects=1
+2026-12-31T01:38:21.5138274Z DAY40 SECOND_LOSS noInitReplay=true missingCheckpointRemainsPaused=true offlineRecoveryRequired=true
+2026-12-31T01:38:22.2281132Z DAY40 PAUSE newAttemptAdmissionCheckoutBlocked=true oldCheckpointNoEvent=true oldLeaseInvalidated=true retirementReceiptConstraint=true
+2026-12-31T01:38:22.9615420Z DAY39 RELEASE_REPLY_LOSS redisReturned=true sqlHeldUntilConfirmation=true duplicateReturnCredit=0
+2026-12-31T01:38:23.9105182Z DAY40 LOST_INSTALL actualRedisCommitReplyLost=true samePlanChecked=true noSecondInstall=true repeatAfterDebitKeepsZero=true
+2026-12-31T01:38:25.3042542Z DAY40 FLUSH realFlushDb=true paidAllocation=1 rebuiltRemaining=1 paidRecoveryQueueCleared=true oldMqOrders=0 oldAdmitReleaseInitFenced=true repeatDoesNotRefill=true
+2026-12-31T01:38:26.5193333Z DAY40 UNSETTLED provider503Paused=true inventory503Paused=true originalCloseAndReleaseRequired=true confirmedFinalRemaining=1
+2026-12-31T01:38:27.1838004Z DAY39 MISSING_LEDGER noBlindCredit=true sqlQualificationHeld=true persistentRetryAndError=true rebuildDeferredToDay40=true
+2026-12-31T01:38:36.4226949Z DAY39 PROCESS actualTradeJarKilled=true redisCommitted=true sqlCheckpointAbsent=true originalAttemptRecovered=true eventCount=1 stockEffects=1
+2026-12-31T01:38:37.6538624Z DAY39 CLOSE provider503Held=true inventory503Held=true providerClosedAndReleaseReceiptRequired=true finalQuota=0 finalStock=0 tokenCredits=1
+2026-12-31T01:38:38.7085191Z DAY39 FINALIZE sqlFailureAfterRedisReturn=true tokenCredits=1 databaseReturns=1 qualifiedOnlyAfterCommit=true
+2026-12-31T01:38:39.4599864Z DAY39 LATE_MQ realBrokerDeliveryAfterSeal=true inboxAcknowledged=true orders=0 tokenCredits=1
+2026-12-31T01:38:40.3322516Z DAY39 LEGACY noInventedShipping=true expiredReturnedOnce=true newAttempt=true oldRetryDidNotClearNewBuyerBinding=true
+2026-12-31T01:38:41.2519701Z DAY40 SQL_FAIL redisInstalledBeforeSql=true sqlPauseRetained=true retryOriginalSnapshot=true lateRealMqSealed=true
+2026-12-31T01:38:41.9947120Z DAY39 CANCELED checkout401403404=true immutableShipping=true canceledBeforeAdmission=true credits=0 lateAdmitSealed=true sqlNullReceiptRejected=true
+2026-12-31T01:38:42.6690537Z DAY40 GUARDS admin401403=true explicitPauseRequired=true allocationMismatchPaused=true
+2026-12-31T01:38:43.4427714Z DAY40 CONCURRENT rebuilders=4 durablePlans=1 installDispatches=1 terminalRetirements=1
+2026-12-31T01:38:47.8377128Z [INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 84.79 s -- in dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT
+2026-12-31T01:39:17.6224086Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.79 s -- in dev.commerceflow.trade.infrastructure.PaymentFlowIT
+2026-12-31T01:39:47.6253292Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.00 s -- in dev.commerceflow.trade.infrastructure.RefundFlowIT
+2026-12-31T01:40:13.7652772Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.14 s -- in dev.commerceflow.trade.infrastructure.NotificationInboxIT
+2026-12-31T01:40:44.9096826Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.15 s -- in dev.commerceflow.trade.infrastructure.FulfillmentIT
+2026-12-31T01:41:13.6804400Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.77 s -- in dev.commerceflow.trade.infrastructure.ReturnFlowIT
+2026-12-31T01:41:27.5557735Z DAY37 REPLAY requests=8 debits=1 originalRemainingSnapshot=1 currentRemaining=0
+2026-12-31T01:41:28.2279846Z DAY37 REPLY_LOSS actualSocketClosedAfterRedisReply=true http=503 lookup=ADMITTED debits=1
+2026-12-31T01:41:30.9678495Z DAY37 CONCURRENT buyers=12 quota=3 admitted=3 soldOut=9 remaining=0 stableReplay=true orders=0
+2026-12-31T01:41:32.3658356Z DAY37 GUARDS buyerBinding=true noTTL=true wrongTypeBlocked=true redisOutsideSqlTransaction=true
+2026-12-31T01:41:33.6510970Z DAY37 LOSS initializationReplyLost=true sqlClaim=true ledgerDeleted=true refillBlocked=true
+2026-12-31T01:41:33.9827393Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.30 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT
+2026-12-31T01:41:50.7964924Z [INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.82 s -- in dev.commerceflow.trade.infrastructure.PricingIT
+2026-12-31T01:42:36.3776504Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.58 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT
+2026-12-31T01:42:52.5890628Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.21 s -- in dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT
+2026-12-31T01:43:19.4047537Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.82 s -- in dev.commerceflow.trade.infrastructure.ScanCoordinatorIT
+2026-12-31T01:43:36.1081974Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.70 s -- in dev.commerceflow.trade.infrastructure.OrderCreationIT
+2026-12-31T01:43:50.4380534Z DAY40 MIGRATION populatedV25ToV26=true preparedPreserved=1 releaseReceiptsPreserved=2 initClaimPreserved=true inventedRetirements=0
+2026-12-31T01:43:59.9866428Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.88 s -- in dev.commerceflow.trade.infrastructure.MySqlMigrationIT
+2026-12-31T01:45:23.0477784Z DAY41 LOAD callers=100 accepted=6 confirmed=4 rejected=94 errors=0 unresolved=0
+2026-12-31T01:45:53.8734546Z DAY41 LOAD callers=200 accepted=12 confirmed=4 rejected=188 errors=0 unresolved=0
+2026-12-31T01:46:25.3605330Z DAY41 LOAD callers=500 accepted=13 confirmed=4 rejected=487 errors=0 unresolved=0
+2026-12-31T01:46:27.1292080Z DAY41 BACKLOG initial=23 concurrentNew=20 inserted=1 cap=24 sameBuyerOriginal=true afterOneOrderNewSlot=true
+2026-12-31T01:46:27.2293067Z DAY41 GATE busy429BeforeMutation=true retryAfter=1 anonymousAndBadJwt401=true beforeAccountLookup=true disabled401WhenAvailable=true reads200=true permitsReturned=true
+2026-12-31T01:46:27.3947457Z DAY41 DB_FAIL realConstraintFailure=true noIntentCommitted=true permitsReturned=true originalBuyerRetry=true
+2026-12-31T01:46:33.3141283Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 153.3 s -- in dev.commerceflow.trade.infrastructure.FlashSaleLoadIT
+2026-12-31T01:47:21.3436300Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 48.03 s -- in dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT
+2026-12-31T01:47:38.5917156Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.25 s -- in dev.commerceflow.trade.infrastructure.OutboxStoreIT
+2026-12-31T01:47:55.9462181Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.34 s -- in dev.commerceflow.trade.infrastructure.RocketMqTransportIT
+2026-12-31T01:48:10.0958800Z DAY10 concurrency=100 capacity=25 elapsedMs=458.618 p50Ms=304.079 p95Ms=440.272 outcomes={INSUFFICIENT_STOCK=75, RESERVED=25}
+2026-12-31T01:48:10.2955901Z DAY10 concurrency=100 releaseOutcomes={RELEASED=100}
+2026-12-31T01:48:10.2957035Z DAY10 concurrency=100 releaseRequests=100 uniqueOrders=25 allOrdersReleased=true balancesReconciled=true
+2026-12-31T01:48:11.5968579Z DAY10 concurrency=200 capacity=50 elapsedMs=955.138 p50Ms=636.415 p95Ms=923.148 outcomes={INSUFFICIENT_STOCK=150, RESERVED=50}
+2026-12-31T01:48:12.0596105Z DAY10 concurrency=200 releaseOutcomes={RELEASED=200}
+2026-12-31T01:48:12.0596874Z DAY10 concurrency=200 releaseRequests=200 uniqueOrders=50 allOrdersReleased=true balancesReconciled=true
+2026-12-31T01:48:14.6995705Z DAY10 concurrency=500 capacity=125 elapsedMs=2279.616 p50Ms=1495.703 p95Ms=2204.254 outcomes={INSUFFICIENT_STOCK=375, RESERVED=125}
+2026-12-31T01:48:15.8003808Z DAY10 concurrency=500 releaseOutcomes={RELEASED=500}
+2026-12-31T01:48:15.8004490Z DAY10 concurrency=500 releaseRequests=500 uniqueOrders=125 allOrdersReleased=true balancesReconciled=true
+2026-12-31T01:48:19.3363540Z [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.41 s -- in dev.commerceflow.trade.infrastructure.InventoryReservationsIT
+2026-12-31T01:48:54.9191482Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.58 s -- in dev.commerceflow.trade.infrastructure.OrderClosureIT
+2026-12-31T01:49:09.4742310Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.56 s -- in dev.commerceflow.trade.infrastructure.TokenLifecycleIT
+2026-12-31T01:49:24.7591510Z [INFO] Tests run: 196, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T01:49:24.7667182Z [INFO] BUILD SUCCESS
+2026-12-31T01:49:24.7667964Z [INFO] Total time:  18:16 min
+2026-12-31T01:49:24.7668278Z [INFO] Finished at: 2026-12-31T01:49:24Z

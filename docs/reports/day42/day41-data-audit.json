@@ -51,7 +51,10 @@
           "confirmedOrderRateDurableAttempts": 1.0,
           "observationMs": 30782.168
         }
-      ]
+      ],
+      "sha256LfNormalized": "9e17d968ce333f71cdb63fe2314fba360c33d8071dfe19cd463431ded7210cfe",
+      "gitBlobAtDay41Base": "91a7716e431592e8e36081784e24117e5b373207",
+      "sha256Note": "sha256 fingerprints original working-tree bytes; sha256LfNormalized handles Git/Windows line endings"
     },
     "ci-round-1": {
       "source": "docs/reports/day41/ci-round-1/measurements.json",
@@ -103,7 +106,10 @@
           "confirmedOrderRateDurableAttempts": 0.2222222222222222,
           "observationMs": 30910.398957
         }
-      ]
+      ],
+      "sha256LfNormalized": "57549c16de7105c0eaa553f0c90fc50ccfc2a7aec16257776279a2e47a4f5348",
+      "gitBlobAtDay41Base": "ba46f37c3870d532bf494bdf0f2f953bd46a2c54",
+      "sha256Note": "sha256 fingerprints original working-tree bytes; sha256LfNormalized handles Git/Windows line endings"
     },
     "ci-round-2": {
       "source": "docs/reports/day41/ci-round-2/measurements.json",
@@ -155,7 +161,10 @@
           "confirmedOrderRateDurableAttempts": 0.25,
           "observationMs": 30872.612885
         }
-      ]
+      ],
+      "sha256LfNormalized": "93c04f200f30d8ac188a178e6bce4200abb223005823ec77aa850398bcc211e5",
+      "gitBlobAtDay41Base": "f2b93d3cbeb87dc1c9674991b1b152ef2dd6ecc3",
+      "sha256Note": "sha256 fingerprints original working-tree bytes; sha256LfNormalized handles Git/Windows line endings"
     }
   }
 }

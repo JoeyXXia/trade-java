@@ -32,7 +32,7 @@
 | INSTALL，持久新计划的第一次派发 | 新 control 先切新 epoch 且 PAUSED，再安装对账余额 | SQL 的 first 只允许一次派发；重复请求 CHECK |
 | CHECK / OPEN，同一已安装计划 | 验 epoch、配置、initial；OPEN 打开 Redis gate | missing ledger 仍停；OPEN 重试不重新安装、不重设 remaining |
 
-Lua 脚本提供本次 Redis 执行的串行化，不能当作跨 MySQL/MQ/Inventory 的提交协议。INIT/INSTALL 包含多次 Redis 写命令，不能把脚本报错称为自动回滚；实现以缺键、不一致或 PAUSED 保守拒绝后续入场。单主全槽 Cluster 实验只证明同槽 EVAL 与 CROSSSLOT 反例，多主路由和故障转移未验。
+Lua 脚本提供本次 Redis 执行的串行化，不能当作跨 MySQL/MQ/Inventory 的提交协议。INIT/INSTALL 包含多次 Redis 写命令，不能把脚本报错称为自动回滚；实现以缺键、不一致或 PAUSED 保守拒绝后续入场。Redis 的执行与回滚区别可参阅 [Redis 官方说明](https://redis.io/blog/you-dont-need-transaction-rollbacks-in-redis/)。单主全槽 Cluster 实验只证明同槽 EVAL 与 CROSSSLOT 反例，多主路由和故障转移未验。
 
 ## SQL 工作流与租约
 

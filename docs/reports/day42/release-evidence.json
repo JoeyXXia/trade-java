@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-12-31T09:52:28.051360+08:00",
+  "tag": "v0.6",
+  "object": "d7e94c23bf5458bd6e76d0089faab0c8e9de855d",
+  "commit": "ed9afc5fc7ce18f30e703a4d3b6ddea7f239b884",
+  "taggerTime": "2026-12-31T09:51:10+08:00",
+  "verifiedSourceCI": 52876297301,
+  "verifiedSourceCIConclusion": "success",
+  "remoteTags": {
+    "refs/tags/v0.2": "f3ba960d6bf33d429173a84f54df9044034213bb",
+    "refs/tags/v0.2^{}": "8fab2bde86b0ce7e1b151e4cf60711ed2e4fbe84",
+    "refs/tags/v0.3": "4f9a348ae7e25d1ed98a963d834c402c00384f71",
+    "refs/tags/v0.3^{}": "b27f29695d4801cff45988ad501fa75618ff2370",
+    "refs/tags/v0.4": "5be735ac614956738c152f264bc574dff7f1c1ad",
+    "refs/tags/v0.4^{}": "9ab815329dee6e37f22d877d90efc8407c47812a",
+    "refs/tags/v0.5": "e73167509efebf651592a7dce69b548f7f924b3f",
+    "refs/tags/v0.5^{}": "5ef3c1bf495474120702dfa1f2f7b8df52b2cc21",
+    "refs/tags/v0.6": "d7e94c23bf5458bd6e76d0089faab0c8e9de855d",
+    "refs/tags/v0.6^{}": "ed9afc5fc7ce18f30e703a4d3b6ddea7f239b884"
+  },
+  "historicalTagsUnchanged": true,
+  "testedTrees": {
+    "backend": "c44cef5b2f389e7495cf6de2d4677311fa721b34",
+    "web": "b668ca5dda18c216026364d310aa0e0395596d63",
+    "deploy": "ce4fa0ebf552edcfa2dd19f6e7bc9fe2e26ea6ec",
+    "pom.xml": "8a15239655fa1f280c91174e552d741c69e4417e",
+    ".mvn": "9167846c87c14bd45f5f896c2d2ac57d294651bb",
+    ".github": "ed063fb65c54a963f2afa7fdf18d8267c7f3afaf",
+    "scripts": "5b128ac359ceb9ad87fd759e949351b82099fc88"
+  },
+  "changedRuntimeTestConfigPathsSinceDay41": [
+    "web/package-lock.json"
+  ],
+  "closingWorkRuntimeTreeUnchanged": true
+}
