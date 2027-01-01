@@ -1,0 +1,692 @@
+{
+  "source": "29794aeeb6b6958036b8b9963b705c92d1735428",
+  "run": 53104649627,
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "updated_at": "2027-01-01T07:48:58Z",
+  "url": "https://github.com/JoeyXXia/trade-java/actions/runs/53104649627",
+  "jobs": {
+    "checks": 164445009440,
+    "integration": 164445372140
+  },
+  "reactorDurations": [
+    "21:08 min",
+    "19:02 min"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "realIT": 219,
+      "ordinary": 17,
+      "classes": [
+        {
+          "name": "dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.334 s"
+        },
+        {
+          "name": "dev.commerceflow.payment.HealthEndpointTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "3.417 s"
+        },
+        {
+          "name": "dev.commerceflow.payment.ProviderIntentsIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "35.07 s"
+        },
+        {
+          "name": "dev.commerceflow.inventory.InventoryServiceIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "18.40 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.inventory.InventoryCallPolicyTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "2.741 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.payments.PaymentProtocolTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.055 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.identity.TraceFilterTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.026 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.observability.MetricsConfigurationTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.063 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.HealthEndpointTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "3.721 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OutboxRelayIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "40.01 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.UserAuthenticationIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "16.70 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.CatalogIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "16.02 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "7.677 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.CatalogCacheIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "19.54 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.AuthorizationIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "22.33 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "92.89 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.NotificationRecoveryIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "93.89 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "92.77 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.RedisInfrastructureIT",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.267 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "97.71 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.PaymentFlowIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "28.85 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.RefundFlowIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "28.78 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OrderSqlMvccIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "25.59 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.NotificationInboxIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "25.30 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FulfillmentIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "28.75 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.ReturnFlowIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "25.85 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "19.52 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.PricingIT",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "15.66 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "43.05 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "15.61 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.ScanCoordinatorIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "27.06 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OrderCreationIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "16.35 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.MySqlMigrationIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "23.94 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleLoadIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "150.1 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "47.26 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OutboxStoreIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "17.38 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.RocketMqTransportIT",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "17.84 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.InventoryReservationsIT",
+          "tests": 14,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "23.73 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OrderClosureIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "51.09 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.TokenLifecycleIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "16.41 s"
+        }
+      ],
+      "monitoring": "DAY43 MONITORING realPrometheus=true targetsUp=3 durableQueueSeries=6 realGrafana=true provisionedPanels=8 datasourceQuery=true publishedLoopbackOnly=true collectorHost=host.testcontainers.internal",
+      "traceProof": "DAY43 TRACE trace=0dd37226-8322-40f8-b9b1-54cbf0cadd4b realMq=true failedOrder=RESERVATION_FAILED inventoryReceiptSameTrace=true diagnosticMain404=true labelsBounded=true snapshotFailureNaN=true",
+      "sqlObservationsFile": "ci-round-1-sql-observations.json",
+      "loadFile": "ci-round-1-load.json"
+    },
+    {
+      "round": 2,
+      "realIT": 219,
+      "ordinary": 17,
+      "classes": [
+        {
+          "name": "dev.commerceflow.contracts.inventory.v1.InventoryV1ContractTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.268 s"
+        },
+        {
+          "name": "dev.commerceflow.payment.HealthEndpointTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "2.862 s"
+        },
+        {
+          "name": "dev.commerceflow.payment.ProviderIntentsIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "17.19 s"
+        },
+        {
+          "name": "dev.commerceflow.inventory.InventoryServiceIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "21.76 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.inventory.InventoryCallPolicyTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "2.741 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.payments.PaymentProtocolTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.058 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.identity.TraceFilterTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.038 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.observability.MetricsConfigurationTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.062 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.HealthEndpointTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "4.101 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OutboxRelayIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "41.88 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.UserAuthenticationIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "17.27 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.CatalogIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "15.41 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleAdmissionClusterIT",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "4.869 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.CatalogCacheIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "20.92 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.AuthorizationIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "13.40 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleOrdersIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "61.60 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.NotificationRecoveryIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "84.31 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.InventoryDiscoveryIT",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "77.56 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.RedisInfrastructureIT",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "0.348 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleRecoveryIT",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "81.66 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.PaymentFlowIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "27.20 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.RefundFlowIT",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "34.87 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OrderSqlMvccIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "28.08 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.NotificationInboxIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "27.06 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FulfillmentIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "27.62 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.ReturnFlowIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "26.07 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleAdmissionIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "20.83 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.PricingIT",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "16.12 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.InventoryReservationSagaIT",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "47.09 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleAttemptsIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "16.22 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.ScanCoordinatorIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "26.32 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OrderCreationIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "15.23 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.MySqlMigrationIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "26.48 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.FlashSaleLoadIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "150.2 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.BrokerFailureWindowsIT",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "44.27 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OutboxStoreIT",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "16.39 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.RocketMqTransportIT",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "20.55 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.InventoryReservationsIT",
+          "tests": 14,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "23.18 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.OrderClosureIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "33.08 s"
+        },
+        {
+          "name": "dev.commerceflow.trade.infrastructure.TokenLifecycleIT",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "elapsed": "13.97 s"
+        }
+      ],
+      "monitoring": "DAY43 MONITORING realPrometheus=true targetsUp=3 durableQueueSeries=6 realGrafana=true provisionedPanels=8 datasourceQuery=true publishedLoopbackOnly=true collectorHost=host.testcontainers.internal",
+      "traceProof": "DAY43 TRACE trace=4ead76d7-0611-4bcb-b236-2baf432f6773 realMq=true failedOrder=RESERVATION_FAILED inventoryReceiptSameTrace=true diagnosticMain404=true labelsBounded=true snapshotFailureNaN=true",
+      "sqlObservationsFile": "ci-round-2-sql-observations.json",
+      "loadFile": "ci-round-2-load.json"
+    }
+  ],
+  "frontend": {
+    "files": 10,
+    "tests": 33,
+    "buildSeconds": 3.12,
+    "auditHighGate": "passed",
+    "moderate": 4
+  },
+  "warningMatchingLinesNotIncidents": {
+    "scheduledTaskMatchingLines": 36,
+    "closedConnectionMatchingLines": 178
+  }
+}

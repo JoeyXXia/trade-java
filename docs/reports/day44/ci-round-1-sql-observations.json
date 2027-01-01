@@ -1,0 +1,480 @@
+{
+  "readCommitted": [
+    {
+      "action": "A/B connection ids",
+      "elapsedMicros": 12660,
+      "value": [
+        18,
+        19
+      ],
+      "sequence": 1
+    },
+    {
+      "action": "A initial snapshot",
+      "elapsedMicros": 13558,
+      "value": "before",
+      "sequence": 2
+    },
+    {
+      "action": "A initial range count",
+      "elapsedMicros": 14014,
+      "value": 0,
+      "sequence": 3
+    },
+    {
+      "action": "B committed update and insert",
+      "elapsedMicros": 16047,
+      "value": [
+        1,
+        20001
+      ],
+      "sequence": 4
+    },
+    {
+      "action": "A second consistent read",
+      "elapsedMicros": 16352,
+      "value": "after",
+      "sequence": 5
+    },
+    {
+      "action": "A second range count",
+      "elapsedMicros": 16649,
+      "value": 1,
+      "sequence": 6
+    },
+    {
+      "action": "A current read FOR UPDATE",
+      "elapsedMicros": 16904,
+      "value": "after",
+      "sequence": 7
+    },
+    {
+      "action": "A consistent read after locking read",
+      "elapsedMicros": 17149,
+      "value": "after",
+      "sequence": 8
+    },
+    {
+      "action": "A sees own update based on latest row",
+      "elapsedMicros": 17866,
+      "value": "after-own",
+      "sequence": 9
+    },
+    {
+      "action": "A rollback",
+      "elapsedMicros": 18332,
+      "value": "own write discarded; B commit retained",
+      "sequence": 10
+    }
+  ],
+  "repeatableRead": [
+    {
+      "action": "A/B connection ids",
+      "elapsedMicros": 10382,
+      "value": [
+        20,
+        21
+      ],
+      "sequence": 1
+    },
+    {
+      "action": "A initial snapshot",
+      "elapsedMicros": 10975,
+      "value": "before",
+      "sequence": 2
+    },
+    {
+      "action": "A initial range count",
+      "elapsedMicros": 11368,
+      "value": 0,
+      "sequence": 3
+    },
+    {
+      "action": "B committed update and insert",
+      "elapsedMicros": 13270,
+      "value": [
+        2,
+        20002
+      ],
+      "sequence": 4
+    },
+    {
+      "action": "A second consistent read",
+      "elapsedMicros": 13601,
+      "value": "before",
+      "sequence": 5
+    },
+    {
+      "action": "A second range count",
+      "elapsedMicros": 13929,
+      "value": 0,
+      "sequence": 6
+    },
+    {
+      "action": "A current read FOR UPDATE",
+      "elapsedMicros": 14254,
+      "value": "after",
+      "sequence": 7
+    },
+    {
+      "action": "A consistent read after locking read",
+      "elapsedMicros": 14530,
+      "value": "before",
+      "sequence": 8
+    },
+    {
+      "action": "A sees own update based on latest row",
+      "elapsedMicros": 15365,
+      "value": "after-own",
+      "sequence": 9
+    },
+    {
+      "action": "A rollback",
+      "elapsedMicros": 15754,
+      "value": "own write discarded; B commit retained",
+      "sequence": 10
+    }
+  ],
+  "snapshotCreation": [
+    {
+      "action": "A START TRANSACTION",
+      "elapsedMicros": 10555,
+      "value": "no consistent table read yet",
+      "sequence": 1
+    },
+    {
+      "action": "B commit",
+      "elapsedMicros": 37187,
+      "value": "committed-before-first-read",
+      "sequence": 2
+    },
+    {
+      "action": "A first consistent read",
+      "elapsedMicros": 38056,
+      "value": "committed-before-first-read",
+      "sequence": 3
+    }
+  ],
+  "primaryKeyLockWait": [
+    {
+      "action": "A holds X lock",
+      "elapsedMicros": 15721,
+      "value": 24,
+      "sequence": 1
+    },
+    {
+      "action": "observer verified B waiting on A",
+      "elapsedMicros": 25586,
+      "value": "trade_order:PRIMARY:X,REC_NOT_GAP",
+      "sequence": 2
+    },
+    {
+      "action": "A commit releases lock",
+      "elapsedMicros": 26445,
+      "value": 24,
+      "sequence": 3
+    },
+    {
+      "action": "B update and commit completed",
+      "elapsedMicros": 27415,
+      "value": 25,
+      "sequence": 4
+    }
+  ],
+  "plans": {
+    "existingDetail": {
+      "sql": "SELECT id,state,receiver,address,created_at FROM trade_order WHERE id=101 AND buyer_id=1",
+      "analyze": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0.00443..0.00447 rows=1 loops=1)\n",
+      "json": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "1.00"
+          },
+          "table": {
+            "table_name": "trade_order",
+            "access_type": "const",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_order_buyer"
+            ],
+            "key": "PRIMARY",
+            "used_key_parts": [
+              "id"
+            ],
+            "key_length": "8",
+            "ref": [
+              "const"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "0.00",
+              "eval_cost": "0.10",
+              "prefix_cost": "0.00",
+              "data_read_per_join": "2K"
+            },
+            "used_columns": [
+              "id",
+              "buyer_id",
+              "state",
+              "receiver",
+              "address",
+              "created_at"
+            ]
+          }
+        }
+      },
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "trade_order",
+          "partitions": null,
+          "type": "const",
+          "possible_keys": "PRIMARY,ix_order_buyer",
+          "key": "PRIMARY",
+          "key_len": "8",
+          "ref": "const",
+          "rows": 1,
+          "filtered": 100,
+          "Extra": null
+        }
+      ]
+    },
+    "candidateBuyerPageNotAnApi": {
+      "sql": "SELECT id,state,created_at FROM trade_order WHERE buyer_id=1 ORDER BY id DESC LIMIT 20",
+      "analyze": "-> Limit: 20 row(s)  (cost=62.5 rows=20) (actual time=0.0338..0.0597 rows=20 loops=1)\n    -> Index lookup on trade_order using ix_order_buyer (buyer_id=1) (reverse)  (cost=62.5 rows=102) (actual time=0.0328..0.0579 rows=20 loops=1)\n",
+      "json": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "62.54"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "trade_order",
+              "access_type": "ref",
+              "possible_keys": [
+                "ix_order_buyer"
+              ],
+              "key": "ix_order_buyer",
+              "used_key_parts": [
+                "buyer_id"
+              ],
+              "key_length": "8",
+              "ref": [
+                "const"
+              ],
+              "rows_examined_per_scan": 102,
+              "rows_produced_per_join": 102,
+              "filtered": "100.00",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "52.34",
+                "eval_cost": "10.20",
+                "prefix_cost": "62.54",
+                "data_read_per_join": "241K"
+              },
+              "used_columns": [
+                "id",
+                "buyer_id",
+                "state",
+                "created_at"
+              ]
+            }
+          }
+        }
+      },
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "trade_order",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "ix_order_buyer",
+          "key": "ix_order_buyer",
+          "key_len": "8",
+          "ref": "const",
+          "rows": 102,
+          "filtered": 100,
+          "Extra": "Backward index scan"
+        }
+      ]
+    },
+    "existingSagaExpiryScan": {
+      "sql": "SELECT id,buyer_id FROM trade_order WHERE state='RESERVING' AND created_at<=TIMESTAMPADD(MINUTE,-15,CURRENT_TIMESTAMP(6)) ORDER BY created_at,id LIMIT 50",
+      "analyze": "-> Limit: 50 row(s)  (cost=357 rows=50) (actual time=0.584..0.59 rows=50 loops=1)\n    -> Index range scan on trade_order using ix_trade_order_state_created over (state = 'RESERVING' AND created_at <= '2027-01-01 07:04:58.462474'), with index condition: ((trade_order.state = 'RESERVING') and (trade_order.created_at <= <cache>((now(6) + interval -(15) minute))))  (cost=357 rows=500) (actual time=0.578..0.582 rows=50 loops=1)\n",
+      "json": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "357.10"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "trade_order",
+              "access_type": "range",
+              "possible_keys": [
+                "ix_trade_order_state_created"
+              ],
+              "key": "ix_trade_order_state_created",
+              "used_key_parts": [
+                "state",
+                "created_at"
+              ],
+              "key_length": "137",
+              "rows_examined_per_scan": 500,
+              "rows_produced_per_join": 500,
+              "filtered": "100.00",
+              "index_condition": "((`cf_sql_mvcc`.`trade_order`.`state` = 'RESERVING') and (`cf_sql_mvcc`.`trade_order`.`created_at` <= <cache>((now(6) + interval -(15) minute))))",
+              "cost_info": {
+                "read_cost": "307.10",
+                "eval_cost": "50.00",
+                "prefix_cost": "357.10",
+                "data_read_per_join": "1M"
+              },
+              "used_columns": [
+                "id",
+                "buyer_id",
+                "state",
+                "created_at"
+              ]
+            }
+          }
+        }
+      },
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "trade_order",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "ix_trade_order_state_created",
+          "key": "ix_trade_order_state_created",
+          "key_len": "137",
+          "ref": null,
+          "rows": 500,
+          "filtered": 100,
+          "Extra": "Using index condition"
+        }
+      ]
+    }
+  },
+  "indexes": [
+    {
+      "Table": "trade_order",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 10203,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "trade_order",
+      "Non_unique": 1,
+      "Key_name": "ix_order_buyer",
+      "Seq_in_index": 1,
+      "Column_name": "buyer_id",
+      "Collation": "A",
+      "Cardinality": 100,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "trade_order",
+      "Non_unique": 1,
+      "Key_name": "ix_order_buyer",
+      "Seq_in_index": 2,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 10000,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "trade_order",
+      "Non_unique": 1,
+      "Key_name": "ix_trade_order_state_created",
+      "Seq_in_index": 1,
+      "Column_name": "state",
+      "Collation": "A",
+      "Cardinality": 2,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "trade_order",
+      "Non_unique": 1,
+      "Key_name": "ix_trade_order_state_created",
+      "Seq_in_index": 2,
+      "Column_name": "created_at",
+      "Collation": "A",
+      "Cardinality": 10000,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "trade_order",
+      "Non_unique": 1,
+      "Key_name": "ix_trade_order_state_created",
+      "Seq_in_index": 3,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 10000,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "queryCounts": {
+    "interpretation": "No per-line N+1; calling detail per order is 3N SELECTs. No order-list API or batch optimization added.",
+    "tenDetails": 30,
+    "oneLineDetail": 3,
+    "measurement": "MySQL session Com_select delta around real Spring-proxied OrderService.get in one bound transaction",
+    "fiveLineDetail": 3
+  }
+}

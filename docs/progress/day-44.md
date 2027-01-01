@@ -36,7 +36,21 @@ RC 观察 before→after、新匹配行 0→1；RR before→before、0→0，锁
 
 订单详情 1/5 明细均 3 个服务端 SELECT，循环十单 30 个，识别逐单调用的 3N 增长。三条诊断查询本机计划分别为 PRIMARY/const、ix_order_buyer/ref 倒序、ix_trade_order_state_created/range；原始 JSON 同时保留估计 rows/cost 和 ANALYZE 实际行数/时间。本次候选分页不是已有 API；没有调整索引或发布生产性能改善数字。
 
-原有完整 CI 将独立核验两次全 reactor，当前不预填远程成功。
+## 完整远程验收与结项
+
+三组正常提交为 [59c0d7c 实验](https://github.com/JoeyXXia/trade-java/commit/59c0d7c1ae3440f3046febc4da1a8cd43d3672ea)、[d76bdc9 归档与复现](https://github.com/JoeyXXia/trade-java/commit/d76bdc974d49b224a46a45e898e6839ce22903e7)、[29794ae 本机证据](https://github.com/JoeyXXia/trade-java/commit/29794aeeb6b6958036b8b9963b705c92d1735428)，已正常推送 main。受测源为 `29794aeeb6b6958036b8b9963b705c92d1735428`。[CI53104649627](https://github.com/JoeyXXia/trade-java/actions/runs/53104649627) attempt1 已独立核对 completed/success，updated_at 为 **2027-01-01T07:48:58Z（北京时间15:48:58）**；checks164445009440、integration164445372140 均成功。
+
+两次完整 reactor 分别 **21分08秒 / 19分02秒**，每轮 Trade203、Inventory8、provider8，共 **219项真实IT及17项普通检查**，逐类失败/错误/跳过均0。新增 SQL 类两轮均六项通过，类级耗时25.59秒/28.08秒，不当作 SQL 查询延迟；前端10文件33项、构建3.12秒及原 high 审计门槛通过，四项中危保留。[逐类 CI 结果](../reports/day44/ci-verification.json)、[实际日志摘录](../reports/day44/ci-final-summary.txt)归档，不以本机结果替代远程。
+
+[第一轮 SQL 原始观察](../reports/day44/ci-round-1-sql-observations.json)和[第二轮](../reports/day44/ci-round-2-sql-observations.json)均保留 RC/RR、BEGIN/首次读、真实主键 X 等待、所有计划/索引、3/3/30 SELECT 计数。两轮旧 Day43 观测仍通过：Linux Testcontainers 受控 host forwarding 下真实 Prometheus 三目标 up1、六队列、Grafana 八面板及数据源查询；真实失败下单的 MQ/Inventory trace、回执、默认诊断隔离、低基数标签及 SQL 故障 NaN/恢复等均通过。不称生产 Linux Compose、容量或全链路 spans 验收。
+
+原 Day41 压力类随全量回归重跑：[本次 CI 第一轮原始样本](../reports/day44/ci-round-1-load.json)、[第二轮](../reports/day44/ci-round-2-load.json)独立保留。100/200/500 档第一轮受理5/12/18、429为95/188/482、各确认4单、释放1/8/14；第二轮受理4/11/13、429为96/189/487、各确认4、释放0/7/9；六档系统错误/未决均0。仍为既有小额度实验配置的回归，不替换 Day41、不证明默认8/128或整站容量。旧库存500档两轮均125 RESERVED/375不足，125个唯一预占全部释放对账；重复释放请求500不等于500个订单。
+
+本次日志匹配36行 scheduled task error、178行 closed connection，行数不是独立事故数，没有声称修复。Day40/41及更早的池超时、释放失败与其他历史边界继续保留。没有做索引优化、JFR 或连接池治理，不预支 Day45–47。
+
+收尾前正常 fetch，main 与受测源一致、无分叉；实际 ls-remote 逐一核对 v0.2–v0.6 对象和 peeled 目标与 Day43 原证据相同，未移动或新增标签。结项仅补本日文档/真实 CI 数据，运行代码、测试、部署、前端及 CI 配置与受测源保持一致；结项文档的独立 CI 另行跟踪，不预填结果、不为每次绿色状态循环提交。
+
+Day44 工程及必要验收完成，本轮不开始 Day45。下次先核对结项独立 CI 与在途工作，失败先续 Day44；确认完成后再选择最早未完 Day45。本人双会话复现单列待办，不冒充用户已操作。
 
 ## 范围与学习边界
 
