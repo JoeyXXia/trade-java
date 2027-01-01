@@ -1,0 +1,78 @@
+{
+  "command": "./mvnw.cmd -B -ntp -pl backend/trade-service -am -Pintegration -Dit.test=OrderSqlMvccIT -Dfailsafe.failIfNoSpecifiedTests=false verify",
+  "result": "success",
+  "totalTime": "01:48 min",
+  "finishedAt": "2027-01-01T15:04:04+08:00",
+  "realIT": 6,
+  "ordinary": 10,
+  "classes": [
+    {
+      "name": "dev.commerceflow.trade.HealthEndpointTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed": "8.517 s"
+    },
+    {
+      "name": "dev.commerceflow.trade.identity.TraceFilterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed": "0.017 s"
+    },
+    {
+      "name": "dev.commerceflow.trade.inventory.InventoryCallPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed": "2.703 s"
+    },
+    {
+      "name": "dev.commerceflow.trade.observability.MetricsConfigurationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed": "0.022 s"
+    },
+    {
+      "name": "dev.commerceflow.trade.payments.PaymentProtocolTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed": "0.009 s"
+    },
+    {
+      "name": "dev.commerceflow.trade.infrastructure.OrderSqlMvccIT",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed": "79.63 s"
+    }
+  ],
+  "rawEvidenceSha256": "c74330e3ac4cbd5f9c7a34478fab5c421e2a3d3d30817c0357030ae14aa7d0cf",
+  "sourceLFHashes": {
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/OrderSqlMvccIT.java": "266af68af4f7cb52a853241b698625a1ff397812df4d32ac3a60771b219cbcee",
+    ".github/workflows/ci.yml": "4e24cabc555af847f667aa80abf4bbff3d0ba38ec49116bc17323a8b74901e59"
+  },
+  "runtimeChanges": "none; test-only fixture, diagnostics and CI artifact path",
+  "scope": "Selected trade-service only; not a local full reactor or capacity benchmark",
+  "priorAttempts": [
+    {
+      "result": "testCompile failure",
+      "elapsedSeconds": 30.578,
+      "reason": "Price.items() does not exist; corrected to lines()"
+    },
+    {
+      "result": "cancelled during fixture; not passed",
+      "reason": "Per-row autocommit seed; operator terminated verified own test JVM PID38100; changed fixture to 500-order transactions",
+      "observedOrders": 3923,
+      "observedLines": 10500
+    }
+  ]
+}

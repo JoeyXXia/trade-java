@@ -1,0 +1,4 @@
+2027-01-01 Day44 local attempts
+1. testCompile failed after 30.578s: Price.items() missing. Fixed test to use existing Price.lines(). No new IT executed.
+2. Real MySQL started, per-row autocommit fixture still constructing. Read-only progress observation: 3923 orders/10500 lines. Verified own Failsafe JVM PID38100 and terminated it; fork failure exit1, no six-case success claimed. Changed only fixture to 500-order transactions, and explicit BETWEEN predicate. Full failed logs remain ignored locally.
+3. New run succeeded: six real IT and ten ordinary tests, no failures/errors/skips, total01:48, finished2027-01-01T15:04:04+08:00. No before/after throughput comparison inferred from cancelled run.
