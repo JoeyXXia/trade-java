@@ -57,3 +57,9 @@
 2027-01-01收尾时再次正常fetch核对main为受测源，远程v0.2–v0.6全部对象与peeled目标实核不变；[结项树与历史标签核对](../reports/day43/closure-evidence.json)保留。结项只更新本日文档和真实CI数据，backend/web/deploy/POM/.mvn/.github/scripts与已通过两轮CI的2d2完全一致；结项文档独立CI另行跟踪，不能预填通过。不新建或移动工程标签，不补学习v0.1。
 
 Day43工程及必要验收完成。下次先核对结项独立CI与在途工作，再选Day44；本轮不推进Day44，不修改工作日08:55/14:55或独立周日15:25PDF任务。个人复现与v0.1仍单列。未接入W3C spans/支付全链追踪、跨主机鉴权、浏览器视觉验收或生产容量认证，运行说明继续明确这些边界。
+
+## 2027-01-01 结项独立检查跟进
+
+结项 `6ba382dbee1874b8a3a6d988b3a04431613fbb5e` 的 [CI53063299280](https://github.com/JoeyXXia/trade-java/actions/runs/53063299280) attempt1 completed/failure，updated_at为2027-01-01T00:37:57Z。checks164313233949在读取Boot3.5.16父POM时遇到Maven Central **HTTP429**，构建未能读取项目；本次后端/前端测试未开始，integration164313624854跳过。该结果与受测源2d2的两轮成功独立记录，不能把跳过算成通过，也不能据此声称业务回归失败。
+
+已尝试通过连接器正常重跑失败作业，但GitHub返回403 Resource not accessible by integration，未执行重跑。仅将[真实失败摘录](../reports/day43/closure-central429.txt)及本段正常提交，触发原工作流；不创建空提交，不安装工具、不读取凭据、不更换依赖/镜像/仓库或放松检查。新提交的结果以其GitHub Actions及后续任务状态记录为准；本段写入时尚未预填恢复成功。若同样限流再次出现，不用重复文档提交循环触发。本轮继续收尾Day43，不开始Day44。
