@@ -140,5 +140,6 @@ jobs:
             .tools/ci/*.txt
             backend/trade-service/target/day41-flash-sale-load.json
             backend/trade-service/target/day43-metrics.prom
+            backend/trade-service/target/day44-sql-mvcc.json
           if-no-files-found: warn
           retention-days: 7
