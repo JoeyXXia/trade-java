@@ -1,6 +1,6 @@
 # Day43 指标与追踪
 
-2026-12-31（北京时间）。先核对 Day42 标签 CI52881779316、结项 CI52882037844 均 completed/success，目标分别 ed9afc5 与23d6a5e；独立结果没有和源码 CI52876297301 混记。本地起点23d6a5ef515a47779c91c0674f659dfa8b399253，用户 .gitignore、面试 PDF 目录、旧手册及 build_handbook.py 保留。本轮只做 Day43。
+2026-12-31开始，2027-01-01收尾（北京时间），始终只做同一Day43，不按跨日递增。先核对 Day42 标签 CI52881779316、结项 CI52882037844 均 completed/success，目标分别 ed9afc5 与23d6a5e；独立结果没有和源码 CI52876297301 混记。本地起点23d6a5ef515a47779c91c0674f659dfa8b399253，用户 .gitignore、面试 PDF 目录、旧手册及 build_handbook.py 保留。
 
 ## 现状与最小方案
 
@@ -44,4 +44,16 @@
 
 新驱动于20:32:07完成真实8项恢复IT及17普通，零失败/错误/跳过，用时2:23；恢复类109.4秒。另把三服务诊断口与业务口的比较改成整数，补08080与8080表示相同端口的拒绝负例，避免文本表示影响独立端口校验；普通17项于20:33:10通过，47.366秒。相对首个受测源，运行/部署/前端路径只变更3个端口配置检查类及2个测试文件，没有修改生产消费者、调用预算、指标口径、业务状态或镜像。[实际复验摘录](../reports/day43/recovery-and-guard-verification.txt)和[五文件指纹及边界](../reports/day43/post-ci-fix-verification.json)保留。
 
-本机必要观测和修正验收已通过；新的两轮远程完整验收在取得结果后追加，未预填通过。未接入W3C spans/支付全链追踪、跨主机鉴权、浏览器视觉验收或生产容量认证；这些边界与历史限制在运行说明保留。个人复现与 v0.1 仍单列，本轮不提前 Day44。
+## 最终远程验收与结项
+
+修正受测源 `2d2ef35d810901d6df46141414b744d724fd6897` 已正常推送 main。[CI52965497996](https://github.com/JoeyXXia/trade-java/actions/runs/52965497996) attempt1 已独立核对 completed/success，updated_at为 **2026-12-31T13:08:31Z（北京时间21:08:31）**；checks163988462629、integration163988968957均成功。两轮完整reactor分别 **16:10 / 15:34**，每轮 Trade197、Inventory8、provider8 共 **213项真实IT和17项普通检查**，逐类失败/错误/跳过均0；前端10文件33项、构建3.43秒及原high审计门槛通过，仍保留4个中危。[逐类与追踪证据JSON](../reports/day43/ci-verification.json)和[实际日志摘录](../reports/day43/ci-final-summary.txt)归档，首次失败不因这次成功而删除。
+
+新观测场景和原死信重放在两个完整轮次均通过。每轮真实Prometheus抓到三个管理目标up1、六队列，真实Grafana8面板、所有PromQL及数据源代理查询通过；Linux明确使用Testcontainers的host.testcontainers.internal受控转发。两轮失败下单均为真实库存不足，响应/MQ信封/消费日志/调度日志/Inventory原回执trace一致；诊断main404、低基数标签、真实SQL故障NaN以及恢复均通过。它是指定环境下的功能证据，不把host forwarding当作生产Linux Compose验收，也不声称首次超时的唯一根因已证明。
+
+既有Day41负载类随回归重跑。第一轮100/200/500档受理11/11/17、429为89/189/483、各确认4单、释放7/7/13；第二轮受理7/11/21、429为93/189/479、各确认4、释放3/7/17；六档系统错误/未决均0。[本次CI1原始JSON](../reports/day43/ci-round-1-load.json)和[本次CI2](../reports/day43/ci-round-2-load.json)独立保存，不替换Day41原始实验，不宣称默认配置容量或SLA。
+
+旧库存500梯度本次两轮均125预占成功/375不足，成功的125个唯一预占全部释放对账；这不抹掉历史Day41的32次、Day40的167/386及200档36次池超时，更早本机释放失败也保留。日志27行匹配scheduled task error、162行匹配closed connection，行数不是独立事故数，未声称修复。中危、券EXPIRED、扫描公平性、全程读体截止、原Outbox/Day23规范化和未决Redis重建等既有限制继续保留。
+
+2027-01-01收尾时再次正常fetch核对main为受测源，远程v0.2–v0.6全部对象与peeled目标实核不变；[结项树与历史标签核对](../reports/day43/closure-evidence.json)保留。结项只更新本日文档和真实CI数据，backend/web/deploy/POM/.mvn/.github/scripts与已通过两轮CI的2d2完全一致；结项文档独立CI另行跟踪，不能预填通过。不新建或移动工程标签，不补学习v0.1。
+
+Day43工程及必要验收完成。下次先核对结项独立CI与在途工作，再选Day44；本轮不推进Day44，不修改工作日08:55/14:55或独立周日15:25PDF任务。个人复现与v0.1仍单列。未接入W3C spans/支付全链追踪、跨主机鉴权、浏览器视觉验收或生产容量认证，运行说明继续明确这些边界。
