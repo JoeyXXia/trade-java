@@ -1,0 +1,161 @@
+{
+  "initial": {
+    "log": ".tools/day45-local-initial.txt",
+    "classes": [
+      {
+        "name": "dev.commerceflow.trade.HealthEndpointTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "10.73 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.identity.TraceFilterTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "0.019 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.inventory.InventoryCallPolicyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "2.728 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.observability.MetricsConfigurationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "0.025 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.payments.PaymentProtocolTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "0.008 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.infrastructure.RefundFlowIT",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "60.05 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.infrastructure.RefundQueryPerformanceIT",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "44.91 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.infrastructure.ReturnFlowIT",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "50.73 s"
+      }
+    ],
+    "realIT": 11,
+    "ordinary": 10,
+    "totalTime": "03:35 min",
+    "finishedAt": "2027-01-02T12:09:57+08:00"
+  },
+  "final": {
+    "log": ".tools/day45-local-final.txt",
+    "classes": [
+      {
+        "name": "dev.commerceflow.trade.HealthEndpointTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "8.714 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.identity.TraceFilterTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "0.015 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.inventory.InventoryCallPolicyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "2.693 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.observability.MetricsConfigurationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "0.027 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.payments.PaymentProtocolTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "0.010 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.infrastructure.MySqlMigrationIT",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "64.98 s"
+      },
+      {
+        "name": "dev.commerceflow.trade.infrastructure.RefundQueryPerformanceIT",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed": "64.29 s"
+      }
+    ],
+    "realIT": 9,
+    "ordinary": 10,
+    "totalTime": "02:39 min",
+    "finishedAt": "2027-01-02T12:13:06+08:00"
+  },
+  "initialSourceLFHash": "128364b3c0c01a921bebf1cd7feb8860ad137dd3c8de9c17816a2641e4a3669d",
+  "sourceLFHashes": {
+    "backend/trade-service/src/test/java/dev/commerceflow/trade/infrastructure/RefundQueryPerformanceIT.java": "27053b0f4c5056281210a714d4cbfe2779d97735002644336ea583dadf7b45f9",
+    "backend/trade-service/src/main/resources/db/migration/V27__refund_pending_scan_index.sql": "8a2aa02dc38413aa13dacc4c09d469d517dfb4cd9100344f64896c16ec5de5de",
+    ".github/workflows/ci.yml": "a6a01f15f7bb8461f97b4af22689b136484fa12315e5a0a8a440a8ddbe99821c",
+    "backend/trade-service/src/main/java/dev/commerceflow/trade/payments/RefundSweep.java": "00e01190994b312b88afb16585525605bcc38a8c46218a0eb73360fe0194f56f"
+  },
+  "finalRawSha256": "b3a20774aa95b122a0b48d6480d82a5afd6309df4c935ad9b65ac18fdfeb37b2",
+  "host": {
+    "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "logicalProcessors": 16,
+    "physicalMemoryBytes": 17024741376
+  },
+  "docker": {
+    "serverVersion": "29.9.3",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "cpus": 16,
+    "memoryBytes": 8248303616
+  },
+  "initialToFinalChange": "Added affected-row=1000 assertions for each committed/cleanup batch and emitted ENV metadata; same SQL/fixture/physical index sequence. Initial and final results retained separately, neither presented as full local reactor.",
+  "scope": "Single-client query microexperiment with fixed synthetic FK-valid dataset, not production distribution/HTTP latency/global capacity. Index pages are persistent stats, not whole disk footprint."
+}

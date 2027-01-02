@@ -1,0 +1,546 @@
+{
+  "mysqlVersion" : "8.4.13",
+  "pageSize" : 16384,
+  "bufferPoolBytes" : 16777216,
+  "flushLogAtCommit" : 1,
+  "syncBinlog" : 1,
+  "java" : "21.0.13",
+  "os" : "Windows 11",
+  "processors" : 16,
+  "image" : "mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "sql" : "SELECT r.order_id,o.buyer_id FROM trade_refund r JOIN trade_order o ON o.id=r.order_id WHERE r.state='REQUESTED' ORDER BY r.order_id LIMIT 50",
+  "method" : "Physical index absent/present, A1/B1/A2/B2, single connection/client, identical rows and SQL, full result consumption. Warm cache, no forced index, no cache/DB durability changes.",
+  "fixture" : {
+    "paymentAttempts" : 101000,
+    "orders" : 101000,
+    "scope" : "SQL fixture with real FK/CHECK constraints; no inventory/provider/Outbox business claims",
+    "requestedAtTail" : 100,
+    "succeeded" : 99900,
+    "refundHistory" : 100000,
+    "samplesPerPhase" : 25,
+    "warmupPerPhase" : 5,
+    "writeSamplesPerPhase" : 5,
+    "payments" : 101000
+  },
+  "phases" : [ {
+    "name" : "A1_V26_absent",
+    "indexed" : false,
+    "read" : {
+      "p95Ms" : 98.0066,
+      "maxMs" : 106.392001,
+      "samplesMsInOrder" : [ 98.0066, 97.8077, 97.9859, 95.8446, 95.351399, 95.418199, 97.2964, 97.8109, 96.6776, 97.7301, 97.3705, 106.392001, 96.4288, 96.8988, 97.683701, 80.5312, 91.9371, 87.235601, 80.9023, 84.129899, 85.4617, 84.7511, 85.1534, 85.848501, 81.676 ],
+      "minMs" : 80.5312,
+      "p50Ms" : 95.8446,
+      "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+    },
+    "handlerDeltaOneIdenticalRead" : {
+      "handler_read_key" : 51,
+      "handler_read_next" : 99949,
+      "handler_read_prev" : 0,
+      "handler_read_rnd_next" : 0
+    },
+    "returnedOrderIds" : [ 99901, 99902, 99903, 99904, 99905, 99906, 99907, 99908, 99909, 99910, 99911, 99912, 99913, 99914, 99915, 99916, 99917, 99918, 99919, 99920, 99921, 99922, 99923, 99924, 99925, 99926, 99927, 99928, 99929, 99930, 99931, 99932, 99933, 99934, 99935, 99936, 99937, 99938, 99939, 99940, 99941, 99942, 99943, 99944, 99945, 99946, 99947, 99948, 99949, 99950 ],
+    "plans" : {
+      "explain" : [ {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "r",
+        "partitions" : null,
+        "type" : "index",
+        "possible_keys" : "PRIMARY",
+        "key" : "PRIMARY",
+        "key_len" : "8",
+        "ref" : null,
+        "rows" : 50,
+        "filtered" : 10.0,
+        "Extra" : "Using where"
+      }, {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "o",
+        "partitions" : null,
+        "type" : "eq_ref",
+        "possible_keys" : "PRIMARY",
+        "key" : "PRIMARY",
+        "key_len" : "8",
+        "ref" : "cf_refund_perf.r.order_id",
+        "rows" : 1,
+        "filtered" : 100.0,
+        "Extra" : null
+      } ],
+      "json" : {
+        "query_block" : {
+          "select_id" : 1,
+          "cost_info" : {
+            "query_cost" : "21360.90"
+          },
+          "ordering_operation" : {
+            "using_filesort" : false,
+            "nested_loop" : [ {
+              "table" : {
+                "table_name" : "r",
+                "access_type" : "index",
+                "possible_keys" : [ "PRIMARY" ],
+                "key" : "PRIMARY",
+                "used_key_parts" : [ "order_id" ],
+                "key_length" : "8",
+                "rows_examined_per_scan" : 50,
+                "rows_produced_per_join" : 9860,
+                "filtered" : "10.00",
+                "cost_info" : {
+                  "read_cost" : "9555.67",
+                  "eval_cost" : "986.01",
+                  "prefix_cost" : "10541.68",
+                  "data_read_per_join" : "9M"
+                },
+                "used_columns" : [ "order_id", "state" ],
+                "attached_condition" : "(`cf_refund_perf`.`r`.`state` = 'REQUESTED')"
+              }
+            }, {
+              "table" : {
+                "table_name" : "o",
+                "access_type" : "eq_ref",
+                "possible_keys" : [ "PRIMARY" ],
+                "key" : "PRIMARY",
+                "used_key_parts" : [ "id" ],
+                "key_length" : "8",
+                "ref" : [ "cf_refund_perf.r.order_id" ],
+                "rows_examined_per_scan" : 1,
+                "rows_produced_per_join" : 9860,
+                "filtered" : "100.00",
+                "cost_info" : {
+                  "read_cost" : "9833.21",
+                  "eval_cost" : "986.01",
+                  "prefix_cost" : "21360.90",
+                  "data_read_per_join" : "22M"
+                },
+                "used_columns" : [ "id", "buyer_id" ]
+              }
+            } ]
+          }
+        }
+      },
+      "analyze" : "-> Limit: 50 row(s)  (cost=9839 rows=5) (actual time=86.1..86.2 rows=50 loops=1)\n    -> Nested loop inner join  (cost=9839 rows=5) (actual time=85.2..85.2 rows=50 loops=1)\n        -> Filter: (r.state = 'REQUESTED')  (cost=4.85 rows=5) (actual time=84.9..84.9 rows=50 loops=1)\n            -> Index scan on r using PRIMARY  (cost=4.85 rows=50) (actual time=0.242..78.4 rows=99950 loops=1)\n        -> Single-row index lookup on o using PRIMARY (id=r.order_id)  (cost=0.997 rows=1) (actual time=0.00624..0.00627 rows=1 loops=50)\n"
+    },
+    "writes" : {
+      "update1000IncludingCommit" : {
+        "p95Ms" : 77.2598,
+        "maxMs" : 77.2598,
+        "samplesMsInOrder" : [ 77.2598, 46.4965, 56.3127, 65.7075, 51.5215 ],
+        "minMs" : 46.4965,
+        "p50Ms" : 56.3127,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      },
+      "method" : "Five actual committed batches each, same IDs; untimed cleanup restores rows after every batch. No concurrent load; includes FK/CHECK/other indexes/commit, not isolated index CPU cost.",
+      "insert1000IncludingCommit" : {
+        "p95Ms" : 390.780599,
+        "maxMs" : 390.780599,
+        "samplesMsInOrder" : [ 141.081999, 390.780599, 38.822599, 72.0762, 42.5325 ],
+        "minMs" : 38.822599,
+        "p50Ms" : 72.0762,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      }
+    },
+    "space" : {
+      "indexPagesFromPersistentStats" : {
+        "PRIMARY" : 1508,
+        "event_id" : 418,
+        "payment_id" : 355,
+        "refund_id" : 352
+      },
+      "note" : "ANALYZE-refreshed allocated-page statistics, not full filesystem/redo/undo bytes"
+    }
+  }, {
+    "name" : "B1_V27_present",
+    "indexed" : true,
+    "read" : {
+      "p95Ms" : 1.741301,
+      "maxMs" : 1.7458,
+      "samplesMsInOrder" : [ 1.4029, 1.4134, 1.331199, 1.1982, 1.262901, 1.1104, 1.3443, 1.741301, 1.7458, 1.6245, 1.282301, 1.4064, 1.4225, 1.3107, 1.148801, 1.095399, 1.2837, 1.7086, 1.4962, 1.264001, 1.2596, 1.1107, 1.1847, 1.121201, 1.4028 ],
+      "minMs" : 1.095399,
+      "p50Ms" : 1.3107,
+      "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+    },
+    "handlerDeltaOneIdenticalRead" : {
+      "handler_read_key" : 51,
+      "handler_read_next" : 49,
+      "handler_read_prev" : 0,
+      "handler_read_rnd_next" : 0
+    },
+    "returnedOrderIds" : [ 99901, 99902, 99903, 99904, 99905, 99906, 99907, 99908, 99909, 99910, 99911, 99912, 99913, 99914, 99915, 99916, 99917, 99918, 99919, 99920, 99921, 99922, 99923, 99924, 99925, 99926, 99927, 99928, 99929, 99930, 99931, 99932, 99933, 99934, 99935, 99936, 99937, 99938, 99939, 99940, 99941, 99942, 99943, 99944, 99945, 99946, 99947, 99948, 99949, 99950 ],
+    "plans" : {
+      "explain" : [ {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "r",
+        "partitions" : null,
+        "type" : "ref",
+        "possible_keys" : "PRIMARY,ix_refund_state_order",
+        "key" : "ix_refund_state_order",
+        "key_len" : "66",
+        "ref" : "const",
+        "rows" : 100,
+        "filtered" : 100.0,
+        "Extra" : "Using index"
+      }, {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "o",
+        "partitions" : null,
+        "type" : "eq_ref",
+        "possible_keys" : "PRIMARY",
+        "key" : "PRIMARY",
+        "key_len" : "8",
+        "ref" : "cf_refund_perf.r.order_id",
+        "rows" : 1,
+        "filtered" : 100.0,
+        "Extra" : null
+      } ],
+      "json" : {
+        "query_block" : {
+          "select_id" : 1,
+          "cost_info" : {
+            "query_cost" : "121.72"
+          },
+          "ordering_operation" : {
+            "using_filesort" : false,
+            "nested_loop" : [ {
+              "table" : {
+                "table_name" : "r",
+                "access_type" : "ref",
+                "possible_keys" : [ "PRIMARY", "ix_refund_state_order" ],
+                "key" : "ix_refund_state_order",
+                "used_key_parts" : [ "state" ],
+                "key_length" : "66",
+                "ref" : [ "const" ],
+                "rows_examined_per_scan" : 100,
+                "rows_produced_per_join" : 100,
+                "filtered" : "100.00",
+                "using_index" : true,
+                "cost_info" : {
+                  "read_cost" : "1.99",
+                  "eval_cost" : "10.00",
+                  "prefix_cost" : "11.99",
+                  "data_read_per_join" : "93K"
+                },
+                "used_columns" : [ "order_id", "state" ]
+              }
+            }, {
+              "table" : {
+                "table_name" : "o",
+                "access_type" : "eq_ref",
+                "possible_keys" : [ "PRIMARY" ],
+                "key" : "PRIMARY",
+                "used_key_parts" : [ "id" ],
+                "key_length" : "8",
+                "ref" : [ "cf_refund_perf.r.order_id" ],
+                "rows_examined_per_scan" : 1,
+                "rows_produced_per_join" : 100,
+                "filtered" : "100.00",
+                "cost_info" : {
+                  "read_cost" : "99.73",
+                  "eval_cost" : "10.00",
+                  "prefix_cost" : "121.72",
+                  "data_read_per_join" : "236K"
+                },
+                "used_columns" : [ "id", "buyer_id" ]
+              }
+            } ]
+          }
+        }
+      },
+      "analyze" : "-> Limit: 50 row(s)  (cost=122 rows=50) (actual time=0.0208..0.0939 rows=50 loops=1)\n    -> Nested loop inner join  (cost=122 rows=100) (actual time=0.0201..0.0903 rows=50 loops=1)\n        -> Covering index lookup on r using ix_refund_state_order (state='REQUESTED')  (cost=12 rows=100) (actual time=0.012..0.0316 rows=50 loops=1)\n        -> Single-row index lookup on o using PRIMARY (id=r.order_id)  (cost=0.998 rows=1) (actual time=979e-6..0.00101 rows=1 loops=50)\n"
+    },
+    "writes" : {
+      "update1000IncludingCommit" : {
+        "p95Ms" : 80.672899,
+        "maxMs" : 80.672899,
+        "samplesMsInOrder" : [ 68.2829, 62.6885, 71.7837, 80.672899, 69.5818 ],
+        "minMs" : 62.6885,
+        "p50Ms" : 69.5818,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      },
+      "method" : "Five actual committed batches each, same IDs; untimed cleanup restores rows after every batch. No concurrent load; includes FK/CHECK/other indexes/commit, not isolated index CPU cost.",
+      "insert1000IncludingCommit" : {
+        "p95Ms" : 149.809601,
+        "maxMs" : 149.809601,
+        "samplesMsInOrder" : [ 76.6745, 54.5545, 149.809601, 139.9514, 122.453799 ],
+        "minMs" : 54.5545,
+        "p50Ms" : 122.453799,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      }
+    },
+    "space" : {
+      "indexPagesFromPersistentStats" : {
+        "PRIMARY" : 1508,
+        "event_id" : 418,
+        "ix_refund_state_order" : 224,
+        "payment_id" : 355,
+        "refund_id" : 352
+      },
+      "note" : "ANALYZE-refreshed allocated-page statistics, not full filesystem/redo/undo bytes"
+    }
+  }, {
+    "name" : "A2_test_only_physical_drop",
+    "indexed" : false,
+    "read" : {
+      "p95Ms" : 117.865201,
+      "maxMs" : 118.171501,
+      "samplesMsInOrder" : [ 83.3841, 85.8611, 86.0828, 85.4626, 82.523801, 85.343499, 86.2309, 85.0312, 93.153301, 86.1172, 90.294, 102.783701, 102.5642, 113.4337, 101.3788, 99.707801, 100.6378, 105.4764, 103.7477, 101.3321, 99.396699, 118.171501, 115.677199, 117.865201, 115.202599 ],
+      "minMs" : 82.523801,
+      "p50Ms" : 99.707801,
+      "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+    },
+    "handlerDeltaOneIdenticalRead" : {
+      "handler_read_key" : 51,
+      "handler_read_next" : 99949,
+      "handler_read_prev" : 0,
+      "handler_read_rnd_next" : 0
+    },
+    "returnedOrderIds" : [ 99901, 99902, 99903, 99904, 99905, 99906, 99907, 99908, 99909, 99910, 99911, 99912, 99913, 99914, 99915, 99916, 99917, 99918, 99919, 99920, 99921, 99922, 99923, 99924, 99925, 99926, 99927, 99928, 99929, 99930, 99931, 99932, 99933, 99934, 99935, 99936, 99937, 99938, 99939, 99940, 99941, 99942, 99943, 99944, 99945, 99946, 99947, 99948, 99949, 99950 ],
+    "plans" : {
+      "explain" : [ {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "r",
+        "partitions" : null,
+        "type" : "index",
+        "possible_keys" : "PRIMARY",
+        "key" : "PRIMARY",
+        "key_len" : "8",
+        "ref" : null,
+        "rows" : 50,
+        "filtered" : 10.0,
+        "Extra" : "Using where"
+      }, {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "o",
+        "partitions" : null,
+        "type" : "eq_ref",
+        "possible_keys" : "PRIMARY",
+        "key" : "PRIMARY",
+        "key_len" : "8",
+        "ref" : "cf_refund_perf.r.order_id",
+        "rows" : 1,
+        "filtered" : 100.0,
+        "Extra" : null
+      } ],
+      "json" : {
+        "query_block" : {
+          "select_id" : 1,
+          "cost_info" : {
+            "query_cost" : "21333.33"
+          },
+          "ordering_operation" : {
+            "using_filesort" : false,
+            "nested_loop" : [ {
+              "table" : {
+                "table_name" : "r",
+                "access_type" : "index",
+                "possible_keys" : [ "PRIMARY" ],
+                "key" : "PRIMARY",
+                "used_key_parts" : [ "order_id" ],
+                "key_length" : "8",
+                "rows_examined_per_scan" : 50,
+                "rows_produced_per_join" : 9860,
+                "filtered" : "10.00",
+                "cost_info" : {
+                  "read_cost" : "9528.10",
+                  "eval_cost" : "986.01",
+                  "prefix_cost" : "10514.11",
+                  "data_read_per_join" : "9M"
+                },
+                "used_columns" : [ "order_id", "state" ],
+                "attached_condition" : "(`cf_refund_perf`.`r`.`state` = 'REQUESTED')"
+              }
+            }, {
+              "table" : {
+                "table_name" : "o",
+                "access_type" : "eq_ref",
+                "possible_keys" : [ "PRIMARY" ],
+                "key" : "PRIMARY",
+                "used_key_parts" : [ "id" ],
+                "key_length" : "8",
+                "ref" : [ "cf_refund_perf.r.order_id" ],
+                "rows_examined_per_scan" : 1,
+                "rows_produced_per_join" : 9860,
+                "filtered" : "100.00",
+                "cost_info" : {
+                  "read_cost" : "9833.21",
+                  "eval_cost" : "986.01",
+                  "prefix_cost" : "21333.33",
+                  "data_read_per_join" : "22M"
+                },
+                "used_columns" : [ "id", "buyer_id" ]
+              }
+            } ]
+          }
+        }
+      },
+      "analyze" : "-> Limit: 50 row(s)  (cost=9839 rows=5) (actual time=119..119 rows=50 loops=1)\n    -> Nested loop inner join  (cost=9839 rows=5) (actual time=119..119 rows=50 loops=1)\n        -> Filter: (r.state = 'REQUESTED')  (cost=4.83 rows=5) (actual time=119..119 rows=50 loops=1)\n            -> Index scan on r using PRIMARY  (cost=4.83 rows=50) (actual time=0.829..112 rows=99950 loops=1)\n        -> Single-row index lookup on o using PRIMARY (id=r.order_id)  (cost=0.997 rows=1) (actual time=0.0167..0.0167 rows=1 loops=50)\n"
+    },
+    "writes" : {
+      "update1000IncludingCommit" : {
+        "p95Ms" : 213.8158,
+        "maxMs" : 213.8158,
+        "samplesMsInOrder" : [ 213.8158, 74.4244, 67.244701, 58.5845, 66.125501 ],
+        "minMs" : 58.5845,
+        "p50Ms" : 67.244701,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      },
+      "method" : "Five actual committed batches each, same IDs; untimed cleanup restores rows after every batch. No concurrent load; includes FK/CHECK/other indexes/commit, not isolated index CPU cost.",
+      "insert1000IncludingCommit" : {
+        "p95Ms" : 122.7823,
+        "maxMs" : 122.7823,
+        "samplesMsInOrder" : [ 69.6084, 70.589699, 40.7897, 47.8267, 122.7823 ],
+        "minMs" : 40.7897,
+        "p50Ms" : 69.6084,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      }
+    },
+    "space" : {
+      "indexPagesFromPersistentStats" : {
+        "PRIMARY" : 1508,
+        "event_id" : 418,
+        "payment_id" : 419,
+        "refund_id" : 352
+      },
+      "note" : "ANALYZE-refreshed allocated-page statistics, not full filesystem/redo/undo bytes"
+    }
+  }, {
+    "name" : "B2_test_only_same_ddl_recreate",
+    "indexed" : true,
+    "read" : {
+      "p95Ms" : 2.0324,
+      "maxMs" : 2.245599,
+      "samplesMsInOrder" : [ 1.1571, 1.2419, 1.214499, 1.229899, 1.558199, 1.6348, 1.832501, 1.535201, 1.369201, 1.212, 1.542999, 1.3338, 1.2755, 1.219599, 1.728601, 2.245599, 1.591699, 1.3474, 1.347401, 1.3386, 1.219101, 1.2732, 1.2683, 1.793101, 2.0324 ],
+      "minMs" : 1.1571,
+      "p50Ms" : 1.3474,
+      "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+    },
+    "handlerDeltaOneIdenticalRead" : {
+      "handler_read_key" : 51,
+      "handler_read_next" : 49,
+      "handler_read_prev" : 0,
+      "handler_read_rnd_next" : 0
+    },
+    "returnedOrderIds" : [ 99901, 99902, 99903, 99904, 99905, 99906, 99907, 99908, 99909, 99910, 99911, 99912, 99913, 99914, 99915, 99916, 99917, 99918, 99919, 99920, 99921, 99922, 99923, 99924, 99925, 99926, 99927, 99928, 99929, 99930, 99931, 99932, 99933, 99934, 99935, 99936, 99937, 99938, 99939, 99940, 99941, 99942, 99943, 99944, 99945, 99946, 99947, 99948, 99949, 99950 ],
+    "plans" : {
+      "explain" : [ {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "r",
+        "partitions" : null,
+        "type" : "ref",
+        "possible_keys" : "PRIMARY,ix_refund_state_order",
+        "key" : "ix_refund_state_order",
+        "key_len" : "66",
+        "ref" : "const",
+        "rows" : 100,
+        "filtered" : 100.0,
+        "Extra" : "Using index"
+      }, {
+        "id" : 1,
+        "select_type" : "SIMPLE",
+        "table" : "o",
+        "partitions" : null,
+        "type" : "eq_ref",
+        "possible_keys" : "PRIMARY",
+        "key" : "PRIMARY",
+        "key_len" : "8",
+        "ref" : "cf_refund_perf.r.order_id",
+        "rows" : 1,
+        "filtered" : 100.0,
+        "Extra" : null
+      } ],
+      "json" : {
+        "query_block" : {
+          "select_id" : 1,
+          "cost_info" : {
+            "query_cost" : "121.72"
+          },
+          "ordering_operation" : {
+            "using_filesort" : false,
+            "nested_loop" : [ {
+              "table" : {
+                "table_name" : "r",
+                "access_type" : "ref",
+                "possible_keys" : [ "PRIMARY", "ix_refund_state_order" ],
+                "key" : "ix_refund_state_order",
+                "used_key_parts" : [ "state" ],
+                "key_length" : "66",
+                "ref" : [ "const" ],
+                "rows_examined_per_scan" : 100,
+                "rows_produced_per_join" : 100,
+                "filtered" : "100.00",
+                "using_index" : true,
+                "cost_info" : {
+                  "read_cost" : "1.99",
+                  "eval_cost" : "10.00",
+                  "prefix_cost" : "11.99",
+                  "data_read_per_join" : "93K"
+                },
+                "used_columns" : [ "order_id", "state" ]
+              }
+            }, {
+              "table" : {
+                "table_name" : "o",
+                "access_type" : "eq_ref",
+                "possible_keys" : [ "PRIMARY" ],
+                "key" : "PRIMARY",
+                "used_key_parts" : [ "id" ],
+                "key_length" : "8",
+                "ref" : [ "cf_refund_perf.r.order_id" ],
+                "rows_examined_per_scan" : 1,
+                "rows_produced_per_join" : 100,
+                "filtered" : "100.00",
+                "cost_info" : {
+                  "read_cost" : "99.73",
+                  "eval_cost" : "10.00",
+                  "prefix_cost" : "121.72",
+                  "data_read_per_join" : "236K"
+                },
+                "used_columns" : [ "id", "buyer_id" ]
+              }
+            } ]
+          }
+        }
+      },
+      "analyze" : "-> Limit: 50 row(s)  (cost=122 rows=50) (actual time=0.0195..0.089 rows=50 loops=1)\n    -> Nested loop inner join  (cost=122 rows=100) (actual time=0.0188..0.0855 rows=50 loops=1)\n        -> Covering index lookup on r using ix_refund_state_order (state='REQUESTED')  (cost=12 rows=100) (actual time=0.0114..0.03 rows=50 loops=1)\n        -> Single-row index lookup on o using PRIMARY (id=r.order_id)  (cost=0.998 rows=1) (actual time=921e-6..949e-6 rows=1 loops=50)\n"
+    },
+    "writes" : {
+      "update1000IncludingCommit" : {
+        "p95Ms" : 77.7754,
+        "maxMs" : 77.7754,
+        "samplesMsInOrder" : [ 60.5749, 77.7754, 76.165499, 64.7943, 67.302101 ],
+        "minMs" : 60.5749,
+        "p50Ms" : 67.302101,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      },
+      "method" : "Five actual committed batches each, same IDs; untimed cleanup restores rows after every batch. No concurrent load; includes FK/CHECK/other indexes/commit, not isolated index CPU cost.",
+      "insert1000IncludingCommit" : {
+        "p95Ms" : 249.651599,
+        "maxMs" : 249.651599,
+        "samplesMsInOrder" : [ 101.7897, 50.817399, 45.814301, 84.652101, 249.651599 ],
+        "minMs" : 45.814301,
+        "p50Ms" : 84.652101,
+        "quantile" : "nearest rank; 25 read samples / 5 write samples, no confidence or SLA claim"
+      }
+    },
+    "space" : {
+      "indexPagesFromPersistentStats" : {
+        "PRIMARY" : 1508,
+        "event_id" : 418,
+        "ix_refund_state_order" : 224,
+        "payment_id" : 419,
+        "refund_id" : 352
+      },
+      "note" : "ANALYZE-refreshed allocated-page statistics, not full filesystem/redo/undo bytes"
+    }
+  } ],
+  "v27MigrationMsIncludingFlyway" : 1039.717199,
+  "testOnlyRecreateDdlMs" : 587.6636,
+  "upgradeValidatedAndSecondMigrationNoOp" : true,
+  "queueSemantics" : "first50/next50/empty/rollback restored100, nonunique(state,order_id), FK/payment mappings unchanged"
+}

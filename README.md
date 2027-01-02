@@ -144,3 +144,5 @@ Day32 的同机 Nacos 发现、Feign 调用和库存命令恢复见 [运行说�
 可选观测 profile 的独立回环诊断口、低基数指标、HTTP/MQ 请求号关联及真实 Prometheus/Grafana 查询见 [Day43 运行说明](docs/runbooks/day43-observability.md)与[验收记录](docs/progress/day-43.md)。它提供故障证据，不替代库存/资金对账，也不构成生产容量认证。
 
 真实 MySQL 的 RC/RR 双事务、主键锁等待、订单读取计划与查询次数实验见 [Day44 运行说明](docs/runbooks/day44-sql-mvcc.md)及[验证记录](docs/progress/day-44.md)。夹具只验证 SQL/读取模型；EXPLAIN 与单次诊断不作为生产容量或优化收益。
+
+已有退款扫描 SQL 的 V27 索引、固定数据前后样本及写入代价见 [Day45 运行说明](docs/runbooks/day45-refund-query.md)和[实测记录](docs/progress/day-45.md)。迁移须显式执行；人工稀疏队列实验不代表生产容量。
